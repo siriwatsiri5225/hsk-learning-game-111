@@ -6,12 +6,21 @@ import {
   saveProgress,
   type GameProgress,
 } from "./utils/storage";
+import {
+  createReview,
+  loadReviews,
+  saveReviews,
+  updateReview,
+  type WordReview,
+  type ReviewStatus,
+} from "./utils/review";
 
 type Tab = "home" | "learn" | "stats";
 
 function App() {
   const [tab, setTab] = useState<Tab>("home");
   const [progress, setProgress] = useState<GameProgress>(loadProgress);
+  const [reviews, setReviews] = useState<Record<number, WordReview>>(loadReviews);
   const [wordIndex, setWordIndex] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
 
@@ -21,8 +30,18 @@ function App() {
     saveProgress(progress);
   }, [progress]);
 
+  useEffect(() => {
+    saveReviews(reviews);
+  }, [reviews]);
+
   const level = Math.floor(progress.exp / 100) + 1;
   const expInLevel = progress.exp % 100;
+
+  const dueWords = vocabulary.filter((item) => {
+    const review = reviews[item.id];
+    if (!review) return false;
+    return new Date(review.nextReview).getTime() <= Date.now();
+  });
 
   function nextWord() {
     setWordIndex((index) => (index + 1) % vocabulary.length);
@@ -30,17 +49,41 @@ function App() {
   }
 
   function markLearned() {
-    if (progress.learnedIds.includes(word.id)) {
-      nextWord();
-      return;
+    if (!progress.learnedIds.includes(word.id)) {
+      setProgress((old) => ({
+        ...old,
+        learnedIds: [...old.learnedIds, word.id],
+        exp: old.exp + 10,
+        todayCount: old.todayCount + 1,
+      }));
     }
 
-    setProgress((old) => ({
-      ...old,
-      learnedIds: [...old.learnedIds, word.id],
-      exp: old.exp + 10,
-      todayCount: old.todayCount + 1,
-    }));
+    setReviews((old) => {
+      const current = old[word.id] ?? createReview(word.id);
+      return {
+        ...old,
+        [word.id]: updateReview(current, "good"),
+      };
+    });
+
+    nextWord();
+  }
+
+  function rateWord(status: ReviewStatus) {
+    setReviews((old) => {
+      const current = old[word.id] ?? createReview(word.id);
+      return {
+        ...old,
+        [word.id]: updateReview(current, status),
+      };
+    });
+
+    if (status === "again") {
+      setProgress((old) => ({
+        ...old,
+        exp: Math.max(0, old.exp - 2),
+      }));
+    }
 
     nextWord();
   }
@@ -59,37 +102,23 @@ function App() {
         <div className="hero-label">CHINESE LEARNING JOURNEY</div>
         <h1>เรียนภาษาจีน</h1>
         <p>ค่อย ๆ เรียนรู้ วันละนิด แล้วเก่งขึ้นทุกวัน</p>
-
         <div className="exp-row">
           <span>LEVEL {level}</span>
           <span>{expInLevel}/100 EXP</span>
         </div>
-
         <div className="progress-track">
-          <div
-            className="progress-fill"
-            style={{ width: `${expInLevel}%` }}
-          />
+          <div className="progress-fill" style={{ width: `${expInLevel}%` }} />
         </div>
       </section>
 
       <nav className="tabs">
-        <button
-          className={tab === "home" ? "tab active" : "tab"}
-          onClick={() => setTab("home")}
-        >
+        <button className={tab === "home" ? "tab active" : "tab"} onClick={() => setTab("home")}>
           ⌂ หน้าหลัก
         </button>
-        <button
-          className={tab === "learn" ? "tab active" : "tab"}
-          onClick={() => setTab("learn")}
-        >
+        <button className={tab === "learn" ? "tab active" : "tab"} onClick={() => setTab("learn")}>
           文 เรียน
         </button>
-        <button
-          className={tab === "stats" ? "tab active" : "tab"}
-          onClick={() => setTab("stats")}
-        >
+        <button className={tab === "stats" ? "tab active" : "tab"} onClick={() => setTab("stats")}>
           ◈ สถิติ
         </button>
       </nav>
@@ -105,18 +134,14 @@ function App() {
               <strong>{progress.learnedIds.length}</strong>
               <small>คำที่เรียนแล้ว</small>
             </div>
-
             <div className="stat-card">
               <span>⭐</span>
               <strong>{progress.exp}</strong>
               <small>EXP ทั้งหมด</small>
             </div>
-
             <div className="stat-card">
               <span>🎯</span>
-              <strong>
-                {progress.todayCount}/{progress.goal}
-              </strong>
+              <strong>{progress.todayCount}/{progress.goal}</strong>
               <small>เป้าหมายวันนี้</small>
             </div>
           </div>
@@ -124,22 +149,37 @@ function App() {
           <div className="panel">
             <div className="panel-title">เป้าหมายคำศัพท์ต่อวัน</div>
             <p>เลือกจำนวนคำที่เหมาะกับตัวเอง</p>
-
             <div className="goal-options">
               {[5, 8, 10, 12, 15].map((goal) => (
                 <button
                   key={goal}
-                  className={
-                    progress.goal === goal ? "goal active" : "goal"
-                  }
-                  onClick={() =>
-                    setProgress((old) => ({ ...old, goal }))
-                  }
+                  className={progress.goal === goal ? "goal active" : "goal"}
+                  onClick={() => setProgress((old) => ({ ...old, goal }))}
                 >
                   {goal} คำ
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="panel">
+            <div className="panel-title">🔄 คำศัพท์ที่ถึงเวลาทบทวน</div>
+            <h2>{dueWords.length} คำ</h2>
+            <p>คำที่ถึงเวลาทบทวนจะปรากฏในระบบนี้</p>
+            <button
+              className="secondary-button"
+              onClick={() => {
+                if (dueWords.length > 0) {
+                  const index = vocabulary.findIndex((item) => item.id === dueWords[0].id);
+                  setWordIndex(index);
+                  setShowAnswer(false);
+                  setTab("learn");
+                }
+              }}
+              disabled={dueWords.length === 0}
+            >
+              {dueWords.length > 0 ? "เริ่มทบทวน" : "ยังไม่มีคำที่ต้องทบทวน"}
+            </button>
           </div>
 
           <div className="action-card">
@@ -148,10 +188,7 @@ function App() {
               <h3>เรียนคำศัพท์</h3>
               <p>เรียนรู้ตัวจีน Pinyin และความหมาย</p>
             </div>
-            <button
-              className="primary-button"
-              onClick={() => setTab("learn")}
-            >
+            <button className="primary-button" onClick={() => setTab("learn")}>
               เริ่มเรียน
             </button>
           </div>
@@ -162,14 +199,10 @@ function App() {
         <section className="content">
           <div className="eyebrow">VOCABULARY LEARNING</div>
           <h2>เรียนรู้คำศัพท์</h2>
-
-          <p className="muted">
-            คำที่ {wordIndex + 1} จาก {vocabulary.length} คำ
-          </p>
+          <p className="muted">คำที่ {wordIndex + 1} จาก {vocabulary.length} คำ</p>
 
           <div className="word-card">
             <span className="category">{word.category}</span>
-
             <div className="hanzi">{word.hanzi}</div>
             <div className="pinyin">{word.pinyin}</div>
 
@@ -184,20 +217,33 @@ function App() {
               <p className="muted">ลองนึกความหมายก่อนเปิดคำตอบ</p>
             )}
 
-            <button
-              className="primary-button wide"
-              onClick={() => setShowAnswer(!showAnswer)}
-            >
+            <button className="primary-button wide" onClick={() => setShowAnswer(!showAnswer)}>
               {showAnswer ? "ซ่อนคำตอบ" : "ดูความหมาย"}
             </button>
 
             {showAnswer && (
-              <button
-                className="success-button wide"
-                onClick={markLearned}
-              >
-                ✓ จำคำนี้ได้แล้ว (+10 EXP)
-              </button>
+              <>
+                <button className="success-button wide" onClick={markLearned}>
+                  ✓ จำได้แล้ว (+10 EXP หากเป็นคำใหม่)
+                </button>
+
+                <div className="panel">
+                  <div className="panel-title">ประเมินความจำของคุณ</div>
+                  <p>เลือกตามความรู้สึกจริง เพื่อกำหนดเวลาทบทวน</p>
+                  <button className="quiz-option wide" onClick={() => rateWord("again")}>
+                    ❌ จำไม่ได้ — ทบทวนอีกครั้ง
+                  </button>
+                  <button className="quiz-option wide" onClick={() => rateWord("hard")}>
+                    😓 จำได้ยาก
+                  </button>
+                  <button className="quiz-option wide" onClick={() => rateWord("good")}>
+                    🙂 จำได้
+                  </button>
+                  <button className="quiz-option wide" onClick={() => rateWord("easy")}>
+                    😎 จำได้ง่ายมาก
+                  </button>
+                </div>
+              </>
             )}
 
             <button className="text-button" onClick={nextWord}>
@@ -211,24 +257,21 @@ function App() {
         <section className="content">
           <div className="eyebrow">YOUR PROGRESS</div>
           <h2>สถิติการเรียน</h2>
-
           <div className="stats-grid">
             <div className="stat-card">
               <span>📚</span>
               <strong>{progress.learnedIds.length}</strong>
               <small>คำที่เรียนแล้ว</small>
             </div>
-
             <div className="stat-card">
               <span>⭐</span>
               <strong>{progress.exp}</strong>
               <small>EXP</small>
             </div>
-
             <div className="stat-card">
-              <span>🎯</span>
-              <strong>LV. {level}</strong>
-              <small>Level ปัจจุบัน</small>
+              <span>🔄</span>
+              <strong>{dueWords.length}</strong>
+              <small>คำที่ต้องทบทวน</small>
             </div>
           </div>
 
@@ -237,16 +280,10 @@ function App() {
             <div className="progress-track">
               <div
                 className="progress-fill"
-                style={{
-                  width: `${
-                    (progress.learnedIds.length / vocabulary.length) * 100
-                  }%`,
-                }}
+                style={{ width: `${Math.min((progress.learnedIds.length / vocabulary.length) * 100, 100)}%` }}
               />
             </div>
-            <p>
-              {progress.learnedIds.length} / {vocabulary.length} คำ
-            </p>
+            <p>{progress.learnedIds.length} / {vocabulary.length} คำ</p>
           </div>
         </section>
       )}
