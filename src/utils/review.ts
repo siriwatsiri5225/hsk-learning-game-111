@@ -60,3 +60,25 @@ export function updateReview(
 export function isDueForReview(review: WordReview): boolean {
   return new Date(review.nextReview).getTime() <= Date.now();
 }
+const REVIEW_STORAGE_KEY = "hsk-learning-game-reviews";
+
+export function loadReviews(): Record<number, WordReview> {
+  try {
+    const saved = localStorage.getItem(REVIEW_STORAGE_KEY);
+
+    if (!saved) return {};
+
+    return JSON.parse(saved) as Record<number, WordReview>;
+  } catch {
+    return {};
+  }
+}
+
+export function saveReviews(
+  reviews: Record<number, WordReview>
+): void {
+  localStorage.setItem(
+    REVIEW_STORAGE_KEY,
+    JSON.stringify(reviews)
+  );
+}
