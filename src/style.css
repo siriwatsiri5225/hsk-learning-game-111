@@ -5,27 +5,409 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
   background: #101827;
-  color: #ffffff;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
 }
 
-main {
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.app {
   min-height: 100vh;
+  padding-bottom: 90px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid #273449;
+  background: #141f30;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #f5c76b;
+  color: #172033;
+  border-radius: 14px;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand small {
+  color: #94a3b8;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.xp-pill {
+  background: #29354a;
+  color: #f5c76b;
+  border-radius: 20px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.content {
+  width: 100%;
+  max-width: 650px;
+  padding: 24px 18px;
+  margin: auto;
+}
+
+.welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #283c59, #19283d);
+  border: 1px solid #3c506b;
+  border-radius: 23px;
+  padding: 25px 20px;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  color: #f5c76b;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 34px;
+  margin: 12px 0 8px;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 26px 0 14px;
+}
+
+p {
+  color: #aebbd0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.mascot {
+  font-size: 65px;
+}
+
+.level-card,
+.mission-card,
+.quiz-card,
+.profile-card {
+  background: #1b293d;
+  border: 1px solid #304158;
+  border-radius: 18px;
+  padding: 19px;
+}
+
+.level-heading {
+  display: flex;
+  justify-content: space-between;
+  color: #f5c76b;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.progress-track {
+  height: 9px;
+  background: #34435a;
+  border-radius: 20px;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #f5c76b;
+  border-radius: 20px;
+}
+
+.level-card p {
+  margin-bottom: 0;
+  font-size: 12px;
+}
+
+.mission-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mission-icon {
+  font-size: 30px;
+}
+
+.mission-info {
+  flex: 1;
+}
+
+.mission-info strong {
+  font-size: 14px;
+}
+
+.mission-info p {
+  margin: 5px 0;
+  font-size: 12px;
+}
+
+.mission-info small {
+  color: #f5c76b;
+}
+
+.mission-card button,
+.primary-button {
+  background: #f5c76b;
+  color: #182337;
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-weight: bold;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  text-align: left;
+  background: #1b293d;
+  border: 1px solid #304158;
+  color: white;
+  border-radius: 17px;
+  padding: 18px;
+}
+
+.mode-card span {
+  font-size: 30px;
+}
+
+.mode-card small,
+.muted {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.study-section {
+  padding-top: 18px;
+}
+
+.word-card {
+  width: 100%;
+  min-height: 270px;
+  margin: 25px 0;
+  padding: 25px;
+  border: 1px solid #53627a;
+  border-radius: 23px;
+  background: linear-gradient(145deg, #283c59, #1b293d);
+  color: white;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  gap: 15px;
+}
+
+.word-hanzi,
+.quiz-word {
+  font-size: 55px;
+  font-weight: bold;
+  color: #f5c76b;
+}
+
+.word-pinyin {
+  color: #cbd5e1;
+  font-size: 21px;
+}
+
+.word-meaning {
+  font-size: 23px;
+}
+
+.word-card small,
+.flip-hint {
+  color: #aebbd0;
+  font-size: 13px;
+}
+
+.study-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.study-actions button {
+  flex: 1;
+}
+
+.secondary-button {
+  background: #29384e;
+  color: white;
+  border: 1px solid #53627a;
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.study-actions .primary-button {
+  padding: 13px 8px;
+}
+
+.quiz-card {
+  margin-top: 25px;
   text-align: center;
 }
 
-h1 {
-  color: #f5c76b;
-  font-size: 32px;
+.quiz-card > small {
+  color: #94a3b8;
 }
 
-p {
-  color: #cbd5e1;
-  font-size: 18px;
+.quiz-word {
+  margin: 20px 0;
+}
+
+.answer-list {
+  display: grid;
+  gap: 10px;
+}
+
+.answer-option {
+  background: #29384e;
+  color: white;
+  border: 1px solid #53627a;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.answer-option.correct {
+  background: #174b3b;
+  border-color: #34d399;
+}
+
+.answer-option.incorrect {
+  background: #572d37;
+  border-color: #fb7185;
+}
+
+.quiz-result {
+  margin: 18px 0;
+  color: #f5c76b;
+  line-height: 1.6;
+}
+
+.full-button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.profile-card {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.profile-avatar {
+  font-size: 60px;
+}
+
+.profile-card h2 {
+  margin: 10px 0;
+}
+
+.profile-card p {
+  color: #f5c76b;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.stat-card {
+  background: #1b293d;
+  border: 1px solid #304158;
+  border-radius: 15px;
+  padding: 17px 8px;
+  text-align: center;
+}
+
+.stat-card strong,
+.stat-card small {
+  display: block;
+}
+
+.stat-card strong {
+  color: #f5c76b;
+  font-size: 23px;
+}
+
+.stat-card small {
+  color: #aebbd0;
+  font-size: 10px;
+  margin-top: 7px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  background: #141f30;
+  border-top: 1px solid #304158;
+  padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+  z-index: 10;
+}
+
+.bottom-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  color: #94a3b8;
+  font-size: 10px;
+  padding: 4px 10px;
+}
+
+.bottom-nav button span {
+  font-size: 20px;
+}
+
+.bottom-nav button.active {
+  color: #f5c76b;
+}
+
+@media (min-width: 600px) {
+  .content {
+    padding-top: 35px;
+  }
 }
