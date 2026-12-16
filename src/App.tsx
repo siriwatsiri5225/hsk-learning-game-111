@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { vocabulary } from "./data/vocabulary";
+import QuizGame from "./components/QuizGame";
 import {
   loadProgress,
   saveProgress,
@@ -15,7 +16,7 @@ import {
   type ReviewStatus,
 } from "./utils/review";
 
-type Tab = "home" | "learn" | "stats";
+type Tab = "home" | "learn" | "stats" | "quiz";
 
 function App() {
   const [tab, setTab] = useState<Tab>("home");
@@ -39,8 +40,7 @@ function App() {
 
   const dueWords = vocabulary.filter((item) => {
     const review = reviews[item.id];
-    if (!review) return false;
-    return new Date(review.nextReview).getTime() <= Date.now();
+    return review && new Date(review.nextReview).getTime() <= Date.now();
   });
 
   function nextWord() {
@@ -78,14 +78,16 @@ function App() {
       };
     });
 
-    if (status === "again") {
-      setProgress((old) => ({
-        ...old,
-        exp: Math.max(0, old.exp - 2),
-      }));
-    }
-
     nextWord();
+  }
+
+  function handleQuizComplete(correct: number, total: number) {
+    setProgress((old) => ({
+      ...old,
+      correct: old.correct + correct,
+      attempts: old.attempts + total,
+      exp: old.exp + correct * 5,
+    }));
   }
 
   return (
@@ -117,6 +119,9 @@ function App() {
         </button>
         <button className={tab === "learn" ? "tab active" : "tab"} onClick={() => setTab("learn")}>
           文 เรียน
+        </button>
+        <button className={tab === "quiz" ? "tab active" : "tab"} onClick={() => setTab("quiz")}>
+          ✎ ทดสอบ
         </button>
         <button className={tab === "stats" ? "tab active" : "tab"} onClick={() => setTab("stats")}>
           ◈ สถิติ
@@ -165,18 +170,20 @@ function App() {
           <div className="panel">
             <div className="panel-title">🔄 คำศัพท์ที่ถึงเวลาทบทวน</div>
             <h2>{dueWords.length} คำ</h2>
-            <p>คำที่ถึงเวลาทบทวนจะปรากฏในระบบนี้</p>
+            <p>กลับมาทบทวนคำที่เคยเรียนแล้ว</p>
             <button
               className="secondary-button"
+              disabled={dueWords.length === 0}
               onClick={() => {
                 if (dueWords.length > 0) {
-                  const index = vocabulary.findIndex((item) => item.id === dueWords[0].id);
+                  const index = vocabulary.findIndex(
+                    (item) => item.id === dueWords[0].id
+                  );
                   setWordIndex(index);
                   setShowAnswer(false);
                   setTab("learn");
                 }
               }}
-              disabled={dueWords.length === 0}
             >
               {dueWords.length > 0 ? "เริ่มทบทวน" : "ยังไม่มีคำที่ต้องทบทวน"}
             </button>
@@ -190,6 +197,17 @@ function App() {
             </div>
             <button className="primary-button" onClick={() => setTab("learn")}>
               เริ่มเรียน
+            </button>
+          </div>
+
+          <div className="action-card">
+            <div className="action-icon">🧠</div>
+            <div className="action-info">
+              <h3>ทดสอบความจำ</h3>
+              <p>ลองทดสอบคำศัพท์ที่เรียนมา</p>
+            </div>
+            <button className="secondary-button" onClick={() => setTab("quiz")}>
+              เริ่มทดสอบ
             </button>
           </div>
         </section>
@@ -217,7 +235,10 @@ function App() {
               <p className="muted">ลองนึกความหมายก่อนเปิดคำตอบ</p>
             )}
 
-            <button className="primary-button wide" onClick={() => setShowAnswer(!showAnswer)}>
+            <button
+              className="primary-button wide"
+              onClick={() => setShowAnswer(!showAnswer)}
+            >
               {showAnswer ? "ซ่อนคำตอบ" : "ดูความหมาย"}
             </button>
 
@@ -228,10 +249,10 @@ function App() {
                 </button>
 
                 <div className="panel">
-                  <div className="panel-title">ประเมินความจำของคุณ</div>
-                  <p>เลือกตามความรู้สึกจริง เพื่อกำหนดเวลาทบทวน</p>
+                  <div className="panel-title">ประเมินความจำ</div>
+                  <p>เลือกตามความรู้สึกจริงของคุณ</p>
                   <button className="quiz-option wide" onClick={() => rateWord("again")}>
-                    ❌ จำไม่ได้ — ทบทวนอีกครั้ง
+                    ❌ จำไม่ได้
                   </button>
                   <button className="quiz-option wide" onClick={() => rateWord("hard")}>
                     😓 จำได้ยาก
@@ -253,10 +274,17 @@ function App() {
         </section>
       )}
 
+      {tab === "quiz" && (
+        <section className="content">
+          <QuizGame onComplete={handleQuizComplete} />
+        </section>
+      )}
+
       {tab === "stats" && (
         <section className="content">
           <div className="eyebrow">YOUR PROGRESS</div>
           <h2>สถิติการเรียน</h2>
+
           <div className="stats-grid">
             <div className="stat-card">
               <span>📚</span>
@@ -280,10 +308,24 @@ function App() {
             <div className="progress-track">
               <div
                 className="progress-fill"
-                style={{ width: `${Math.min((progress.learnedIds.length / vocabulary.length) * 100, 100)}%` }}
+                style={{
+                  width: `${Math.min(
+                    (progress.learnedIds.length / vocabulary.length) * 100,
+                    100
+                  )}%`,
+                }}
               />
             </div>
             <p>{progress.learnedIds.length} / {vocabulary.length} คำ</p>
+          </div>
+
+          <div className="panel">
+            <div className="panel-title">ผลการทดสอบ</div>
+            <p>ทำแบบทดสอบแล้ว {progress.attempts} ข้อ</p>
+            <p>ตอบถูก {progress.correct} ข้อ</p>
+            <p>ความแม่นยำ {progress.attempts > 0
+              ? Math.round((progress.correct / progress.attempts) * 100)
+              : 0}%</p>
           </div>
         </section>
       )}
