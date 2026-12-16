@@ -1,282 +1,262 @@
 
 import { useEffect, useState } from "react";
+import { vocabulary } from "./data/vocabulary";
+import {
+  loadProgress,
+  saveProgress,
+  type GameProgress,
+} from "./utils/storage";
 
-const words = [
-  { hanzi: "你好", pinyin: "nǐ hǎo", meaning: "สวัสดี", example: "你好！" },
-  { hanzi: "谢谢", pinyin: "xiè xie", meaning: "ขอบคุณ", example: "谢谢你！" },
-  { hanzi: "再见", pinyin: "zài jiàn", meaning: "ลาก่อน", example: "明天再见！" },
-  { hanzi: "我", pinyin: "wǒ", meaning: "ฉัน / ผม", example: "我是学生。" },
-  { hanzi: "你", pinyin: "nǐ", meaning: "คุณ", example: "你好吗？" },
-  { hanzi: "是", pinyin: "shì", meaning: "เป็น / คือ / ใช่", example: "我是学生。" },
-  { hanzi: "不", pinyin: "bù", meaning: "ไม่", example: "我不是老师。" },
-  { hanzi: "好", pinyin: "hǎo", meaning: "ดี", example: "很好！" },
-  { hanzi: "学生", pinyin: "xuésheng", meaning: "นักเรียน", example: "我是学生。" },
-  { hanzi: "老师", pinyin: "lǎoshī", meaning: "ครู", example: "她是老师。" },
-  { hanzi: "中国", pinyin: "Zhōngguó", meaning: "ประเทศจีน", example: "我去中国。" },
-  { hanzi: "学习", pinyin: "xuéxí", meaning: "เรียน", example: "我学习中文。" }
-];
+type Tab = "home" | "learn" | "stats";
 
-const questions = [
-  { word: "你好", answer: "สวัสดี", options: ["สวัสดี", "ขอบคุณ", "ลาก่อน", "นักเรียน"] },
-  { word: "谢谢", answer: "ขอบคุณ", options: ["ประเทศจีน", "ขอบคุณ", "ครู", "ไม่"] },
-  { word: "学生", answer: "นักเรียน", options: ["นักเรียน", "สวัสดี", "เรียน", "คุณ"] },
-  { word: "再见", answer: "ลาก่อน", options: ["ดี", "ครู", "ลาก่อน", "ฉัน"] },
-  { word: "老师", answer: "ครู", options: ["คุณ", "ครู", "ไม่", "ประเทศจีน"] }
-];
-
-type Tab = "home" | "learn" | "quiz" | "profile";
-
-export default function App() {
+function App() {
   const [tab, setTab] = useState<Tab>("home");
-  const [index, setIndex] = useState(0);
-  const [show, setShow] = useState(false);
-  const [qIndex, setQIndex] = useState(0);
-  const [selected, setSelected] = useState("");
-  const [answered, setAnswered] = useState(false);
-  const [correct, setCorrect] = useState(0);
+  const [progress, setProgress] = useState<GameProgress>(loadProgress);
+  const [wordIndex, setWordIndex] = useState(0);
+  const [showAnswer, setShowAnswer] = useState(false);
 
-  const [xp, setXp] = useState(() =>
-    Number(localStorage.getItem("hsk-xp") || 0)
-  );
-
-  const [learned, setLearned] = useState<string[]>(() => {
-    try {
-      return JSON.parse(localStorage.getItem("hsk-learned") || "[]");
-    } catch {
-      return [];
-    }
-  });
+  const word = vocabulary[wordIndex];
 
   useEffect(() => {
-    localStorage.setItem("hsk-xp", String(xp));
-    localStorage.setItem("hsk-learned", JSON.stringify(learned));
-  }, [xp, learned]);
+    saveProgress(progress);
+  }, [progress]);
 
-  const word = words[index];
-  const question = questions[qIndex];
-  const level = Math.floor(xp / 100) + 1;
+  const level = Math.floor(progress.exp / 100) + 1;
+  const expInLevel = progress.exp % 100;
 
   function nextWord() {
-    setIndex((index + 1) % words.length);
-    setShow(false);
+    setWordIndex((index) => (index + 1) % vocabulary.length);
+    setShowAnswer(false);
   }
 
-  function learnWord() {
-    if (!learned.includes(word.hanzi)) {
-      setLearned([...learned, word.hanzi]);
-      setXp(xp + 10);
+  function markLearned() {
+    if (progress.learnedIds.includes(word.id)) {
+      nextWord();
+      return;
     }
+
+    setProgress((old) => ({
+      ...old,
+      learnedIds: [...old.learnedIds, word.id],
+      exp: old.exp + 10,
+      todayCount: old.todayCount + 1,
+    }));
+
     nextWord();
   }
 
-  function answer(option: string) {
-    if (answered) return;
-    setSelected(option);
-    setAnswered(true);
-
-    if (option === question.answer) {
-      setCorrect(correct + 1);
-      setXp(xp + 20);
-    }
-  }
-
-  function nextQuestion() {
-    setQIndex((qIndex + 1) % questions.length);
-    setSelected("");
-    setAnswered(false);
-  }
-
   return (
-    <div className="app">
+    <main className="app">
       <header className="topbar">
-        <div className="brand">
-          <div className="brand-icon">中</div>
-          <div>
-            <strong>Chinese Adventure</strong>
-            <small>HSK Learning Journey</small>
-          </div>
+        <div>
+          <div className="brand">✦ LOVE & LANGUAGE ACADEMY</div>
+          <div className="subtitle">Your Chinese learning adventure</div>
         </div>
-        <div className="xp-pill">⭐ {xp} XP</div>
+        <div className="level-badge">LV. {level}</div>
       </header>
 
-      <main className="content">
-        {tab === "home" && (
-          <>
-            <section className="welcome">
-              <div>
-                <span className="eyebrow">YOUR CHINESE JOURNEY</span>
-                <h1>你好！</h1>
-                <p>พร้อมออกผจญภัยเรียนภาษาจีนหรือยัง?</p>
-              </div>
-              <div className="mascot">🐼</div>
-            </section>
+      <section className="hero">
+        <div className="hero-label">CHINESE LEARNING JOURNEY</div>
+        <h1>เรียนภาษาจีน</h1>
+        <p>ค่อย ๆ เรียนรู้ วันละนิด แล้วเก่งขึ้นทุกวัน</p>
 
-            <section className="level-card">
-              <div className="level-heading">
-                <span>LEVEL {level}</span>
-                <span>{xp % 100}/100 XP</span>
-              </div>
-              <div className="progress-track">
-                <div
-                  className="progress-fill"
-                  style={{ width: `${xp % 100}%` }}
-                />
-              </div>
-              <p>สะสม EXP เพื่อเพิ่มระดับ</p>
-            </section>
+        <div className="exp-row">
+          <span>LEVEL {level}</span>
+          <span>{expInLevel}/100 EXP</span>
+        </div>
 
-            <h2>ภารกิจวันนี้</h2>
-            <section className="mission-card">
-              <div className="mission-icon">📖</div>
-              <div className="mission-info">
-                <strong>เรียนรู้คำศัพท์</strong>
-                <p>เรียนคำศัพท์ใหม่และสะสม EXP</p>
-                <small>{learned.length}/{words.length} คำที่เรียนแล้ว</small>
-              </div>
-              <button onClick={() => setTab("learn")}>เริ่มเรียน</button>
-            </section>
+        <div className="progress-track">
+          <div
+            className="progress-fill"
+            style={{ width: `${expInLevel}%` }}
+          />
+        </div>
+      </section>
 
-            <h2>สนามฝึกฝน</h2>
-            <div className="mode-grid">
-              <button className="mode-card" onClick={() => setTab("learn")}>
-                <span>🀄</span>
-                <strong>คลังคำศัพท์</strong>
-                <small>เรียนรู้คำศัพท์จีน</small>
-              </button>
-              <button className="mode-card" onClick={() => setTab("quiz")}>
-                <span>🎯</span>
-                <strong>แบบทดสอบ</strong>
-                <small>ท้าทายความจำ</small>
-              </button>
-            </div>
-          </>
-        )}
-
-        {tab === "learn" && (
-          <section className="study-section">
-            <span className="eyebrow">HSK 1 · VOCABULARY</span>
-            <h1>คลังคำศัพท์</h1>
-            <p className="muted">คำที่ {index + 1} จาก {words.length}</p>
-
-            <button className="word-card" onClick={() => setShow(!show)}>
-              <span className="word-hanzi">{word.hanzi}</span>
-              {show ? (
-                <>
-                  <span className="word-pinyin">{word.pinyin}</span>
-                  <strong className="word-meaning">{word.meaning}</strong>
-                  <small>ตัวอย่าง: {word.example}</small>
-                </>
-              ) : (
-                <span className="flip-hint">แตะเพื่อดูคำอ่านและความหมาย</span>
-              )}
-            </button>
-
-            <div className="study-actions">
-              <button className="secondary-button" onClick={nextWord}>
-                ข้าม
-              </button>
-              <button className="primary-button" onClick={learnWord}>
-                จำได้แล้ว +10 XP
-              </button>
-            </div>
-          </section>
-        )}
-
-        {tab === "quiz" && (
-          <section className="study-section">
-            <span className="eyebrow">DAILY CHALLENGE</span>
-            <h1>ทดสอบคำศัพท์</h1>
-            <p className="muted">เลือกความหมายที่ถูกต้อง</p>
-
-            <div className="quiz-card">
-              <small>คำศัพท์ภาษาจีน</small>
-              <div className="quiz-word">{question.word}</div>
-
-              <div className="answer-list">
-                {question.options.map((option) => {
-                  let cls = "answer-option";
-
-                  if (answered && option === question.answer) {
-                    cls += " correct";
-                  } else if (answered && option === selected) {
-                    cls += " incorrect";
-                  }
-
-                  return (
-                    <button
-                      key={option}
-                      className={cls}
-                      onClick={() => answer(option)}
-                      disabled={answered}
-                    >
-                      {option}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {answered && (
-                <div className="quiz-result">
-                  {selected === question.answer
-                    ? "ถูกต้อง! +20 XP 🎉"
-                    : `คำตอบที่ถูกคือ ${question.answer}`}
-                </div>
-              )}
-
-              {answered && (
-                <button className="primary-button full-button" onClick={nextQuestion}>
-                  ข้อต่อไป
-                </button>
-              )}
-            </div>
-
-            <p className="muted">ตอบถูกแล้ว {correct} ข้อ</p>
-          </section>
-        )}
-
-        {tab === "profile" && (
-          <section className="study-section">
-            <span className="eyebrow">YOUR PROGRESS</span>
-            <h1>ข้อมูลผู้เรียน</h1>
-
-            <div className="profile-card">
-              <div className="profile-avatar">🐼</div>
-              <h2>นักผจญภัยภาษาจีน</h2>
-              <p>LEVEL {level}</p>
-            </div>
-
-            <div className="stat-grid">
-              <div className="stat-card">
-                <strong>{xp}</strong>
-                <small>EXP ทั้งหมด</small>
-              </div>
-              <div className="stat-card">
-                <strong>{learned.length}</strong>
-                <small>คำศัพท์ที่เรียน</small>
-              </div>
-              <div className="stat-card">
-                <strong>{correct}</strong>
-                <small>ตอบถูกในรอบนี้</small>
-              </div>
-            </div>
-          </section>
-        )}
-      </main>
-
-      <nav className="bottom-nav">
-        <button className={tab === "home" ? "active" : ""} onClick={() => setTab("home")}>
-          <span>🏠</span>หน้าหลัก
+      <nav className="tabs">
+        <button
+          className={tab === "home" ? "tab active" : "tab"}
+          onClick={() => setTab("home")}
+        >
+          ⌂ หน้าหลัก
         </button>
-        <button className={tab === "learn" ? "active" : ""} onClick={() => setTab("learn")}>
-          <span>📚</span>เรียน
+        <button
+          className={tab === "learn" ? "tab active" : "tab"}
+          onClick={() => setTab("learn")}
+        >
+          文 เรียน
         </button>
-        <button className={tab === "quiz" ? "active" : ""} onClick={() => setTab("quiz")}>
-          <span>🎯</span>ทดสอบ
-        </button>
-        <button className={tab === "profile" ? "active" : ""} onClick={() => setTab("profile")}>
-          <span>👤</span>โปรไฟล์
+        <button
+          className={tab === "stats" ? "tab active" : "tab"}
+          onClick={() => setTab("stats")}
+        >
+          ◈ สถิติ
         </button>
       </nav>
-    </div>
+
+      {tab === "home" && (
+        <section className="content">
+          <div className="eyebrow">YOUR DAILY JOURNEY</div>
+          <h2>วันนี้มาเรียนกันเถอะ</h2>
+
+          <div className="stats-grid">
+            <div className="stat-card">
+              <span>📚</span>
+              <strong>{progress.learnedIds.length}</strong>
+              <small>คำที่เรียนแล้ว</small>
+            </div>
+
+            <div className="stat-card">
+              <span>⭐</span>
+              <strong>{progress.exp}</strong>
+              <small>EXP ทั้งหมด</small>
+            </div>
+
+            <div className="stat-card">
+              <span>🎯</span>
+              <strong>
+                {progress.todayCount}/{progress.goal}
+              </strong>
+              <small>เป้าหมายวันนี้</small>
+            </div>
+          </div>
+
+          <div className="panel">
+            <div className="panel-title">เป้าหมายคำศัพท์ต่อวัน</div>
+            <p>เลือกจำนวนคำที่เหมาะกับตัวเอง</p>
+
+            <div className="goal-options">
+              {[5, 8, 10, 12, 15].map((goal) => (
+                <button
+                  key={goal}
+                  className={
+                    progress.goal === goal ? "goal active" : "goal"
+                  }
+                  onClick={() =>
+                    setProgress((old) => ({ ...old, goal }))
+                  }
+                >
+                  {goal} คำ
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="action-card">
+            <div className="action-icon">📖</div>
+            <div className="action-info">
+              <h3>เรียนคำศัพท์</h3>
+              <p>เรียนรู้ตัวจีน Pinyin และความหมาย</p>
+            </div>
+            <button
+              className="primary-button"
+              onClick={() => setTab("learn")}
+            >
+              เริ่มเรียน
+            </button>
+          </div>
+        </section>
+      )}
+
+      {tab === "learn" && (
+        <section className="content">
+          <div className="eyebrow">VOCABULARY LEARNING</div>
+          <h2>เรียนรู้คำศัพท์</h2>
+
+          <p className="muted">
+            คำที่ {wordIndex + 1} จาก {vocabulary.length} คำ
+          </p>
+
+          <div className="word-card">
+            <span className="category">{word.category}</span>
+
+            <div className="hanzi">{word.hanzi}</div>
+            <div className="pinyin">{word.pinyin}</div>
+
+            {showAnswer ? (
+              <div className="answer-area">
+                <div className="meaning">{word.meaning}</div>
+                <div className="example">{word.example}</div>
+                <div>{word.examplePinyin}</div>
+                <div className="muted">{word.exampleMeaning}</div>
+              </div>
+            ) : (
+              <p className="muted">ลองนึกความหมายก่อนเปิดคำตอบ</p>
+            )}
+
+            <button
+              className="primary-button wide"
+              onClick={() => setShowAnswer(!showAnswer)}
+            >
+              {showAnswer ? "ซ่อนคำตอบ" : "ดูความหมาย"}
+            </button>
+
+            {showAnswer && (
+              <button
+                className="success-button wide"
+                onClick={markLearned}
+              >
+                ✓ จำคำนี้ได้แล้ว (+10 EXP)
+              </button>
+            )}
+
+            <button className="text-button" onClick={nextWord}>
+              ข้ามคำนี้ →
+            </button>
+          </div>
+        </section>
+      )}
+
+      {tab === "stats" && (
+        <section className="content">
+          <div className="eyebrow">YOUR PROGRESS</div>
+          <h2>สถิติการเรียน</h2>
+
+          <div className="stats-grid">
+            <div className="stat-card">
+              <span>📚</span>
+              <strong>{progress.learnedIds.length}</strong>
+              <small>คำที่เรียนแล้ว</small>
+            </div>
+
+            <div className="stat-card">
+              <span>⭐</span>
+              <strong>{progress.exp}</strong>
+              <small>EXP</small>
+            </div>
+
+            <div className="stat-card">
+              <span>🎯</span>
+              <strong>LV. {level}</strong>
+              <small>Level ปัจจุบัน</small>
+            </div>
+          </div>
+
+          <div className="panel">
+            <div className="panel-title">ความคืบหน้าคำศัพท์</div>
+            <div className="progress-track">
+              <div
+                className="progress-fill"
+                style={{
+                  width: `${
+                    (progress.learnedIds.length / vocabulary.length) * 100
+                  }%`,
+                }}
+              />
+            </div>
+            <p>
+              {progress.learnedIds.length} / {vocabulary.length} คำ
+            </p>
+          </div>
+        </section>
+      )}
+
+      <footer className="footer">
+        LOVE & LANGUAGE ACADEMY
+        <p>Learn a little. Grow every day.</p>
+      </footer>
+    </main>
   );
 }
+
+export default App;
