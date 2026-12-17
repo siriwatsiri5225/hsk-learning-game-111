@@ -4,8 +4,6 @@ import {vocabulary,type Vocabulary} from "./data/vocabulary";
 import AnimePortrait from "./components/AnimePortrait";
 import type { QuestTarget } from "./components/DailyQuestBoard";
 import type { AcademyItem } from "./components/AcademyLife";
-import VocabularyStudio from "./components/VocabularyStudio";
-import SaveBackup from "./components/SaveBackup";
 import {getWeekKey,loadProgress,markStudyActivity,saveProgress,type GameProgress} from "./utils/storage";
 import {createReview,isDueForReview,loadReviews,saveReviews,updateReview,type WordReview,type ReviewStatus,type ReviewState} from "./utils/review";
 
@@ -16,6 +14,8 @@ const CharacterInteraction = lazy(() => import("./components/CharacterInteractio
 const DailyQuestBoard = lazy(() => import("./components/DailyQuestBoard"));
 const WeeklyQuestBoard = lazy(() => import("./components/WeeklyQuestBoard"));
 const AcademyLife = lazy(() => import("./components/AcademyLife"));
+const VocabularyStudio = lazy(() => import("./components/VocabularyStudio"));
+const SaveBackup = lazy(() => import("./components/SaveBackup"));
 
 type Page="home"|"learn"|"practice"|"story"|"academy"|"profile";
 type LearningPath="hsk"|"category"|"situation";
