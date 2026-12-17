@@ -1,5 +1,4 @@
 import "./AnimePortrait.css";
-import { animeCastSheet } from "../data/animeCastSheet";
 
 export type AnimeCharacterId = "lin" | "meiling" | "yuqi" | "chen" | "kai";
 
@@ -9,13 +8,21 @@ type Props = {
   className?: string;
 };
 
+const portraitSources: Record<AnimeCharacterId, string> = {
+  lin: "/characters/anime/lin.webp",
+  meiling: "/characters/anime/meiling.webp",
+  yuqi: "/characters/anime/yuqi.webp",
+  chen: "/characters/anime/chen.webp",
+  kai: "/characters/anime/kai.webp",
+};
+
 export default function AnimePortrait({ characterId, alt, className = "" }: Props) {
   return (
     <div
       className={`anime-portrait anime-portrait-${characterId} ${className}`}
       role="img"
       aria-label={alt}
-      style={{ backgroundImage: `url("${animeCastSheet}")` }}
+      style={{ backgroundImage: `url("${portraitSources[characterId]}")` }}
     />
   );
 }
