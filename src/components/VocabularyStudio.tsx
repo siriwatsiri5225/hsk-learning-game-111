@@ -358,7 +358,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
               <strong>{currentStudyWord.example || "ยังไม่มีประโยคตัวอย่าง"}</strong>
               <span>{currentStudyWord.examplePinyin}</span>
               {currentStudyWord.exampleMeaning && (
-                <p><b>{currentStudyWord.exampleMeaningLanguage === "en" ? "English" : currentStudyWord.translationStatus === "ai-draft-needs-review" ? "คำแปลไทยฉบับร่าง" : "คำแปลไทย"}</b> · {currentStudyWord.exampleMeaning}</p>
+                <p><b>{currentStudyWord.exampleMeaningLanguage === "en" ? "English" : (currentStudyWord.translationStatus === "ai-draft-needs-review" || currentStudyWord.exampleTranslationStatus === "ai-draft-needs-review") ? "คำแปลไทยฉบับร่าง" : "คำแปลไทย"}</b> · {currentStudyWord.exampleMeaning}</p>
               )}
             </div>
           )}
@@ -374,7 +374,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
             </div>
           )}
         </div>
-        <p className="vs-source-note">เสียงอ่านใช้เสียงสังเคราะห์จากเบราว์เซอร์ · {currentStudyWord.translationStatus === "ai-draft-needs-review" ? "คำแปลไทยฉบับร่าง ต้องตรวจทานก่อนใช้เป็นสื่อทางการ" : currentStudyWord.meaningLanguage === "en" ? "รายการนี้ยังใช้คำอธิบายภาษาอังกฤษจากแหล่งข้อมูล" : "คำแปลไทย"}</p>
+        <p className="vs-source-note">เสียงอ่านใช้เสียงสังเคราะห์จากเบราว์เซอร์ · {(currentStudyWord.translationStatus === "ai-draft-needs-review" || currentStudyWord.exampleTranslationStatus === "ai-draft-needs-review") ? "คำแปลไทยฉบับร่าง ต้องตรวจทานก่อนใช้เป็นสื่อทางการ" : currentStudyWord.meaningLanguage === "en" ? "รายการนี้ยังใช้คำอธิบายภาษาอังกฤษจากแหล่งข้อมูล" : "คำแปลไทย"}</p>
       </section>
     );
   }
@@ -493,7 +493,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
                 {filteredWords.length > pageSize && <button className="vs-load-more" onClick={() => setPageSize((value) => value + 60)}>แสดงเพิ่มอีก 60 คำ · เหลือ {filteredWords.length - pageSize} คำ</button>}
               </>
             )}
-            <div className="vs-library-foot">HSK 2 มีคำแปลไทยฉบับร่างครบ 200 คำและประโยคตัวอย่าง แต่ยังต้องตรวจทาน · HSK 3–6 ยังคงแสดงคำอธิบายภาษาอังกฤษจากแหล่งข้อมูลและยังไม่ได้แปลเป็นไทย</div>
+            <div className="vs-library-foot">HSK 1 มีคำแปลความหมายไทยและประโยคตัวอย่างไทยฉบับร่าง 300 รายการ · HSK 2 มีคำแปลไทยฉบับร่าง 200 คำและประโยคตัวอย่าง · ทั้งสองระดับยังต้องตรวจทาน · HSK 3–6 ยังคงแสดงคำอธิบายภาษาอังกฤษจากแหล่งข้อมูล</div>
           </div>
         </>
       )}
