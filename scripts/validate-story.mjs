@@ -25,7 +25,11 @@ for (const speaker of speakers) {
 for (const character of ["lin", "meiling", "yuqi", "chen", "kai", "protagonist"]) {
   const image = resolve(root, `public/characters/${character}.svg`);
   assert(existsSync(image), `Missing portrait asset: public/characters/${character}.svg`);
-  if (character === "protagonist") {\n    assert(player.includes("characters/\u0024{line.speaker}.svg"), "Protagonist portrait is not used by the StoryPlayer.");\n  } else {\n    assert(app.includes(`id:"${character}"`), `Missing character profile in App.tsx: ${character}.`);\n  }
+  if (character === "protagonist") {
+    assert(player.includes("characters/" + "${line.speaker}" + ".svg"), "Protagonist portrait is not used by the StoryPlayer.");
+  } else {
+    assert(app.includes(`id:"${character}"`), `Missing character profile in App.tsx: ${character}.`);
+  }
 }
 
 const chineseLines = [...story.matchAll(/chinese: "([^"]+)"/g)].map((match) => match[1]);
