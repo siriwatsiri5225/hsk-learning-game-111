@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Check, Clock3, Gift, Heart, Lamp, Music, Sparkles, Star, Ticket, Trophy, Utensils } from "lucide-react";
+import { BookOpen, Check, Clock3, Lamp, Music, Sparkles, Ticket, Trophy, Utensils } from "lucide-react";
 import AnimePortrait, { type AnimeCharacterId } from "./AnimePortrait";
 import { getWeekKey } from "../utils/storage";
 import "./CampusEventHub.css";
@@ -244,8 +244,8 @@ function loadSave(): EventSave {
 
 export default function CampusEventHub({ attendedDays, hasVisitedToday, onBondChange, onReward }: Props) {
   const [save, setSave] = useState<EventSave>(loadSave);
-  const dailyLock = useRef(false);
-  const festivalLock = useRef(false);
+  const dailyLock = useRef<string | null>(null);
+  const festivalLock = useRef<string | null>(null);
   const today = todayKey();
   const week = getWeekKey();
   const dailyEvent = dailyEvents[stableIndex(today + "-love-language", dailyEvents.length)];
@@ -271,8 +271,8 @@ export default function CampusEventHub({ attendedDays, hasVisitedToday, onBondCh
   }, [today, week]);
 
   function claimDaily(choice: DailyChoice) {
-    if (!hasVisitedToday || dailyCompleted || dailyLock.current) return;
-    dailyLock.current = true;
+    if (!hasVisitedToday || dailyCompleted || dailyLock.current === today) return;
+    dailyLock.current = today;
     setSave((old) => {
       if (old.dailyDate === today && old.dailyChoiceId) return old;
       return {
@@ -287,8 +287,8 @@ export default function CampusEventHub({ attendedDays, hasVisitedToday, onBondCh
   }
 
   function claimFestival(choice: FestivalChoice) {
-    if (!festivalUnlocked || festivalCompleted || festivalLock.current) return;
-    festivalLock.current = true;
+    if (!festivalUnlocked || festivalCompleted || festivalLock.current === week) return;
+    festivalLock.current = week;
     setSave((old) => {
       if (old.festivalWeek === week && old.festivalChoiceId) return old;
       return {
@@ -318,7 +318,7 @@ export default function CampusEventHub({ attendedDays, hasVisitedToday, onBondCh
               <small>{dailyEvent.place} · พบ {dailyEvent.name}</small>
               <h4>{dailyEvent.title}</h4>
               <p>{dailyEvent.opening}</p>
-              <div className="campus-event-language"><span>HSK 1 VOCAB</span><b>{dailyEvent.chinese}</b><strong>{dailyEvent.pinyin}</strong><em>{dailyEvent.meaning}</em></div>
+              <div className="campus-event-language"><span>HSK VOCAB</span><b>{dailyEvent.chinese}</b><strong>{dailyEvent.pinyin}</strong><em>{dailyEvent.meaning}</em></div>
               {dailyCompleted ? (
                 <div className="campus-event-complete"><Check size={15} /><div><b>เหตุการณ์วันนี้เสร็จแล้ว</b><p>{selectedDailyChoice?.response ?? "คุณเลือกเส้นทางของวันนี้เรียบร้อยแล้ว"}</p></div></div>
               ) : (
@@ -338,7 +338,7 @@ export default function CampusEventHub({ attendedDays, hasVisitedToday, onBondCh
           <div className="campus-festival-symbol"><Lamp size={31} /></div>
           <div><small>{festival.subtitle}</small><h4>{festival.title}</h4><p>{festival.place} · {festival.opening}</p></div>
         </div>
-        <div className="campus-festival-language"><span>HSK 1 VOCAB</span><b>{festival.chinese}</b><strong>{festival.pinyin}</strong><em>{festival.meaning}</em></div>
+        <div className="campus-festival-language"><span>HSK VOCAB</span><b>{festival.chinese}</b><strong>{festival.pinyin}</strong><em>{festival.meaning}</em></div>
         {!festivalUnlocked ? (
           <div className="campus-event-locked"><Trophy size={18} /><span>เข้าร่วมกิจกรรมในมหาวิทยาลัยให้ครบ 2 วันในสัปดาห์นี้ เพื่อปลดล็อกเทศกาล ({Math.min(attendedDays, 2)}/2 วัน)</span></div>
         ) : festivalCompleted ? (
