@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" role="img" aria-labelledby="title desc">
+<title id="title">Thai international student · Protagonist</title><desc id="desc">Original vector-style anime portrait of a Thai first-year international student.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7e9f1"/><stop offset="1" stop-color="#9ba9c1"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#374053"/><stop offset=".6" stop-color="#171f2d"/><stop offset="1" stop-color="#4b5260"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#354964"/><stop offset="1" stop-color="#17243d"/></linearGradient>
+ <radialGradient id="skin"><stop stop-color="#ffe5d7"/><stop offset="1" stop-color="#dba992"/></radialGradient>
+</defs>
+<rect width="300" height="420" rx="18" fill="url(#bg)"/>
+<circle cx="150" cy="165" r="113" fill="#fff" opacity=".28"/>
+<path d="M36 420c8-67 37-96 98-111l17 21 17-21c58 15 79 47 87 111Z" fill="url(#cloth)"/>
+<path d="M135 310 151 331 168 310 151 408Z" fill="#e9edf3"/>
+<path d="M146 338h12v64h-12Z" fill="#879bb2"/>
+<path d="M115 232h77v94h-77Z" fill="url(#skin)"/>
+<path d="M75 184C57 95 105 45 160 49c76 4 99 62 78 150l-17 125H81Z" fill="url(#hair)"/>
+<ellipse cx="151" cy="170" rx="65" ry="85" fill="url(#skin)" stroke="#b78373" stroke-width="1.5"/>
+<path d="M89 158C76 89 117 46 164 55c47 8 70 45 57 105-16-9-29-33-31-54-18 22-45 38-78 40-7 22-13 35-23 48Z" fill="url(#hair)"/>
+<path d="M97 151q-4 78 9 151l-22 7c-21-65-18-125 13-158Zm107-6q12 75-3 157l23 6c21-70 13-131-20-163Z" fill="#273143"/>
+<path d="M105 154q18-11 36-2m24 0q19-13 37 1" fill="none" stroke="#252b39" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="125" cy="177" rx="13" ry="18" fill="#fff9f3"/><ellipse cx="181" cy="177" rx="13" ry="18" fill="#fff9f3"/>
+<ellipse cx="126" cy="180" rx="7" ry="12" fill="#725b4c"/><ellipse cx="180" cy="180" rx="7" ry="12" fill="#725b4c"/>
+<ellipse cx="127" cy="183" rx="3.8" ry="7" fill="#20222a"/><ellipse cx="180" cy="183" rx="3.8" ry="7" fill="#20222a"/>
+<circle cx="129" cy="172" r="3" fill="#fff"/><circle cx="183" cy="172" r="3" fill="#fff"/>
+<path d="M151 185q-4 13 0 16" fill="none" stroke="#b77d6d" stroke-width="2"/>
+<path d="M139 214q13 6 26 0" fill="none" stroke="#a85c5e" stroke-width="3" stroke-linecap="round"/>
+<path d="M37 61 43 76 58 82 43 88 37 103 31 88 16 82 31 76Z" fill="#fff" opacity=".6"/>
+<circle cx="254" cy="72" r="4" fill="#fff"/><circle cx="39" cy="248" r="3" fill="#fff"/>
+<rect x="15" y="15" width="270" height="390" rx="13" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+<text x="24" y="382" font-family="sans-serif" font-size="9" letter-spacing="2" fill="#fff" opacity=".85">A NEW STUDENT · XINZHENG</text>
+</svg>
