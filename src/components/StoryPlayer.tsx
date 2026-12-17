@@ -60,12 +60,14 @@ function affinityLabel(score: number): string {
 
 export default function StoryPlayer({ onComplete }: Props) {
   const [save, setSave] = useState<StorySave>(loadStory);
-  const [typedCount, setTypedCount] = useState(0);
+  const [typedState, setTypedState] = useState({ key: "", count: 0 });
   const completionHandled = useRef(save.completed);
   const choiceLock = useRef<string | null>(null);
   const scene = chapterOne[save.sceneIndex];
   const line = scene.lines[save.lineIndex];
   const lineCharacters = Array.from(line.text);
+  const lineKey = `${scene.id}:${save.lineIndex}`;
+  const typedCount = typedState.key === lineKey ? typedState.count : 0;
   const isTyping = typedCount < lineCharacters.length;
   const visibleText = lineCharacters.slice(0, typedCount).join("");
   const speaker = storyCharacters[line.speaker];
@@ -85,21 +87,21 @@ export default function StoryPlayer({ onComplete }: Props) {
     const characterCount = Array.from(line.text).length;
     const reduceMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion || characterCount === 0) {
-      setTypedCount(characterCount);
+      setTypedState({ key: lineKey, count: characterCount });
       return;
     }
-    setTypedCount(0);
+    setTypedState({ key: lineKey, count: 0 });
     const timer = window.setInterval(() => {
-      setTypedCount((current) => {
-        if (current >= characterCount) {
+      setTypedState((current) => {
+        if (current.key !== lineKey || current.count >= characterCount) {
           window.clearInterval(timer);
           return current;
         }
-        return current + 1;
+        return { key: lineKey, count: current.count + 1 };
       });
     }, 22);
     return () => window.clearInterval(timer);
-  }, [scene.id, save.lineIndex, line.text]);
+  }, [lineKey, line.text]);
 
   useEffect(() => {
     choiceLock.current = null;
@@ -115,7 +117,7 @@ export default function StoryPlayer({ onComplete }: Props) {
 
   function advance() {
     if (isTyping) {
-      setTypedCount(lineCharacters.length);
+      setTypedState({ key: lineKey, count: lineCharacters.length });
       return;
     }
     if (save.lineIndex < scene.lines.length - 1) {
