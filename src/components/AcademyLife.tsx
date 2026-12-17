@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import {
-  BookOpen, Check, Coins, Coffee, Crown, Flower2, Gift, Glasses,
+  BookOpen, Check, Coins, Coffee, Flower2, Gift, Glasses,
   Heart, Music, Package, Shirt, ShoppingBag, Sparkles, Star,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
