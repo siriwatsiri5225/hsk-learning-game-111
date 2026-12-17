@@ -1,0 +1,41 @@
+.weekly-quest-board{margin:17px 0 25px;padding:20px;border:1px solid #e5e0d6;border-radius:15px;background:linear-gradient(135deg,#fffdfa,#f8f6f0)}
+.weekly-quest-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:15px}
+.weekly-quest-heading h2{margin:4px 0;color:#26344b;font:700 21px Georgia,"Noto Serif Thai",serif}
+.weekly-quest-heading p{margin:0;color:#898d96;font-size:10px;line-height:1.7}
+.weekly-quest-period{display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex-shrink:0;padding:8px 11px;border:1px solid #e4dccb;border-radius:8px;background:#fffdfa}
+.weekly-quest-period span{font-size:7px;letter-spacing:1.3px;color:#a58a5d}
+.weekly-quest-period b{font-size:10px;color:#6c7180;font-weight:600}
+.weekly-quest-summary{display:grid;grid-template-columns:auto minmax(100px,1fr);align-items:center;gap:15px;padding:11px 13px;margin-bottom:13px;border:1px solid #eee8dd;border-radius:9px;background:#fffefa}
+.weekly-quest-summary-copy{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.weekly-quest-summary-copy strong{color:#967748;font-size:17px;font-variant-numeric:tabular-nums}
+.weekly-quest-summary-copy span{color:#6c7583;font-size:9px}
+.weekly-quest-summary-copy small{width:100%;color:#99958a;font-size:8px}
+.weekly-quest-summary-track{height:7px;border-radius:10px;background:#eeeae2;overflow:hidden}
+.weekly-quest-summary-track i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#c6ac7b,#947346);transition:width .25s}
+.weekly-quest-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.weekly-quest-card{display:flex;flex-direction:column;min-width:0;padding:12px;border:1px solid #e9e3d9;border-radius:10px;background:#fffefa}
+.weekly-quest-card.complete{border-color:#d8e3d9}
+.weekly-quest-card-top{display:flex;justify-content:space-between;align-items:center;gap:7px}
+.weekly-quest-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:#9d8050;background:#f5efdf}
+.weekly-quest-card-top small{color:#92938d;font-size:8px}
+.weekly-quest-card.complete .weekly-quest-card-top small{color:#64816d}
+.weekly-quest-card h3{margin:9px 0 5px;color:#303c51;font-size:11px}
+.weekly-quest-card>p{min-height:34px;margin:0;color:#898e98;font-size:8px;line-height:1.7}
+.weekly-quest-progress-meta{display:flex;justify-content:space-between;gap:5px;margin-top:10px;color:#98958e;font-size:8px}
+.weekly-quest-progress-meta b{color:#6f7784;font-variant-numeric:tabular-nums}
+.weekly-quest-progress{height:5px;margin:5px 0 9px;border-radius:8px;background:#eeeae2;overflow:hidden}
+.weekly-quest-progress i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#c9af7a,#967545);transition:width .25s}
+.weekly-quest-sponsor{color:#9b9a92;font-size:8px}
+.weekly-quest-sponsor b{color:#726b5f}
+.weekly-quest-rewards{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0;color:#927648;font-size:8px}
+.weekly-quest-rewards span{display:inline-flex;align-items:center;gap:4px}
+.weekly-quest-button{display:flex;justify-content:center;align-items:center;gap:6px;min-height:31px;margin-top:auto;padding:6px 8px;border:1px solid #e5dfd5;border-radius:6px;color:#707887;background:#fffefa;font-size:8px;cursor:pointer}
+.weekly-quest-button:hover:not(:disabled){border-color:#b99a62;color:#876b40;background:#fbf6eb}
+.weekly-quest-button.claim{border-color:#b99a62;color:white;background:#987846}
+.weekly-quest-button.claimed{border-color:#dce7df;color:#66816f;background:#edf4ef;cursor:default}
+.weekly-quest-button:disabled{opacity:1}
+.weekly-quest-footnote{display:flex;align-items:center;gap:6px;margin:12px 0 0;color:#9b9488;font-size:8px}
+.weekly-quest-footnote svg{color:#b1945f;flex-shrink:0}
+@media(max-width:1050px){.weekly-quest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.weekly-quest-board{padding:15px}.weekly-quest-heading{flex-direction:column}.weekly-quest-period{align-items:flex-start}.weekly-quest-card{padding:10px}.weekly-quest-card>p{min-height:unset}}
+@media(max-width:420px){.weekly-quest-grid{grid-template-columns:1fr}.weekly-quest-card{padding:12px}.weekly-quest-card>p{min-height:unset}.weekly-quest-summary{grid-template-columns:1fr}.weekly-quest-heading h2{font-size:18px}}
