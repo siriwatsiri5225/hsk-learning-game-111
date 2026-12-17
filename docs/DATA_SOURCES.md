@@ -57,3 +57,5 @@
 - HSK 4: Thai draft glosses and Thai example-sentence translations are now present for entries 1–200 of 1,000.
 - Entries 2001–2200 are marked `ai-draft-needs-review`; entries 2201 onward remain in English and marked `needs-thai-review`.
 - Do not report HSK 4 as fully localized until all 1,000 entries have draft translations and then complete editorial review.
+
+- HSK 4 progress update: entries 2001–2300 now contain Thai draft glosses and Thai example-sentence translations (300/1,000). Entries 2301–3000 remain English pending Thai localization.
