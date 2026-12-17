@@ -60,13 +60,17 @@ function affinityLabel(score: number): string {
 
 export default function StoryPlayer({ onComplete }: Props) {
   const [save, setSave] = useState<StorySave>(loadStory);
+  const [typedCount, setTypedCount] = useState(0);
   const completionHandled = useRef(save.completed);
   const choiceLock = useRef<string | null>(null);
   const scene = chapterOne[save.sceneIndex];
   const line = scene.lines[save.lineIndex];
+  const lineCharacters = Array.from(line.text);
+  const isTyping = typedCount < lineCharacters.length;
+  const visibleText = lineCharacters.slice(0, typedCount).join("");
   const speaker = storyCharacters[line.speaker];
   const atLastLine = save.lineIndex >= scene.lines.length - 1;
-  const choicesVisible = atLastLine && Boolean(scene.choices?.length);
+  const choicesVisible = atLastLine && !isTyping && Boolean(scene.choices?.length);
   const progressPercent = save.completed ? 100 : Math.round(((save.sceneIndex + save.lineIndex / scene.lines.length) / chapterOne.length) * 100);
 
   useEffect(() => {
@@ -76,6 +80,26 @@ export default function StoryPlayer({ onComplete }: Props) {
       // The story remains playable even when browser storage is unavailable.
     }
   }, [save]);
+
+  useEffect(() => {
+    const characterCount = Array.from(line.text).length;
+    const reduceMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || characterCount === 0) {
+      setTypedCount(characterCount);
+      return;
+    }
+    setTypedCount(0);
+    const timer = window.setInterval(() => {
+      setTypedCount((current) => {
+        if (current >= characterCount) {
+          window.clearInterval(timer);
+          return current;
+        }
+        return current + 1;
+      });
+    }, 22);
+    return () => window.clearInterval(timer);
+  }, [scene.id, save.lineIndex, line.text]);
 
   useEffect(() => {
     choiceLock.current = null;
@@ -90,6 +114,10 @@ export default function StoryPlayer({ onComplete }: Props) {
   }
 
   function advance() {
+    if (isTyping) {
+      setTypedCount(lineCharacters.length);
+      return;
+    }
     if (save.lineIndex < scene.lines.length - 1) {
       setSave({ ...save, lineIndex: save.lineIndex + 1 });
       return;
@@ -157,7 +185,7 @@ export default function StoryPlayer({ onComplete }: Props) {
           <div className={`story-speaker-mark speaker-${speaker.color}`}>{speaker.initial}</div>
           <div className="story-dialogue-content">
             <div className="story-speaker-meta"><b>{speaker.name}</b><small>{speaker.role}</small></div>
-            <p className="story-line-text">{line.text}</p>
+            <p className="story-line-text" aria-live="polite">{visibleText}{isTyping && <span className="story-type-caret" aria-hidden="true">▍</span>}</p>
             {line.chinese && (
               <div className="story-language-card">
                 <strong>{line.chinese}</strong>
@@ -179,7 +207,7 @@ export default function StoryPlayer({ onComplete }: Props) {
         ) : (
           <div className="story-player-footer">
             <span>อ่านและเลือกในแบบของคุณ</span>
-            <button className="button button-primary" onClick={advance}>{save.sceneIndex === chapterOne.length - 1 && atLastLine ? "จบบทที่ 1" : "ดำเนินเรื่องต่อ"} <ChevronRight size={16} /></button>
+            <button className="button button-primary" onClick={advance}>{isTyping ? "แสดงข้อความทั้งหมด" : save.sceneIndex === chapterOne.length - 1 && atLastLine ? "จบบทที่ 1" : "ดำเนินเรื่องต่อ"} <ChevronRight size={16} /></button>
           </div>
         )}
       </section>
