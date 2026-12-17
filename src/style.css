@@ -226,3 +226,6 @@
 .save-backup-status.error{color:#a04f4b}
 .save-backup-footnote{font-size:8px;line-height:1.7;color:#a19b90;margin:12px 0 0}
 @media(max-width:520px){.save-backup-card{padding:15px}.save-backup-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.save-backup-actions{display:grid}.save-backup-actions .button{justify-content:center}}
+
+/* Lazy page loading placeholder */
+.component-loading{min-height:34vh;display:grid;place-items:center;color:#9a8968;font-size:11px;letter-spacing:.2px}
