@@ -199,7 +199,7 @@ export default function StoryPlayer({ onComplete }: Props) {
         </div>
         <div className="story-progress-track"><i style={{ width: `${progressPercent}%` }} /></div>
         <div className="story-dialogue-area">
-          <div className={`story-speaker-mark speaker-${speaker.color}`}>{line.speaker === "narrator" ? speaker.initial : <AnimePortrait className="story-character-portrait" characterId={line.speaker as "lin"|"meiling"|"yuqi"|"chen"|"kai"} alt={speaker.name}/>}</div>
+          <div className={`story-speaker-mark speaker-${speaker.color}`}>{line.speaker === "narrator" ? speaker.initial : line.speaker === "protagonist" ? <img src="/characters/protagonist.svg" alt={speaker.name}/> : <AnimePortrait className="story-character-portrait" characterId={line.speaker as "lin"|"meiling"|"yuqi"|"chen"|"kai"} alt={speaker.name}/>}</div>
           <div className="story-dialogue-content">
             <div className="story-speaker-meta"><b>{speaker.name}</b><small>{speaker.role}</small></div>
             <p className="story-line-text" aria-live="polite">{visibleText}{isTyping && <span className="story-type-caret" aria-hidden="true">▍</span>}</p>
