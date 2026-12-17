@@ -2,14 +2,14 @@ export type GameProgress = {
   learnedIds:number[]; backlogIds:number[]; exp:number; goal:number; correct:number; attempts:number;
   listeningCorrect:number; listeningAttempts:number; grammarCorrect:number; grammarAttempts:number; restDays:number[]; streak:number; lastStudyDate:string;
   todayCount:number; todayDate:string; todayReviewCount:number; todayReviewedIds:number[]; todayListeningCorrect:number; todayGrammarCorrect:number;
-  coins:number; claimedQuestIds:string[];
+  coins:number; claimedQuestIds:string[]; ownedCosmeticIds:string[]; equippedOutfitId:string|null; equippedAccessoryId:string|null; giftInventory:Record<string,number>;
 };
 const STORAGE_KEY="hsk-learning-game-progress";
 const LEGACY_ID_MAP:Record<number,number>={1:1146,2:1221,3:1200,4:1204,5:1071,6:1188,7:1013,8:1115,9:1144,10:1241};
 function todayKey():string {
  const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
-const defaults=():GameProgress=>({learnedIds:[],backlogIds:[],exp:0,goal:7,correct:0,attempts:0,listeningCorrect:0,listeningAttempts:0,grammarCorrect:0,grammarAttempts:0,restDays:[0,6],streak:0,lastStudyDate:"",todayCount:0,todayDate:todayKey(),todayReviewCount:0,todayReviewedIds:[],todayListeningCorrect:0,todayGrammarCorrect:0,coins:0,claimedQuestIds:[]});
+const defaults=():GameProgress=>({learnedIds:[],backlogIds:[],exp:0,goal:7,correct:0,attempts:0,listeningCorrect:0,listeningAttempts:0,grammarCorrect:0,grammarAttempts:0,restDays:[0,6],streak:0,lastStudyDate:"",todayCount:0,todayDate:todayKey(),todayReviewCount:0,todayReviewedIds:[],todayListeningCorrect:0,todayGrammarCorrect:0,coins:0,claimedQuestIds:[],ownedCosmeticIds:[],equippedOutfitId:null,equippedAccessoryId:null,giftInventory:{}});
 function storage():Storage|null { try{return typeof window==="undefined"?null:window.localStorage;}catch{return null;} }
 export function loadProgress():GameProgress {
  try {
@@ -37,7 +37,7 @@ export function loadProgress():GameProgress {
    todayListeningCorrect:Number.isFinite(parsed.todayListeningCorrect)?Math.max(0,Number(parsed.todayListeningCorrect)):0,
    todayGrammarCorrect:Number.isFinite(parsed.todayGrammarCorrect)?Math.max(0,Number(parsed.todayGrammarCorrect)):0,
    coins:Number.isFinite(parsed.coins)?Math.max(0,Number(parsed.coins)):0,
-   claimedQuestIds:Array.isArray(parsed.claimedQuestIds)?[...new Set(parsed.claimedQuestIds.filter((id):id is string=>typeof id==="string"))]:[]
+   claimedQuestIds:Array.isArray(parsed.claimedQuestIds)?[...new Set(parsed.claimedQuestIds.filter((id):id is string=>typeof id==="string"))]:[],\n   ownedCosmeticIds:Array.isArray(parsed.ownedCosmeticIds)?[...new Set(parsed.ownedCosmeticIds.filter((id):id is string=>typeof id==="string"))]:[],\n   equippedOutfitId:typeof parsed.equippedOutfitId==="string"?parsed.equippedOutfitId:null,\n   equippedAccessoryId:typeof parsed.equippedAccessoryId==="string"?parsed.equippedAccessoryId:null,\n   giftInventory:parsed.giftInventory&&typeof parsed.giftInventory==="object"&&!Array.isArray(parsed.giftInventory)?Object.fromEntries(Object.entries(parsed.giftInventory).filter((entry):entry is [string,number]=>typeof entry[0]==="string"&&Number.isInteger(entry[1])&&Number(entry[1])>0)):{}
   };
   if(value.todayDate!==todayKey()){
    value.todayCount=0;
