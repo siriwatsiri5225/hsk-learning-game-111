@@ -14,7 +14,7 @@
 .academy-life-emblem small{margin-top:6px;font-size:7px;letter-spacing:2px}
 .academy-life-orbit{position:absolute;inset:9px;border:1px dashed #b99a6270;border-radius:50%;animation:academyOrbit 32s linear infinite}
 @keyframes academyOrbit{to{transform:rotate(360deg)}}
-.academy-life-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0 0 23px;padding:5px;border:1px solid #e7e1d6;border-radius:11px;background:#f7f5f0}
+.academy-life-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:0 0 23px;padding:5px;border:1px solid #e7e1d6;border-radius:11px;background:#f7f5f0}
 .academy-life-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:9px;border:0;border-radius:8px;color:#7c8190;background:transparent;font-size:11px;font-weight:600;cursor:pointer;transition:background .18s,color .18s}
 .academy-life-tabs button.active{color:#8f6e3d;background:#fffdfa;box-shadow:0 2px 9px #17243d0d}
 .academy-life-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:14px}
@@ -131,3 +131,6 @@
 @media(max-width:760px){.academy-life-tabs{gap:3px}.academy-life-tabs button{flex-direction:column;gap:4px;min-height:52px;padding:6px 2px;font-size:8px}.academy-life-tabs button svg{width:15px;height:15px}.academy-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.academy-cg-art{min-height:145px}.academy-cg-copy{padding:9px}.academy-cg-copy b{font-size:10px}.academy-cg-modal{grid-template-columns:1fr;max-width:420px}.academy-cg-modal-art{min-height:235px;height:235px}.academy-cg-modal-copy{padding:18px}.academy-cg-modal-copy h2{font-size:20px}}
 @media(max-width:420px){.academy-life-tabs button{font-size:7px}.academy-cg-art{min-height:122px}.academy-cg-copy small{font-size:6px}.academy-cg-copy b{font-size:9px}.academy-cg-copy>span{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.academy-cg-card,.academy-cg-art img{transition:none}}
+
+@media(max-width:760px){.academy-life-tabs{grid-template-columns:repeat(6,minmax(0,1fr));overflow-x:auto;scrollbar-width:thin}.academy-life-tabs button{min-width:0;padding:6px 1px}.academy-life-tabs button svg{width:14px;height:14px}}
+@media(max-width:420px){.academy-life-tabs{grid-template-columns:repeat(6,minmax(58px,1fr))}.academy-life-tabs button{font-size:7px}}
