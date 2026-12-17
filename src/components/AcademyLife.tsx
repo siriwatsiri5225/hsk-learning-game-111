@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import CharacterRoute from "./CharacterRoute";
+import AnimePortrait from "./AnimePortrait";
 import UniversitySimulation from "./UniversitySimulation";
 import "./AcademyLife.css";
 
@@ -228,7 +229,7 @@ export default function AcademyLife({
               const score = relationships[memory.characterId] ?? 0;
               const unlocked = score >= memory.required;
               return <button type="button" className={"academy-cg-card cg-" + memory.color + (unlocked ? " unlocked" : " locked")} key={memory.id} disabled={!unlocked} onClick={() => setSelectedCgId(memory.id)}>
-                <div className="academy-cg-art"><div className="academy-cg-glow" /><img src={"/characters/" + memory.characterId + ".svg"} alt={person.name} loading="lazy" /><span className="academy-cg-scene-label">{memory.location}</span>{!unlocked && <span className="academy-cg-lock"><LockKeyhole size={17} /> LOCKED</span>}<span className="academy-cg-number">MEMORY · {String(index + 1).padStart(2,"0")}</span></div>
+                <div className="academy-cg-art"><div className="academy-cg-glow" /><AnimePortrait className="academy-cg-portrait" characterId={memory.characterId as "lin"|"meiling"|"yuqi"|"chen"|"kai"} alt={person.name}/><span className="academy-cg-scene-label">{memory.location}</span>{!unlocked && <span className="academy-cg-lock"><LockKeyhole size={17} /> LOCKED</span>}<span className="academy-cg-number">MEMORY · {String(index + 1).padStart(2,"0")}</span></div>
                 <div className="academy-cg-copy"><small>{person.name} · RELATIONSHIP {memory.required}+</small><b>{memory.title}</b><span>{unlocked ? memory.description : "ต้องมีความสัมพันธ์ " + memory.required + "/10 · ปัจจุบัน " + score + "/10"}</span></div>
               </button>;
             })}
@@ -240,7 +241,7 @@ export default function AcademyLife({
             return <div className="academy-cg-overlay" role="dialog" aria-modal="true" aria-label={memory.title} onClick={() => setSelectedCgId(null)}>
               <div className={"academy-cg-modal cg-" + memory.color} onClick={(event) => event.stopPropagation()}>
                 <button className="academy-cg-close" onClick={() => setSelectedCgId(null)} aria-label="ปิด"><X size={18} /></button>
-                <div className="academy-cg-modal-art"><div className="academy-cg-glow" /><img src={"/characters/" + memory.characterId + ".svg"} alt={person.name} /></div>
+                <div className="academy-cg-modal-art"><div className="academy-cg-glow" /><AnimePortrait className="academy-cg-modal-portrait" characterId={memory.characterId as "lin"|"meiling"|"yuqi"|"chen"|"kai"} alt={person.name}/></div>
                 <div className="academy-cg-modal-copy"><small>{memory.location} · {person.name}</small><h2>{memory.title}</h2><p>{memory.description}</p><span><Heart size={14} /> ความทรงจำที่ปลดล็อกแล้ว</span></div>
               </div>
             </div>;
@@ -257,7 +258,7 @@ export default function AcademyLife({
             {characters.map((person) => {
               const score = Math.min(10, Math.max(0, relationships[person.id] ?? 0));
               return <article className={"academy-bond-card bond-" + person.color} key={person.id}>
-                <div className="academy-bond-portrait"><img src={"/characters/" + person.id + ".svg"} alt={person.name} loading="lazy" /><span>{person.role}</span></div>
+                <div className="academy-bond-portrait"><AnimePortrait className="academy-bond-character-portrait" characterId={person.id as "lin"|"meiling"|"yuqi"|"chen"|"kai"} alt={person.name}/><span>{person.role}</span></div>
                 <div className="academy-bond-copy"><h3>{person.name}</h3><p>{person.major}</p><div className="academy-bond-status"><b>{bondLabel(score)}</b><span>{score}/10</span></div><div className="academy-bond-track"><i style={{ width: (score * 10) + "%" }} /></div><small>{score >= 5 ? "ความลับของตัวละครเปิดเผยแล้วในหน้าเนื้อเรื่อง" : "เพิ่มความสัมพันธ์ถึง 5 เพื่อปลดล็อกความลับในหน้าเนื้อเรื่อง"}</small></div>
                 <button className="academy-bond-gift" onClick={() => { setSelectedCharacter(person.id); setTab("wardrobe"); }}><Gift size={14} /> มอบของขวัญ</button>
               </article>;
