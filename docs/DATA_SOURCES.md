@@ -33,3 +33,12 @@
 - Lesson explanations, Thai translations, examples and quiz questions are newly authored for this app; they are not copied from the third-party TSV dataset.
 - This is an introductory subset, not the complete official HSK 1 grammar inventory. Expand and cross-check the complete 70-point Level 1 outline before claiming full grammar coverage.
 - Each lesson is checked in CI for a unique ID, pattern, explanation, examples with pinyin and Thai translations, and a four-option quiz with an answer key.
+
+
+## Thai localization progress — 17 December 2026
+
+- HSK 2 (200 entries): Thai draft glosses and Thai example-sentence translations have been added for all entries.
+- These translations are marked `ai-draft-needs-review`; they are working drafts and have **not** been reviewed by a qualified Thai-Chinese language editor. The app must label them as drafts.
+- The original English gloss is preserved in `sourceDefinition` for traceability. Source IDs, headwords, pinyin, source levels and example sentences are unchanged.
+- HSK 3–6 remain in English with `needs-thai-review` status. Do not describe these levels as Thai-localized until translation and editorial review are complete.
+- HSK 1 has Thai glosses, but example-sentence Thai translations remain outstanding.
