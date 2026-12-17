@@ -1,6 +1,6 @@
 export type GameProgress = {
   learnedIds:number[]; backlogIds:number[]; exp:number; goal:number; correct:number; attempts:number;
-  listeningCorrect:number; listeningAttempts:number; restDays:number[]; streak:number; lastStudyDate:string;
+  listeningCorrect:number; listeningAttempts:number; grammarCorrect:number; grammarAttempts:number; restDays:number[]; streak:number; lastStudyDate:string;
   todayCount:number; todayDate:string;
 };
 const STORAGE_KEY="hsk-learning-game-progress";
@@ -8,7 +8,7 @@ const LEGACY_ID_MAP:Record<number,number>={1:1146,2:1221,3:1200,4:1204,5:1071,6:
 function todayKey():string {
  const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
-const defaults=():GameProgress=>({learnedIds:[],backlogIds:[],exp:0,goal:7,correct:0,attempts:0,listeningCorrect:0,listeningAttempts:0,restDays:[0,6],streak:0,lastStudyDate:"",todayCount:0,todayDate:todayKey()});
+const defaults=():GameProgress=>({learnedIds:[],backlogIds:[],exp:0,goal:7,correct:0,attempts:0,listeningCorrect:0,listeningAttempts:0,grammarCorrect:0,grammarAttempts:0,restDays:[0,6],streak:0,lastStudyDate:"",todayCount:0,todayDate:todayKey()});
 function storage():Storage|null { try{return typeof window==="undefined"?null:window.localStorage;}catch{return null;} }
 export function loadProgress():GameProgress {
  try {
@@ -23,7 +23,7 @@ export function loadProgress():GameProgress {
    correct:Number.isFinite(parsed.correct)?Math.max(0,Number(parsed.correct)):0,
    attempts:Number.isFinite(parsed.attempts)?Math.max(0,Number(parsed.attempts)):0,
    listeningCorrect:Number.isFinite(parsed.listeningCorrect)?Math.max(0,Number(parsed.listeningCorrect)):0,
-   listeningAttempts:Number.isFinite(parsed.listeningAttempts)?Math.max(0,Number(parsed.listeningAttempts)):0,
+   listeningAttempts:Number.isFinite(parsed.listeningAttempts)?Math.max(0,Number(parsed.listeningAttempts)):0,\n   grammarCorrect:Number.isFinite(parsed.grammarCorrect)?Math.max(0,Number(parsed.grammarCorrect)):0,\n   grammarAttempts:Number.isFinite(parsed.grammarAttempts)?Math.max(0,Number(parsed.grammarAttempts)):0,
    restDays:Array.isArray(parsed.restDays)&&new Set(parsed.restDays.filter((v):v is number=>Number.isInteger(v)&&v>=0&&v<=6)).size===2?[...new Set(parsed.restDays.filter((v):v is number=>Number.isInteger(v)&&v>=0&&v<=6))].slice(0,2):[0,6],
    streak:Number.isFinite(parsed.streak)?Math.max(0,Number(parsed.streak)):0,
    lastStudyDate:typeof parsed.lastStudyDate==="string"?parsed.lastStudyDate:"",
