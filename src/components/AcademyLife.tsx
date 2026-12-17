@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  BookOpen, Check, Coins, Coffee, Flower2, Gift, Glasses,
+  BookOpen, Check, Coins, Coffee, Flower2, Gift, Glasses, Lightbulb,
   Heart, Images, LockKeyhole, Map, MapPin, Music, Package, Shirt, ShoppingBag, Sparkles, Star, X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -79,10 +79,13 @@ type Props = {
   onCampusReward: (exp: number, coins: number) => void;
   onCampusBond: (characterId: string, amount: number) => void;
   onNavigateToLearn: () => void;
+  hintTokens: number;
+  onBuyHintCard: () => void;
+  initialTab?: Tab;
 };
 
 type Tab = "campus" | "market" | "wardrobe" | "gallery" | "routes" | "bonds";
-type Filter = "all" | "outfit" | "accessory" | "gift";
+type Filter = "all" | "outfit" | "accessory" | "gift" | "study";
 
 function bondLabel(score: number) {
   if (score >= 9) return "คนสำคัญ";
@@ -111,11 +114,15 @@ export default function AcademyLife({
   onCampusReward,
   onCampusBond,
   onNavigateToLearn,
+  hintTokens,
+  onBuyHintCard,
+  initialTab = "campus",
 }: Props) {
-  const [tab, setTab] = useState<Tab>("campus");
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [filter, setFilter] = useState<Filter>("all");
   const [selectedCgId, setSelectedCgId] = useState<string | null>(null);
   const [selectedCharacter, setSelectedCharacter] = useState("lin");
+  useEffect(() => setTab(initialTab), [initialTab]);
   const owned = useMemo(() => new Set(ownedCosmeticIds), [ownedCosmeticIds]);
   const outfit = getItem(equippedOutfitId, "outfit");
   const accessory = getItem(equippedAccessoryId, "accessory");
@@ -152,14 +159,19 @@ export default function AcademyLife({
         <section className="academy-market">
           <div className="academy-life-section-heading">
             <div><div className="section-kicker">STUDENT MARKET</div><h2>เลือกสิ่งที่อยากสะสม</h2><p>ซื้อไอเทมด้วยเหรียญที่ได้รับจากภารกิจประจำวัน</p></div>
-            <span className="academy-item-count">{marketItems.length} ITEMS</span>
+            <span className="academy-item-count">{marketItems.length + (filter === "study" || filter === "all" ? 1 : 0)} ITEMS</span>
           </div>
           <div className="academy-filter-row">
-            {[{ id: "all" as const, label: "ทั้งหมด" }, { id: "outfit" as const, label: "เสื้อผ้า" }, { id: "accessory" as const, label: "เครื่องประดับ" }, { id: "gift" as const, label: "ของขวัญ" }].map((option) => (
+            {[{ id: "all" as const, label: "ทั้งหมด" }, { id: "outfit" as const, label: "เสื้อผ้า" }, { id: "accessory" as const, label: "เครื่องประดับ" }, { id: "gift" as const, label: "ของขวัญ" }, { id: "study" as const, label: "ไอเทมช่วยเรียน" }].map((option) => (
               <button key={option.id} className={filter === option.id ? "active" : ""} onClick={() => setFilter(option.id)}>{option.label}</button>
             ))}
           </div>
           <div className="academy-market-grid">
+            {(filter === "all" || filter === "study") && <article className="academy-market-card academy-study-card">
+              <div className="academy-market-art academy-art-study"><Lightbulb size={27} strokeWidth={1.6} /><span>LEARNING SUPPORT</span></div>
+              <div className="academy-market-card-copy"><h3>บัตรใบ้คำศัพท์</h3><p>ใช้ใน Vocabulary Quiz หรือ Listening Quiz เพื่อตัดตัวเลือกที่ผิดออก 1 ข้อ เหมาะกับข้อที่ยังลังเล</p></div>
+              <div className="academy-market-card-bottom"><span className="academy-price"><Coins size={14} /> 30</span><span className="academy-owned-label">มีอยู่ {hintTokens} ใบ</span><button className="academy-buy-button" disabled={coins < 30} onClick={onBuyHintCard}>{coins >= 30 ? "ซื้อบัตรใบ้" : "เหรียญไม่พอ"} <span>›</span></button></div>
+            </article>}
             {marketItems.map((item) => {
               const Icon = item.icon;
               const isGift = item.kind === "gift";
@@ -181,7 +193,7 @@ export default function AcademyLife({
               );
             })}
           </div>
-          <p className="academy-market-note"><Sparkles size={14} /> ไอเทมตกแต่งซื้อครั้งเดียว ส่วนของขวัญซื้อซ้ำได้และจะเก็บไว้ในตู้ของคุณ</p>
+          <p className="academy-market-note"><Sparkles size={14} /> เหรียญใช้ซื้อเสื้อผ้า เครื่องประดับ ของขวัญ และบัตรใบ้คำศัพท์สำหรับข้อสอบได้โดยตรง</p>
         </section>
       )}
 
