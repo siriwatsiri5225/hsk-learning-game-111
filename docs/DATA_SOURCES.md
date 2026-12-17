@@ -23,7 +23,7 @@
 - Source files: `dist/levels/hsk3_level_2.json` through `hsk3_level_6.json`; the imported local files are `public/data/hsk2.json` through `hsk6.json`.
 - Imported new-entry counts: Level 2 = 200, Level 3 = 500, Level 4 = 1,000, Level 5 = 1,600, Level 6 = 1,800. Including the existing 300 Level 1 records, the six levels contain 5,400 new-entry records.
 - Local stable IDs use `1000 + official source number`, preserving the upstream `hsk3-NNNNN` source ID separately.
-- Source English definitions and example translations are retained as English and explicitly tagged as English. They are not presented as Thai translations. Thai localisation and educational review remain outstanding for Levels 2–6.
+- The HSK 2 and HSK 3 English source definitions are preserved in `sourceDefinition`; their learner-facing glosses and example translations have draft Thai localization. HSK 4–6 remain English and require Thai localization.
 - Before a formal release, cross-check all imported headwords and pinyin against the official November 2025 syllabus. The upstream dataset is a secondary transcription of that syllabus, not the official publisher.
 
 ## HSK 1 grammar learning content
@@ -42,3 +42,12 @@
 - The original English gloss is preserved in `sourceDefinition` for traceability. Source IDs, headwords, pinyin, source levels and example sentences are unchanged.
 - HSK 3–6 remain in English with `needs-thai-review` status. Do not describe these levels as Thai-localized until translation and editorial review are complete.
 - HSK 1 has Thai glosses and draft Thai translations for all 300 example sentences; the example translations still require qualified editorial review.
+
+## Thai localization progress — HSK 1–3
+
+- HSK 1: all 300 entries have Thai glosses and Thai example-sentence drafts. Example translations carry `exampleTranslationStatus: "ai-draft-needs-review"`.
+- HSK 2: all 200 entries have Thai glosses and Thai example-sentence drafts.
+- HSK 3: all 500 entries now have Thai draft glosses and Thai example-sentence translations, marked `translationStatus: "ai-draft-needs-review"`.
+- HSK 2–3 original English glosses remain preserved in `sourceDefinition`. Chinese headwords, pinyin, source IDs, level assignments and original example sentences were retained.
+- All newly authored Thai translations are drafts, not expert-reviewed or certified teaching content. Review grammar, usage, register, alternative senses and example alignment before a formal education release.
+- HSK 4–6 (4,400 entries) remain English pending Thai localization. Do not imply that the full HSK 1–6 library is Thai-localized.
