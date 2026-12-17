@@ -28,7 +28,7 @@ export function loadProgress():GameProgress {
   const value:GameProgress={
    ...base,...parsed,
    learnedIds:Array.isArray(parsed.learnedIds)?[...new Set(parsed.learnedIds.filter((v):v is number=>Number.isInteger(v)&&v>0).map(id=>LEGACY_ID_MAP[id]??id))]:[],
-   backlogIds:Array.isArray(parsed.backlogIds)?[...new Set(parsed.backlogIds.filter((v):v is number=>Number.isInteger(v)&&v>0))]:[],
+   backlogIds:Array.isArray(parsed.backlogIds)?[...new Set(parsed.backlogIds.filter((v):v is number=>Number.isInteger(v)&&v>0).map(id=>LEGACY_ID_MAP[id]??id))]:[],
    exp:Number.isFinite(parsed.exp)?Math.max(0,Number(parsed.exp)):0,
    goal:Number.isFinite(parsed.goal)?Math.max(1,Number(parsed.goal)):7,
    correct:Number.isFinite(parsed.correct)?Math.max(0,Number(parsed.correct)):0,
@@ -43,7 +43,7 @@ export function loadProgress():GameProgress {
    todayCount:Number.isFinite(parsed.todayCount)?Math.max(0,Number(parsed.todayCount)):0,
    todayDate:typeof parsed.todayDate==="string"?parsed.todayDate:base.todayDate,
    todayReviewCount:Number.isFinite(parsed.todayReviewCount)?Math.max(0,Number(parsed.todayReviewCount)):0,
-   todayReviewedIds:Array.isArray(parsed.todayReviewedIds)?[...new Set(parsed.todayReviewedIds.filter((id):id is number=>Number.isInteger(id)&&id>0))]:[],
+   todayReviewedIds:Array.isArray(parsed.todayReviewedIds)?[...new Set(parsed.todayReviewedIds.filter((id):id is number=>Number.isInteger(id)&&id>0).map(id=>LEGACY_ID_MAP[id]??id))]:[],
    todayListeningCorrect:Number.isFinite(parsed.todayListeningCorrect)?Math.max(0,Number(parsed.todayListeningCorrect)):0,
    todayGrammarCorrect:Number.isFinite(parsed.todayGrammarCorrect)?Math.max(0,Number(parsed.todayGrammarCorrect)):0,
    coins:Number.isFinite(parsed.coins)?Math.max(0,Number(parsed.coins)):0,
@@ -55,7 +55,7 @@ export function loadProgress():GameProgress {
    giftInventory:parsed.giftInventory&&typeof parsed.giftInventory==="object"&&!Array.isArray(parsed.giftInventory)?Object.fromEntries(Object.entries(parsed.giftInventory).filter((entry):entry is [string,number]=>typeof entry[0]==="string"&&Number.isInteger(entry[1])&&Number(entry[1])>0)):{},
    weekKey:typeof parsed.weekKey==="string"?parsed.weekKey:base.weekKey,
    weekNewWords:Number.isFinite(parsed.weekNewWords)?Math.max(0,Number(parsed.weekNewWords)):0,
-   weekReviewedIds:Array.isArray(parsed.weekReviewedIds)?[...new Set(parsed.weekReviewedIds.filter((id):id is number=>Number.isInteger(id)&&id>0))]:[],
+   weekReviewedIds:Array.isArray(parsed.weekReviewedIds)?[...new Set(parsed.weekReviewedIds.filter((id):id is number=>Number.isInteger(id)&&id>0).map(id=>LEGACY_ID_MAP[id]??id))]:[],
    weekListeningCorrect:Number.isFinite(parsed.weekListeningCorrect)?Math.max(0,Number(parsed.weekListeningCorrect)):0,
    weekGrammarCorrect:Number.isFinite(parsed.weekGrammarCorrect)?Math.max(0,Number(parsed.weekGrammarCorrect)):0,
    weeklyClaimedQuestIds:Array.isArray(parsed.weeklyClaimedQuestIds)?[...new Set(parsed.weeklyClaimedQuestIds.filter((id):id is string=>typeof id==="string"))]:[]

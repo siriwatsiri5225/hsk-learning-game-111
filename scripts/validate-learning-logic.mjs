@@ -77,7 +77,30 @@ try {
   const afterInvalidDate = storage.markStudyActivity(invalidDate, new Date(2026, 11, 20, 12));
   assert.equal(afterInvalidDate.streak, 1);
 
-  console.log("Learning logic validation passed: review intervals, mastery states, Again handling, rest-day streaks, and missed-day resets.");
+  // Legacy vocabulary IDs must be migrated in every list that can drive a queue or statistic.
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const backupWindow = globalThis.window;
+  const legacyPayload = {
+    learnedIds: [1, 1, 11],
+    backlogIds: [2, 2, 12],
+    todayReviewedIds: [3, 3, 13],
+    weekReviewedIds: [4, 4, 14],
+    todayDate: today,
+    weekKey: storage.getWeekKey(now),
+  };
+  globalThis.window = { localStorage: { getItem: (key) => key === "hsk-learning-game-progress" ? JSON.stringify(legacyPayload) : null } };
+  try {
+    const migrated = storage.loadProgress();
+    assert.deepEqual(migrated.learnedIds, [1146, 11]);
+    assert.deepEqual(migrated.backlogIds, [1221, 12]);
+    assert.deepEqual(migrated.todayReviewedIds, [1200, 13]);
+    assert.deepEqual(migrated.weekReviewedIds, [1204, 14]);
+  } finally {
+    if (backupWindow === undefined) delete globalThis.window;
+    else globalThis.window = backupWindow;
+  }
+  console.log("Learning logic validation passed: review intervals, mastery states, Again handling, rest-day streaks, legacy ID migration, and missed-day resets.");
 } catch (error) {
   console.error("Learning logic validation failed:");
   console.error(error);
