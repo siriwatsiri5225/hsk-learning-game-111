@@ -1,0 +1,87 @@
+.university-simulation{display:flex;flex-direction:column;gap:16px}
+.university-campus-hero{position:relative;display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:185px;padding:24px 28px;overflow:hidden;border:1px solid #e3dbc9;border-radius:15px;background:linear-gradient(120deg,#f8f1e3,#fffdfa 55%,#eaf0ef)}
+.university-campus-hero:after{content:"";position:absolute;right:100px;top:-155px;width:300px;height:300px;border:1px solid #b99a6230;border-radius:50%;box-shadow:0 0 0 25px #b99a6208,0 0 0 50px #b99a6205}
+.university-campus-hero-copy{position:relative;z-index:1}
+.university-campus-hero h2{margin:6px 0;color:#23324a;font:700 clamp(23px,3vw,32px) Georgia,"Noto Serif Thai",serif}
+.university-campus-hero p{margin:0;color:#7e8490;font-size:10px;line-height:1.7}
+.university-campus-date{display:inline-flex;align-items:center;gap:7px;margin-top:14px;color:#93784d;font-size:9px}
+.university-campus-clock{position:relative;z-index:1;display:flex;flex-shrink:0;flex-direction:column;align-items:center;justify-content:center;width:105px;height:105px;border:1px solid #cdb98e;border-radius:50%;color:#9b7c4b;background:#fffcf5c9;box-shadow:0 0 0 7px #c9af7a1a}
+.university-campus-clock b{margin-top:5px;color:#344158;font:700 22px Georgia,serif}
+.university-campus-clock small{margin-top:3px;color:#a59477;font-size:6px;letter-spacing:1.5px}
+.university-campus-dashboard{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(235px,.8fr);gap:12px}
+.university-schedule-card,.university-day-progress{padding:16px;border:1px solid #e8e1d7;border-radius:12px;background:#fffdfa}
+.university-section-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.university-section-top h3,.university-day-progress h3{margin:4px 0 12px;color:#29364d;font:700 16px Georgia,"Noto Serif Thai",serif}
+.university-section-top>span{padding:5px 7px;border:1px solid #e8dfce;border-radius:5px;color:#9b8258;font-size:7px;letter-spacing:.9px}
+.university-schedule-row{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 0;border-top:1px solid #f0ece4}
+.university-schedule-index{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;color:#987b4e;background:#f6f0e3;font-size:8px}
+.university-schedule-row>div{display:flex;min-width:0;flex-direction:column;gap:3px}
+.university-schedule-row b{color:#354157;font-size:9px}
+.university-schedule-row small{color:#999da4;font-size:8px}
+.university-schedule-row>span:last-child{color:#a08a67;font-size:7px;text-align:right}
+.university-weekend-note{display:flex;align-items:center;gap:10px;padding:16px 6px;color:#9c865e}
+.university-weekend-note>div{display:flex;flex-direction:column;gap:4px}
+.university-weekend-note b{color:#4b586d;font-size:10px}
+.university-weekend-note span{color:#9297a0;font-size:8px;line-height:1.6}
+.university-day-progress h3{margin-bottom:9px}
+.university-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.university-slot{display:flex;align-items:center;flex-direction:column;gap:4px;padding:8px 3px;border:1px solid #ece6dc;border-radius:7px;background:#faf9f5}
+.university-slot>span{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;color:#957849;background:#f0e7d5;font-size:8px}
+.university-slot b{color:#5a6473;font-size:8px}
+.university-slot small{color:#a3a5a5;font-size:7px}
+.university-slot.used{border-color:#dbe6dd;background:#f4f8f3}
+.university-slot.used>span{color:#fff;background:#7b987f}
+.university-slot.used small{color:#6c8972}
+.university-slots-count{display:flex;align-items:baseline;gap:4px;margin-top:12px;color:#7b8290;font-size:8px}
+.university-slots-count strong{color:#987749;font-size:19px}
+.university-weekly-attendance{display:flex;justify-content:space-between;gap:5px;padding-top:10px;margin-top:10px;border-top:1px solid #efebe4;color:#8c929c;font-size:8px}
+.university-weekly-attendance b{color:#987a4d}
+.university-day-progress>p{margin:9px 0 0;color:#a0a1a2;font-size:7px;line-height:1.6}
+.university-locations-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:4px}
+.university-locations-heading h3{margin:4px 0 0;color:#29364d;font:700 18px Georgia,"Noto Serif Thai",serif}
+.university-locations-heading>span{color:#a08b66;font-size:7px;letter-spacing:1px}
+.university-location-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.university-location-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #e7e1d7;border-radius:11px;background:#fffdfa}
+.university-location-art{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:102px;gap:8px;color:#9c8152;background:linear-gradient(145deg,#f6f0e4,#fffaf2)}
+.location-library .university-location-art{background:linear-gradient(145deg,#e9eff1,#f9fbfb);color:#748d9b}
+.location-cafeteria .university-location-art{background:linear-gradient(145deg,#f6e9e3,#fff9f3);color:#ad8771}
+.location-garden .university-location-art{background:linear-gradient(145deg,#e5efe5,#f9fcf7);color:#789477}
+.location-club .university-location-art{background:linear-gradient(145deg,#eee8f4,#fbf9ff);color:#917ea9}
+.university-location-art>span{font-size:7px;letter-spacing:1.2px}
+.university-location-art>b{position:absolute;top:7px;right:7px;display:flex;align-items:center;gap:3px;padding:4px 6px;border-radius:4px;color:#fff;background:#6d8c75;font-size:6px;letter-spacing:.7px}
+.university-location-copy{flex:1;padding:10px 11px}
+.university-location-time{color:#a68b5e;font-size:7px;letter-spacing:.5px}
+.university-location-copy h4{margin:5px 0;color:#344056;font-size:11px}
+.university-location-copy p{min-height:32px;margin:0;color:#8a9099;font-size:8px;line-height:1.7}
+.university-location-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:9px 10px;border-top:1px solid #f0ece5}
+.university-location-bottom>span{color:#997b4e;font-size:7px}
+.university-location-bottom button{display:flex;align-items:center;gap:5px;flex-shrink:0;padding:6px 8px;border:1px solid #b99a62;border-radius:5px;color:#fff;background:#967747;font-size:8px;cursor:pointer}
+.university-location-bottom button:disabled{border-color:#e4e3dc;color:#9fa19f;background:#f2f1ec;cursor:not-allowed}
+.university-location-card.visited{opacity:.78}
+.university-friend-picker{padding:15px;border:1px solid #e4dccd;border-radius:11px;background:#fbf8f0}
+.university-friend-picker .university-section-top h3{margin-bottom:0}
+.university-friend-picker .university-section-top>button{border:0;color:#9d8052;background:transparent;font-size:8px;cursor:pointer}
+.university-friend-picker>p{margin:8px 0 11px;color:#858b95;font-size:9px}
+.university-friend-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.university-friend-grid>button{display:flex;align-items:center;gap:6px;min-width:0;padding:7px;border:1px solid #e8e2d8;border-radius:8px;background:#fffdfa;text-align:left;cursor:pointer}
+.university-friend-grid>button.active{border-color:#b99a62;background:#f8f0e1}
+.university-friend-grid img{width:33px;height:38px;object-fit:contain}
+.university-friend-grid button>span{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px}
+.university-friend-grid b{color:#435066;font-size:8px;white-space:nowrap}
+.university-friend-grid small{color:#a09b91;font-size:7px;white-space:nowrap}
+.university-friend-grid button>svg{flex-shrink:0;color:#b08e5a}
+.university-confirm-visit{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:11px;padding:10px;border:1px solid #a78959;border-radius:7px;color:white;background:#927446;font-size:9px;cursor:pointer}
+.university-recent-event{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #e9e2d7;border-radius:10px;background:#fffdfa}
+.university-recent-event-mark{display:grid;place-items:center;flex-shrink:0;width:29px;height:29px;border-radius:50%;color:#9a7c4d;background:#f5efdf}
+.university-recent-event>div:last-child{min-width:0}
+.university-recent-event small{display:block;color:#a38b60;font-size:7px;letter-spacing:1px}
+.university-recent-event b{display:block;margin-top:4px;color:#3c485e;font-size:9px}
+.university-recent-event p{margin:4px 0 0;color:#838b95;font-size:8px;line-height:1.7}
+.university-campus-notice{display:flex;align-items:center;gap:6px;margin:0;color:#64836e;font-size:8px}
+.university-learning-reminder{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px;border:1px solid #e6ddcb;border-radius:10px;background:linear-gradient(110deg,#f8f2e5,#fffdfa)}
+.university-learning-reminder b{display:block;margin-top:5px;color:#364258;font-size:10px}
+.university-learning-reminder p{margin:5px 0 0;color:#898f99;font-size:8px;line-height:1.7}
+.university-learning-reminder button{display:flex;align-items:center;gap:6px;flex-shrink:0;padding:9px 11px;border:1px solid #a98b58;border-radius:6px;color:#fff;background:#967747;font-size:8px;cursor:pointer}
+@media(max-width:1050px){.university-campus-dashboard{grid-template-columns:1fr}.university-location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.university-campus-hero{min-height:155px;padding:18px}.university-campus-clock{width:78px;height:78px}.university-campus-clock b{font-size:17px}.university-campus-clock>svg{width:18px}.university-campus-hero:after{right:0}.university-location-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.university-location-bottom{align-items:flex-start;flex-direction:column}.university-location-bottom button{width:100%;justify-content:center}.university-friend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.university-friend-grid>button:last-child{grid-column:1/-1}.university-learning-reminder{align-items:flex-start;flex-direction:column}.university-learning-reminder button{width:100%;justify-content:center}}
+@media(max-width:420px){.university-campus-hero{gap:7px;padding:15px}.university-campus-hero h2{font-size:22px}.university-campus-hero p{font-size:8px}.university-campus-clock{width:65px;height:65px}.university-campus-clock b{font-size:14px}.university-campus-clock small{font-size:5px}.university-location-grid{grid-template-columns:1fr}.university-location-art{min-height:86px}.university-schedule-card,.university-day-progress{padding:12px}.university-schedule-row{grid-template-columns:24px minmax(0,1fr) auto;gap:6px}.university-schedule-row b{font-size:8px}.university-schedule-row>span:last-child{font-size:6px}}
