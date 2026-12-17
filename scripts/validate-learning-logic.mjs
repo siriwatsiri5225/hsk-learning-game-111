@@ -1,0 +1,87 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import ts from "typescript";
+
+const temp = mkdtempSync(join(tmpdir(), "academy-logic-"));
+const compile = (relativePath) => {
+  const input = readFileSync(join(process.cwd(), relativePath), "utf8");
+  const output = ts.transpileModule(input, {
+    compilerOptions: {
+      module: ts.ModuleKind.ES2022,
+      target: ts.ScriptTarget.ES2022,
+      strict: true,
+    },
+  }).outputText;
+  const outputPath = join(temp, relativePath.split("/").at(-1).replace(/\.ts$/, ".mjs"));
+  writeFileSync(outputPath, output, "utf8");
+  return outputPath;
+};
+
+try {
+  const reviewPath = compile("src/utils/review.ts");
+  const storagePath = compile("src/utils/storage.ts");
+  const review = await import(pathToFileURL(reviewPath).href);
+  const storage = await import(pathToFileURL(storagePath).href);
+
+  const fresh = review.createReview(1001);
+  assert.equal(fresh.state, "learning");
+  assert.equal(fresh.correctCount, 0);
+  assert.equal(review.isDueForReview(fresh), true);
+
+  const good1 = review.updateReview(fresh, "good");
+  assert.equal(good1.interval, 1);
+  assert.equal(good1.state, "reviewing");
+  const good2 = review.updateReview(good1, "good");
+  assert.equal(good2.interval, 2);
+  const good3 = review.updateReview(good2, "good");
+  assert.equal(good3.interval, 4);
+  const good4 = review.updateReview(good3, "good");
+  assert.equal(good4.state, "known");
+  assert.equal(good4.interval, 8);
+
+  const hard = review.updateReview(good1, "hard");
+  assert.equal(hard.interval, 2);
+  const easy = review.updateReview(fresh, "easy");
+  assert.equal(easy.interval, 2);
+  const again = review.updateReview(good4, "again");
+  assert.equal(again.interval, 0);
+  assert.equal(again.state, "learning");
+  assert.equal(again.wrongCount, 1);
+  assert.equal(again.correctCount, good4.correctCount);
+  assert.equal(review.isDueForReview(again), true);
+
+  let progress = {
+    learnedIds: [], backlogIds: [], exp: 0, goal: 7, correct: 0, attempts: 0,
+    listeningCorrect: 0, listeningAttempts: 0, restDays: [0, 6], streak: 0,
+    lastStudyDate: "", todayCount: 0, todayDate: "2026-12-17",
+  };
+  progress = storage.markStudyActivity(progress, new Date(2026, 11, 18, 12));
+  assert.equal(progress.streak, 1);
+  const sameDay = storage.markStudyActivity(progress, new Date(2026, 11, 18, 20));
+  assert.equal(sameDay.streak, 1);
+  const nextDay = storage.markStudyActivity(progress, new Date(2026, 11, 19, 12));
+  assert.equal(nextDay.streak, 2);
+
+  const beforeRest = { ...progress, streak: 4, lastStudyDate: "2026-12-18", restDays: [6, 0] };
+  const afterRest = storage.markStudyActivity(beforeRest, new Date(2026, 11, 20, 12));
+  assert.equal(afterRest.streak, 5, "A scheduled Saturday rest day should preserve the streak.");
+
+  const missedDay = { ...progress, streak: 4, lastStudyDate: "2026-12-17", restDays: [0, 6] };
+  const afterMissedDay = storage.markStudyActivity(missedDay, new Date(2026, 11, 19, 12));
+  assert.equal(afterMissedDay.streak, 1, "A missed non-rest day should reset the streak.");
+
+  const invalidDate = { ...progress, streak: 9, lastStudyDate: "not-a-date" };
+  const afterInvalidDate = storage.markStudyActivity(invalidDate, new Date(2026, 11, 20, 12));
+  assert.equal(afterInvalidDate.streak, 1);
+
+  console.log("Learning logic validation passed: review intervals, mastery states, Again handling, rest-day streaks, and missed-day resets.");
+} catch (error) {
+  console.error("Learning logic validation failed:");
+  console.error(error);
+  process.exitCode = 1;
+} finally {
+  rmSync(temp, { recursive: true, force: true });
+}
