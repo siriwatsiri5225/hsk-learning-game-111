@@ -1,0 +1,172 @@
+.companion-talk {
+  margin: 1.25rem 0 1.35rem;
+  padding: 1.2rem 1.25rem;
+  border: 1px solid rgba(185, 154, 98, .24);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(250, 247, 240, .96), rgba(255, 255, 255, .96));
+  box-shadow: 0 12px 32px rgba(23, 36, 61, .06);
+}
+.companion-talk-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.companion-talk-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: .25rem 0;
+  color: #17243d;
+  font-size: 1.08rem;
+}
+.companion-talk-heading h3 svg { color: #b99a62; }
+.companion-talk-heading p {
+  margin: 0;
+  color: #7b8190;
+  font-size: .82rem;
+}
+.companion-talk-bond {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  flex-shrink: 0;
+  padding: .42rem .7rem;
+  border-radius: 999px;
+  color: #845b70;
+  background: #f4e8ed;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.companion-talk-context {
+  display: flex;
+  gap: .8rem;
+  align-items: flex-start;
+  padding: .9rem 1rem;
+  border-radius: 13px;
+  background: rgba(185, 154, 98, .09);
+}
+.companion-talk-context-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #9a7845;
+  background: #f1e4c9;
+}
+.companion-talk-context b { color: #25314a; font-size: .84rem; }
+.companion-talk-context p {
+  margin: .25rem 0 0;
+  color: #4f596d;
+  font-size: .9rem;
+  line-height: 1.75;
+}
+.companion-talk-choices {
+  display: grid;
+  gap: .55rem;
+  margin-top: .85rem;
+}
+.companion-talk-choices button {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: 100%;
+  min-height: 48px;
+  padding: .72rem .9rem;
+  border: 1px solid #e7e2d9;
+  border-radius: 12px;
+  color: #29354d;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .18s ease, transform .18s ease, background .18s ease;
+}
+.companion-talk-choices button:hover,
+.companion-talk-choices button:focus-visible {
+  border-color: #b99a62;
+  background: #fcfaf5;
+  transform: translateY(-1px);
+  outline: none;
+}
+.companion-talk-choices button > span:first-child {
+  color: #a88a59;
+  font-size: .72rem;
+  font-weight: 800;
+}
+.companion-talk-choices button b {
+  flex: 1;
+  font-size: .86rem;
+  font-weight: 600;
+}
+.companion-talk-choices button > span:last-child {
+  color: #b99a62;
+  font-size: 1.2rem;
+}
+.companion-talk-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  margin-top: .8rem;
+  color: #9295a0;
+  font-size: .72rem;
+}
+.companion-talk-foot button {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  border: 0;
+  padding: .35rem .2rem;
+  color: #8a6a37;
+  background: transparent;
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.companion-talk-finished {
+  display: flex;
+  gap: .8rem;
+  align-items: flex-start;
+  margin-top: .85rem;
+  padding: .95rem 1rem;
+  border: 1px solid #e7e2d9;
+  border-radius: 13px;
+  background: white;
+}
+.companion-talk-finished-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #527565;
+  background: #e9f1eb;
+}
+.companion-talk-finished b { color: #26354b; font-size: .84rem; }
+.companion-talk-finished p {
+  margin: .3rem 0;
+  color: #555f72;
+  font-size: .88rem;
+  line-height: 1.7;
+}
+.companion-talk-finished small { color: #999ba3; font-size: .72rem; }
+.companion-talk-after {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  margin-top: .75rem;
+  color: #82705a;
+  font-size: .74rem;
+}
+.companion-talk-after span { display: inline-flex; align-items: center; gap: .3rem; }
+.companion-talk-notice { margin: .6rem 0 0; color: #66715f; font-size: .76rem; }
+@media (max-width: 560px) {
+  .companion-talk { padding: 1rem; }
+  .companion-talk-heading { gap: .5rem; }
+  .companion-talk-heading p { max-width: 230px; line-height: 1.5; }
+  .companion-talk-foot { align-items: flex-start; flex-direction: column; }
+}
