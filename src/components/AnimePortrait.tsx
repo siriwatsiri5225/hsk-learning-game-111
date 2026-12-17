@@ -18,11 +18,13 @@ const portraitSources: Record<AnimeCharacterId, string> = {
 
 export default function AnimePortrait({ characterId, alt, className = "" }: Props) {
   return (
-    <div
+    <img
       className={`anime-portrait anime-portrait-${characterId} ${className}`}
-      role="img"
-      aria-label={alt}
-      style={{ backgroundImage: `url("${portraitSources[characterId]}")` }}
+      src={portraitSources[characterId]}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      draggable={false}
     />
   );
 }
