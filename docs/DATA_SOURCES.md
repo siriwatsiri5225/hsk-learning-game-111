@@ -79,3 +79,10 @@
 - Original English source definitions remain preserved in `sourceDefinition`. Chinese headwords, pinyin, source IDs, level assignments and original Chinese example sentences are retained.
 - HSK 4 Thai content has not yet received qualified editorial review; verify alternative senses, natural Thai phrasing and example alignment before formal educational use.
 - HSK 5–6 remain English pending Thai localization.
+
+## HSK 5 Thai localization progress — 17 December 2026
+
+- HSK 5 entries 3001–3300 (300/1,600) now have Thai draft glosses and Thai example-sentence translations.
+- These records are marked `translationStatus: "ai-draft-needs-review"`; original English definitions remain in `sourceDefinition`.
+- HSK 5 entries 3301 onward and all HSK 6 entries remain English pending Thai localization.
+- The first 300 HSK 5 translations are AI-authored drafts and require qualified editorial review before formal educational use.
