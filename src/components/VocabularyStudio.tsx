@@ -133,7 +133,7 @@ export default function VocabularyStudio({ reviews, onWordRated }: Props) {
       if (active) setLoadingLevels((current) => current.filter((level) => !missing.includes(level)));
     });
     return () => { active = false; };
-  }, [levelKey, retryKey]
+  }, [levelKey, retryKey]);
 
   useEffect(() => {
     try { window.localStorage.setItem(SETS_KEY, JSON.stringify(savedSets)); } catch { /* Storage may be unavailable. */ }
