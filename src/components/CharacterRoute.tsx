@@ -1,4 +1,6 @@
+import AnimePortrait from "./AnimePortrait";
 import { useMemo, useRef, useState } from "react";
+import AnimePortrait from "./AnimePortrait";
 import { ArrowLeft, Check, ChevronRight, Heart, LockKeyhole, Map, Sparkles, Star } from "lucide-react";
 import "./CharacterRoute.css";
 
@@ -171,7 +173,7 @@ export default function CharacterRoute({ relationships, onBondChange, onReward }
         <div className="character-route-play">
           <button className="character-route-back" onClick={() => setSelectedId(null)}><ArrowLeft size={15} /> กลับไปเลือกตัวละคร</button>
           <div className={"character-route-banner route-" + selected.color}>
-            <div className="character-route-banner-art"><img src={"/characters/" + selected.id + ".svg"} alt={selected.name} /></div>
+            <div className="character-route-banner-art"><AnimePortrait className="character-route-banner-portrait" characterId={selected.id as "lin"|"meiling"|"yuqi"|"chen"|"kai"} alt={selected.name}/></div>
             <div className="character-route-banner-copy"><small>{selected.role} · PERSONAL ROUTE</small><h3>{selected.title}</h3><p>{selected.summary}</p><span><Heart size={13} /> ความสัมพันธ์ {relationship}/10</span></div>
           </div>
           {record?.completed ? (
@@ -197,7 +199,7 @@ export default function CharacterRoute({ relationships, onBondChange, onReward }
             const unlocked = route.affinity >= 3;
             return (
               <article className={"character-route-card route-" + route.color + (unlocked ? "" : " locked")} key={route.id}>
-                <div className="character-route-card-art"><img src={"/characters/" + route.id + ".svg"} alt={route.name} /><span>{unlocked ? (route.record.completed ? "COMPLETED" : route.record.started ? "IN PROGRESS" : "UNLOCKED") : <><LockKeyhole size={12} /> LOCKED</>}</span></div>
+                <div className="character-route-card-art"><AnimePortrait className="character-route-card-portrait" characterId={route.id as "lin"|"meiling"|"yuqi"|"chen"|"kai"} alt={route.name}/><span>{unlocked ? (route.record.completed ? "COMPLETED" : route.record.started ? "IN PROGRESS" : "UNLOCKED") : <><LockKeyhole size={12} /> LOCKED</>}</span></div>
                 <div className="character-route-card-copy"><small>{route.role}</small><h3>{route.name}</h3><b>{route.title}</b><div className="character-route-affinity"><span>ความสัมพันธ์</span><strong>{route.affinity}/10</strong></div><div className="character-route-meter"><i style={{ width: route.affinity * 10 + "%" }} /></div><p>{unlocked ? route.summary : "เพิ่มความสัมพันธ์อีก " + (3 - route.affinity) + " ระดับเพื่อปลดล็อกเรื่องราว"}</p><button disabled={!unlocked} onClick={() => setSelectedId(route.id)}>{route.record.completed ? "ดูความทรงจำอีกครั้ง" : route.record.started ? "เล่นต่อ" : "เปิดเส้นทาง"} <ChevronRight size={14} /></button></div>
               </article>
             );
