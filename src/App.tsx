@@ -1,341 +1,62 @@
-
-import { useEffect, useState } from "react";
-import { vocabulary } from "./data/vocabulary";
+import {useEffect,useMemo,useState} from "react";
+import {BookOpen,Brain,CalendarDays,Check,ChevronRight,Clock3,Compass,GraduationCap,Headphones,Heart,House,Search,Sparkles,Star,UserRound,Volume2,X} from "lucide-react";
+import {vocabulary} from "./data/vocabulary";
 import QuizGame from "./components/QuizGame";
-import {
-  loadProgress,
-  saveProgress,
-  type GameProgress,
-} from "./utils/storage";
-import {
-  createReview,
-  loadReviews,
-  saveReviews,
-  updateReview,
-  type WordReview,
-  type ReviewStatus,
-} from "./utils/review";
-
-type Tab = "home" | "learn" | "stats" | "quiz";
-
-function App() {
-  const [tab, setTab] = useState<Tab>("home");
-  const [progress, setProgress] = useState<GameProgress>(loadProgress);
-  const [reviews, setReviews] = useState<Record<number, WordReview>>(loadReviews);
-  const [wordIndex, setWordIndex] = useState(0);
-  const [showAnswer, setShowAnswer] = useState(false);
-
-  const word = vocabulary[wordIndex];
-
-  useEffect(() => {
-    saveProgress(progress);
-  }, [progress]);
-
-  useEffect(() => {
-    saveReviews(reviews);
-  }, [reviews]);
-
-  const level = Math.floor(progress.exp / 100) + 1;
-  const expInLevel = progress.exp % 100;
-
-  const dueWords = vocabulary.filter((item) => {
-    const review = reviews[item.id];
-    return review && new Date(review.nextReview).getTime() <= Date.now();
-  });
-
-  function nextWord() {
-    setWordIndex((index) => (index + 1) % vocabulary.length);
-    setShowAnswer(false);
-  }
-
-  function markLearned() {
-    if (!progress.learnedIds.includes(word.id)) {
-      setProgress((old) => ({
-        ...old,
-        learnedIds: [...old.learnedIds, word.id],
-        exp: old.exp + 10,
-        todayCount: old.todayCount + 1,
-      }));
-    }
-
-    setReviews((old) => {
-      const current = old[word.id] ?? createReview(word.id);
-      return {
-        ...old,
-        [word.id]: updateReview(current, "good"),
-      };
-    });
-
-    nextWord();
-  }
-
-  function rateWord(status: ReviewStatus) {
-    setReviews((old) => {
-      const current = old[word.id] ?? createReview(word.id);
-      return {
-        ...old,
-        [word.id]: updateReview(current, status),
-      };
-    });
-
-    nextWord();
-  }
-
-  function handleQuizComplete(correct: number, total: number) {
-    setProgress((old) => ({
-      ...old,
-      correct: old.correct + correct,
-      attempts: old.attempts + total,
-      exp: old.exp + correct * 5,
-    }));
-  }
-
-  return (
-    <main className="app">
-      <header className="topbar">
-        <div>
-          <div className="brand">✦ LOVE & LANGUAGE ACADEMY</div>
-          <div className="subtitle">Your Chinese learning adventure</div>
-        </div>
-        <div className="level-badge">LV. {level}</div>
-      </header>
-
-      <section className="hero">
-        <div className="hero-label">CHINESE LEARNING JOURNEY</div>
-        <h1>เรียนภาษาจีน</h1>
-        <p>ค่อย ๆ เรียนรู้ วันละนิด แล้วเก่งขึ้นทุกวัน</p>
-        <div className="exp-row">
-          <span>LEVEL {level}</span>
-          <span>{expInLevel}/100 EXP</span>
-        </div>
-        <div className="progress-track">
-          <div className="progress-fill" style={{ width: `${expInLevel}%` }} />
-        </div>
-      </section>
-
-      <nav className="tabs">
-        <button className={tab === "home" ? "tab active" : "tab"} onClick={() => setTab("home")}>
-          ⌂ หน้าหลัก
-        </button>
-        <button className={tab === "learn" ? "tab active" : "tab"} onClick={() => setTab("learn")}>
-          文 เรียน
-        </button>
-        <button className={tab === "quiz" ? "tab active" : "tab"} onClick={() => setTab("quiz")}>
-          ✎ ทดสอบ
-        </button>
-        <button className={tab === "stats" ? "tab active" : "tab"} onClick={() => setTab("stats")}>
-          ◈ สถิติ
-        </button>
-      </nav>
-
-      {tab === "home" && (
-        <section className="content">
-          <div className="eyebrow">YOUR DAILY JOURNEY</div>
-          <h2>วันนี้มาเรียนกันเถอะ</h2>
-
-          <div className="stats-grid">
-            <div className="stat-card">
-              <span>📚</span>
-              <strong>{progress.learnedIds.length}</strong>
-              <small>คำที่เรียนแล้ว</small>
-            </div>
-            <div className="stat-card">
-              <span>⭐</span>
-              <strong>{progress.exp}</strong>
-              <small>EXP ทั้งหมด</small>
-            </div>
-            <div className="stat-card">
-              <span>🎯</span>
-              <strong>{progress.todayCount}/{progress.goal}</strong>
-              <small>เป้าหมายวันนี้</small>
-            </div>
-          </div>
-
-          <div className="panel">
-            <div className="panel-title">เป้าหมายคำศัพท์ต่อวัน</div>
-            <p>เลือกจำนวนคำที่เหมาะกับตัวเอง</p>
-            <div className="goal-options">
-              {[5, 8, 10, 12, 15].map((goal) => (
-                <button
-                  key={goal}
-                  className={progress.goal === goal ? "goal active" : "goal"}
-                  onClick={() => setProgress((old) => ({ ...old, goal }))}
-                >
-                  {goal} คำ
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="panel">
-            <div className="panel-title">🔄 คำศัพท์ที่ถึงเวลาทบทวน</div>
-            <h2>{dueWords.length} คำ</h2>
-            <p>กลับมาทบทวนคำที่เคยเรียนแล้ว</p>
-            <button
-              className="secondary-button"
-              disabled={dueWords.length === 0}
-              onClick={() => {
-                if (dueWords.length > 0) {
-                  const index = vocabulary.findIndex(
-                    (item) => item.id === dueWords[0].id
-                  );
-                  setWordIndex(index);
-                  setShowAnswer(false);
-                  setTab("learn");
-                }
-              }}
-            >
-              {dueWords.length > 0 ? "เริ่มทบทวน" : "ยังไม่มีคำที่ต้องทบทวน"}
-            </button>
-          </div>
-
-          <div className="action-card">
-            <div className="action-icon">📖</div>
-            <div className="action-info">
-              <h3>เรียนคำศัพท์</h3>
-              <p>เรียนรู้ตัวจีน Pinyin และความหมาย</p>
-            </div>
-            <button className="primary-button" onClick={() => setTab("learn")}>
-              เริ่มเรียน
-            </button>
-          </div>
-
-          <div className="action-card">
-            <div className="action-icon">🧠</div>
-            <div className="action-info">
-              <h3>ทดสอบความจำ</h3>
-              <p>ลองทดสอบคำศัพท์ที่เรียนมา</p>
-            </div>
-            <button className="secondary-button" onClick={() => setTab("quiz")}>
-              เริ่มทดสอบ
-            </button>
-          </div>
-        </section>
-      )}
-
-      {tab === "learn" && (
-        <section className="content">
-          <div className="eyebrow">VOCABULARY LEARNING</div>
-          <h2>เรียนรู้คำศัพท์</h2>
-          <p className="muted">คำที่ {wordIndex + 1} จาก {vocabulary.length} คำ</p>
-
-          <div className="word-card">
-            <span className="category">{word.category}</span>
-            <div className="hanzi">{word.hanzi}</div>
-            <div className="pinyin">{word.pinyin}</div>
-
-            {showAnswer ? (
-              <div className="answer-area">
-                <div className="meaning">{word.meaning}</div>
-                <div className="example">{word.example}</div>
-                <div>{word.examplePinyin}</div>
-                <div className="muted">{word.exampleMeaning}</div>
-              </div>
-            ) : (
-              <p className="muted">ลองนึกความหมายก่อนเปิดคำตอบ</p>
-            )}
-
-            <button
-              className="primary-button wide"
-              onClick={() => setShowAnswer(!showAnswer)}
-            >
-              {showAnswer ? "ซ่อนคำตอบ" : "ดูความหมาย"}
-            </button>
-
-            {showAnswer && (
-              <>
-                <button className="success-button wide" onClick={markLearned}>
-                  ✓ จำได้แล้ว (+10 EXP หากเป็นคำใหม่)
-                </button>
-
-                <div className="panel">
-                  <div className="panel-title">ประเมินความจำ</div>
-                  <p>เลือกตามความรู้สึกจริงของคุณ</p>
-                  <button className="quiz-option wide" onClick={() => rateWord("again")}>
-                    ❌ จำไม่ได้
-                  </button>
-                  <button className="quiz-option wide" onClick={() => rateWord("hard")}>
-                    😓 จำได้ยาก
-                  </button>
-                  <button className="quiz-option wide" onClick={() => rateWord("good")}>
-                    🙂 จำได้
-                  </button>
-                  <button className="quiz-option wide" onClick={() => rateWord("easy")}>
-                    😎 จำได้ง่ายมาก
-                  </button>
-                </div>
-              </>
-            )}
-
-            <button className="text-button" onClick={nextWord}>
-              ข้ามคำนี้ →
-            </button>
-          </div>
-        </section>
-      )}
-
-      {tab === "quiz" && (
-        <section className="content">
-          <QuizGame onComplete={handleQuizComplete} />
-        </section>
-      )}
-
-      {tab === "stats" && (
-        <section className="content">
-          <div className="eyebrow">YOUR PROGRESS</div>
-          <h2>สถิติการเรียน</h2>
-
-          <div className="stats-grid">
-            <div className="stat-card">
-              <span>📚</span>
-              <strong>{progress.learnedIds.length}</strong>
-              <small>คำที่เรียนแล้ว</small>
-            </div>
-            <div className="stat-card">
-              <span>⭐</span>
-              <strong>{progress.exp}</strong>
-              <small>EXP</small>
-            </div>
-            <div className="stat-card">
-              <span>🔄</span>
-              <strong>{dueWords.length}</strong>
-              <small>คำที่ต้องทบทวน</small>
-            </div>
-          </div>
-
-          <div className="panel">
-            <div className="panel-title">ความคืบหน้าคำศัพท์</div>
-            <div className="progress-track">
-              <div
-                className="progress-fill"
-                style={{
-                  width: `${Math.min(
-                    (progress.learnedIds.length / vocabulary.length) * 100,
-                    100
-                  )}%`,
-                }}
-              />
-            </div>
-            <p>{progress.learnedIds.length} / {vocabulary.length} คำ</p>
-          </div>
-
-          <div className="panel">
-            <div className="panel-title">ผลการทดสอบ</div>
-            <p>ทำแบบทดสอบแล้ว {progress.attempts} ข้อ</p>
-            <p>ตอบถูก {progress.correct} ข้อ</p>
-            <p>ความแม่นยำ {progress.attempts > 0
-              ? Math.round((progress.correct / progress.attempts) * 100)
-              : 0}%</p>
-          </div>
-        </section>
-      )}
-
-      <footer className="footer">
-        LOVE & LANGUAGE ACADEMY
-        <p>Learn a little. Grow every day.</p>
-      </footer>
-    </main>
-  );
+import {loadProgress,saveProgress,type GameProgress} from "./utils/storage";
+import {createReview,isDueForReview,loadReviews,saveReviews,updateReview,type WordReview,type ReviewStatus} from "./utils/review";
+type Page="home"|"learn"|"practice"|"story"|"profile";
+type LearningPath="hsk"|"category"|"situation";
+const nav=[{id:"home" as const,label:"หน้าหลัก",en:"HOME",icon:House},{id:"learn" as const,label:"เรียน",en:"LEARN",icon:BookOpen},{id:"practice" as const,label:"ฝึกฝน",en:"PRACTICE",icon:Brain},{id:"story" as const,label:"เนื้อเรื่อง",en:"STORY",icon:Heart},{id:"profile" as const,label:"โปรไฟล์",en:"PROFILE",icon:UserRound}];
+const cast=[
+ {id:"lin",name:"หลิน",roman:"LIN",role:"THE GENTLE HEART",type:"Angel",color:"rose",intro:"ยินดีที่ได้รู้จักนะ... ถ้ามีอะไรไม่เข้าใจ ถามฉันได้เสมอ",detail:"อ่อนโยน สุภาพ ใจดี และขี้อาย เธอมักสังเกตเห็นคนที่กำลังรู้สึกโดดเดี่ยว"},
+ {id:"meiling",name:"เหม่ยหลิง",roman:"MEI LING",role:"THE CLEVER QUEEN",type:"Queen · Tsundere",color:"gold",intro:"อย่าเข้าใจผิดนะ ฉันแค่ไม่อยากให้คนในคลาสตามไม่ทันก็เท่านั้น",detail:"มั่นใจ ฉลาด ชอบแกล้ง และไม่ยอมเผยความห่วงใยตรง ๆ"},
+ {id:"yuqi",name:"อวี้ฉี",roman:"YUQI",role:"THE SUNSHINE",type:"Genki",color:"mint",intro:"เฮ้! นายเป็นนักเรียนใหม่ใช่ไหม ไปกินข้าวด้วยกันไหม!",detail:"ร่าเริง เข้าสังคมเก่ง ชอบชวนเพื่อนทำกิจกรรม"},
+ {id:"chen",name:"เฉิน",roman:"CHEN",role:"THE QUIET MIND",type:"Kuudere",color:"blue",intro:"ถ้าอ่านประกาศไม่เข้าใจ ส่งมาให้ฉันดูได้",detail:"สุขุม ลึกลับ เก่งวิชาการ ช่างสังเกต และพูดเท่าที่จำเป็น"},
+ {id:"kai",name:"ไค",roman:"KAI",role:"THE LITTLE DEVIL",type:"Teasing",color:"violet",intro:"เด็กใหม่เหรอ? งั้นขอทดสอบภาษาจีนหน่อยสิ ล้อเล่นน่า",detail:"ฉลาด เจ้าเล่ห์ มีไหวพริบ ชอบหยอกคน แต่มีด้านจริงจังที่ไม่ค่อยให้ใครเห็น"}
+];
+const chapters=[{symbol:"校",tag:"MAIN STORY",title:"บทที่ 1 · วันแรกในซินเจิ้ง",desc:"กระเป๋าเดินทางหนึ่งใบ ป้ายภาษาจีนที่อ่านแทบไม่ออก และมหาวิทยาลัยที่ไม่คุ้นเคย"},{symbol:"夜",tag:"STORY OUTLINE",title:"บทที่ 2 · ห้องที่ยังไม่คุ้นเคย",desc:"คืนแรกในหอพักต่างชาติ เสียงฝน และข้อความปริศนาที่ปรากฏบนสมุดคำศัพท์"}];
+function App(){
+ const[page,setPage]=useState<Page>("home"),[path,setPath]=useState<LearningPath>("hsk"),[wordId,setWordId]=useState(vocabulary[0]?.id??1),[revealed,setRevealed]=useState(false),[query,setQuery]=useState(""),[progress,setProgress]=useState<GameProgress>(loadProgress),[reviews,setReviews]=useState<Record<number,WordReview>>(loadReviews),[selectedCharacter,setSelectedCharacter]=useState<string|null>(null),[toast,setToast]=useState("");
+ const word=vocabulary.find(item=>item.id===wordId)??vocabulary[0];
+ const learned=new Set(progress.learnedIds);
+ const dueWords=useMemo(()=>vocabulary.filter(item=>reviews[item.id]&&isDueForReview(reviews[item.id])),[reviews]);
+ const filteredWords=useMemo(()=>vocabulary.filter(item=>[item.hanzi,item.pinyin,item.meaning,item.category].some(value=>value.toLowerCase().includes(query.toLowerCase()))),[query]);
+ const level=Math.floor(progress.exp/100)+1,expInLevel=progress.exp%100;
+ useEffect(()=>saveProgress(progress),[progress]);useEffect(()=>saveReviews(reviews),[reviews]);
+ useEffect(()=>{if(!toast)return;const timer=window.setTimeout(()=>setToast(""),2600);return()=>window.clearTimeout(timer);},[toast]);
+ function notify(message:string){setToast(message);}
+ function setWord(id:number){setWordId(id);setRevealed(false);}
+ function moveWord(delta:number){const source=filteredWords.length?filteredWords:vocabulary;const at=source.findIndex(item=>item.id===word.id);const next=(at+delta+source.length)%source.length;setWord(source[next].id);}
+ function rateWord(status:ReviewStatus){
+  setReviews(old=>({...old,[word.id]:updateReview(old[word.id]??createReview(word.id),status)}));
+  if(!learned.has(word.id))setProgress(old=>({...old,learnedIds:[...old.learnedIds,word.id],exp:old.exp+10,todayCount:old.todayCount+1}));
+  notify(status==="again"?"บันทึกไว้ทบทวนอีกครั้งแล้ว":"บันทึกความคืบหน้าแล้ว");moveWord(1);
+ }
+ function startReview(){if(!dueWords.length)return;setWord(dueWords[0].id);setPath("hsk");setPage("learn");}
+ function handleQuizComplete(correct:number,total:number){setProgress(old=>({...old,correct:old.correct+correct,attempts:old.attempts+total,exp:old.exp+correct*5}));notify(`ทำแบบทดสอบเสร็จแล้ว +${correct*5} EXP`);}
+ function speak(text:string){if(!("speechSynthesis"in window)){notify("เบราว์เซอร์นี้ยังไม่รองรับเสียงอ่าน");return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang="zh-CN";utterance.rate=.82;window.speechSynthesis.speak(utterance);}
+ const selectedCast=cast.find(person=>person.id===selectedCharacter);
+ return <div className="academy-app">
+  <header className="site-header"><button className="brand-lockup" onClick={()=>setPage("home")} aria-label="กลับหน้าหลัก"><span className="brand-seal">恋</span><span><strong>LOVE & LANGUAGE</strong><small>ACADEMY · ZHENGZHOU</small></span></button><div className="header-center"><span className="live-dot"/> YOUR JOURNEY IN CHINA</div><div className="header-user"><span className="header-level">LV. {level}</span><div className="avatar-small">你</div></div></header>
+  <div className="academy-layout">
+   <aside className="sidebar"><div className="sidebar-caption">YOUR ACADEMY</div>{nav.map(({id,label,en,icon:Icon})=><button key={id} className={page===id?"nav-link active":"nav-link"} onClick={()=>setPage(id)}><Icon size={18}/><span>{label}<small>{en}</small></span>{page===id&&<span className="nav-active-dot"/>}</button>)}<div className="sidebar-divider"/><div className="sidebar-caption">DAILY PROGRESS</div><div className="sidebar-level"><div className="sidebar-level-top"><span>LEVEL {level}</span><b>{progress.exp} EXP</b></div><div className="mini-progress"><span style={{width:`${expInLevel}%`}}/></div><small>{100-expInLevel} EXP to next level</small></div><div className="sidebar-note"><Sparkles size={17}/><span>Small steps,<br/>beautiful growth.</span></div><div className="sidebar-bottom">郑州西亚斯学院<br/><small>Xinzheng · Henan · China</small></div></aside>
+   <main className="main-content">
+    {page==="home"&&<div className="page-enter">
+     <section className="welcome-banner"><div className="welcome-copy"><div className="section-kicker">A NEW CHAPTER BEGINS</div><h1>ทุกการเริ่มต้น<br/><em>มีเรื่องราวรออยู่</em></h1><p>ยินดีต้อนรับสู่ Zhengzhou Sias University<br/>วันนี้เราเริ่มต้นเรียนรู้ไปด้วยกันนะ</p><div className="welcome-actions"><button className="button button-primary" onClick={()=>setPage("learn")}>เริ่มเรียนวันนี้ <ChevronRight size={17}/></button><button className="button button-quiet" onClick={()=>setPage("story")}>สำรวจเรื่องราว <Compass size={16}/></button></div></div><div className="welcome-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="campus-monogram">恋</div><span className="floating-note note-one">你好</span><span className="floating-note note-two">新的开始 ✦</span><span className="banner-stamp">CHAPTER<br/>01</span></div></section>
+     <div className="section-heading"><div><div className="section-kicker">YOUR PERSONAL DASHBOARD</div><h2>วันนี้ในรั้วมหาวิทยาลัย</h2></div><span className="date-chip"><CalendarDays size={15}/>{new Date().toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})}</span></div>
+     <div className="dashboard-grid"><article className="metric-card"><BookOpen className="metric-icon"/><span className="metric-value">{progress.learnedIds.length}</span><span className="metric-label">คำศัพท์ที่เรียนแล้ว</span><div className="metric-foot">จากชุดคำศัพท์ปัจจุบัน</div></article><article className="metric-card"><Star className="metric-icon"/><span className="metric-value">{progress.exp}</span><span className="metric-label">ประสบการณ์สะสม</span><div className="metric-foot">EXP · LEVEL {level}</div></article><article className="metric-card"><Clock3 className="metric-icon"/><span className="metric-value">{progress.todayCount}<i> / {progress.goal}</i></span><span className="metric-label">เป้าหมายวันนี้</span><div className="metric-foot">คำศัพท์ใหม่ที่เรียน</div></article><article className="metric-card"><Headphones className="metric-icon"/><span className="metric-value">{dueWords.length}</span><span className="metric-label">คำที่รอทบทวน</span><div className="metric-foot">รักษาความจำระยะยาว</div></article></div>
+     <div className="home-columns"><section className="surface-card daily-card"><div className="card-heading"><div><div className="section-kicker">A LITTLE EVERY DAY</div><h3>เป้าหมายการเรียน</h3></div><GraduationCap className="card-icon"/></div><div className="daily-progress"><div className="daily-progress-number">{Math.min(progress.todayCount,progress.goal)}<span> / {progress.goal} คำ</span></div><div className="daily-ring"><svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="37"/><circle className="ring-value" cx="45" cy="45" r="37" style={{strokeDasharray:232.5,strokeDashoffset:232.5*(1-Math.min(progress.todayCount/progress.goal,1))}}/></svg><strong>{Math.round(Math.min(progress.todayCount/progress.goal,1)*100)}%</strong></div></div><div className="goal-picker">{[5,7,10,15].map(goal=><button key={goal} className={progress.goal===goal?"goal-pill selected":"goal-pill"} onClick={()=>setProgress(old=>({...old,goal}))}>{goal} คำ</button>)}</div></section><section className="surface-card mission-card"><div className="card-heading"><div><div className="section-kicker">TODAY'S MISSIONS</div><h3>ภารกิจประจำวัน</h3></div><span className="mission-date">DAILY</span></div><div className="mission-row"><span className="mission-symbol"><BookOpen size={18}/></span><span><b>เรียนรู้คำศัพท์ใหม่</b><small>สะสมความรู้วันละนิด</small></span><strong>{Math.min(progress.todayCount,7)}/7</strong></div><div className="mission-row"><span className="mission-symbol"><Headphones size={18}/></span><span><b>กลับมาทบทวน</b><small>ฝึกจำคำที่เคยเรียน</small></span><strong>{dueWords.length}</strong></div><button className="text-link" onClick={startReview}>ไปยังคำทบทวน <ChevronRight size={15}/></button></section></div>
+     <section className="cast-section"><div className="section-heading"><div><div className="section-kicker">YOUR CAMPUS COMPANIONS</div><h2>คนที่อาจทำให้วันธรรมดาพิเศษขึ้น</h2></div><button className="text-link" onClick={()=>setPage("story")}>ดูตัวละครทั้งหมด <ChevronRight size={15}/></button></div><div className="cast-grid">{cast.slice(0,3).map((person,index)=><button key={person.id} className={`cast-card cast-${person.color}`} onClick={()=>{setSelectedCharacter(person.id);setPage("story");}}><div className="cast-art"><span className="cast-number">0{index+1}</span><span className="cast-initial">{person.name.slice(0,1)}</span><span className="cast-glow"/></div><div className="cast-info"><small>{person.role}</small><strong>{person.name}</strong><span>{person.type}</span></div><ChevronRight className="cast-arrow" size={17}/></button>)}</div></section>
+    </div>}
+    {page==="learn"&&<div className="page-enter"><div className="page-title-row"><div><div className="section-kicker">YOUR CHINESE CLASSROOM</div><h1>ห้องเรียนภาษา<span>จีน</span></h1><p>ค่อย ๆ สร้างความเข้าใจทีละคำ ให้ภาษาใหม่กลายเป็นส่วนหนึ่งของชีวิต</p></div><div className="learn-seal">学</div></div><div className="learning-tabs">{([{id:"hsk",label:"HSK Learning Path",sub:"ตามระดับสอบ"},{id:"category",label:"Category Learning",sub:"ตามหมวดหมู่"},{id:"situation",label:"Situation Learning",sub:"ตามสถานการณ์"}] as const).map(item=><button key={item.id} className={path===item.id?"learning-tab active":"learning-tab"} onClick={()=>{setPath(item.id);setWord(vocabulary[0].id);}}><b>{item.label}</b><small>{item.sub}</small></button>)}</div><div className="learning-layout"><section className="surface-card vocab-card"><div className="vocab-topline"><span>HSK 1 · BEGINNER</span><span>WORD {Math.max(1,filteredWords.findIndex(item=>item.id===word.id)+1)} / {filteredWords.length}</span></div><div className="word-stage"><span className="word-category">{word.category}</span><div className="hanzi-large">{word.hanzi}</div><div className="pinyin-large">{word.pinyin}</div>{revealed?<div className="word-meaning">{word.meaning}</div>:<p>ลองนึกความหมายด้วยตัวเองก่อนนะ</p>}<button className="sound-button" onClick={()=>speak(word.audioText)}><Volume2 size={17}/> ฟังเสียงภาษาจีน</button></div>{revealed&&<div className="example-box"><small>EXAMPLE SENTENCE</small><strong>{word.example}</strong><span>{word.examplePinyin}</span><p>{word.exampleMeaning}</p></div>}<div className="vocab-actions"><button className="button button-outline" onClick={()=>moveWord(-1)}>ก่อนหน้า</button><button className="button button-primary" onClick={()=>setRevealed(value=>!value)}>{revealed?"ซ่อนความหมาย":"เปิดความหมาย"}</button><button className="button button-outline" onClick={()=>moveWord(1)}>ถัดไป</button></div>{revealed&&<div className="review-actions"><span>ประเมินความจำของคุณ</span>{([{id:"again",label:"จำไม่ได้"},{id:"hard",label:"ยาก"},{id:"good",label:"จำได้"},{id:"easy",label:"ง่าย"}] as const).map(item=><button key={item.id} onClick={()=>rateWord(item.id)}>{item.label}</button>)}</div>}</section><aside className="learn-aside"><section className="surface-card"><div className="section-kicker">WORD LIBRARY</div><h3>คลังคำศัพท์</h3><label className="search-field"><Search size={16}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="ค้นหาคำศัพท์..."/><button onClick={()=>setQuery("")} aria-label="ล้างคำค้น"><X size={14}/></button></label><div className="word-list">{filteredWords.map(item=><button key={item.id} className={item.id===word.id?"word-list-item selected":"word-list-item"} onClick={()=>setWord(item.id)}><span><b>{item.hanzi}</b><small>{item.pinyin}</small></span><em>{item.meaning}</em></button>)}</div></section><section className="surface-card source-note"><Sparkles size={17}/><p>นี่คือคลังคำศัพท์เริ่มต้น ยังไม่ใช่ชุด HSK 1 ฉบับครบถ้วนที่ผ่านการตรวจเทียบมาตรฐาน</p></section></aside></div></div>}
+    {page==="practice"&&<div className="page-enter"><div className="page-title-row"><div><div className="section-kicker">PRACTICE MAKES PROGRESS</div><h1>ฝึกฝน<span>และทบทวน</span></h1><p>ใช้ความรู้ที่เรียนมาให้กลายเป็นทักษะที่หยิบใช้ได้จริง</p></div><div className="learn-seal">练</div></div><div className="practice-grid"><article className="practice-intro"><Brain size={25}/><div className="section-kicker">VOCABULARY CHALLENGE</div><h2>ทดสอบความจำ</h2><p>ฝึกจับคู่ตัวอักษรจีนกับความหมาย ผ่านแบบทดสอบสั้น ๆ</p><span>5 QUESTIONS · CURRENT WORD SET</span></article><div className="practice-quiz"><QuizGame onComplete={handleQuizComplete}/></div></div></div>}
+    {page==="story"&&<div className="page-enter"><div className="story-hero"><div className="story-hero-backdrop">郑</div><div className="section-kicker">A STORY BEGINS HERE</div><h1>ชีวิตบทใหม่<br/><em>ในเมืองที่ไม่คุ้นเคย</em></h1><p>บางครั้งคำศัพท์หนึ่งคำ อาจเป็นจุดเริ่มต้นของการรู้จักใครบางคน</p><div className="story-tags"><span>UNIVERSITY LIFE</span><span>FRIENDSHIP</span><span>MYSTERY</span></div></div><div className="section-heading"><div><div className="section-kicker">MAIN STORY</div><h2>บันทึกจากซินเจิ้ง</h2></div><span className="muted-label">STORY OUTLINE</span></div><div className="chapter-list">{chapters.map((chapter,index)=><article className="chapter-card" key={chapter.title}><div className="chapter-symbol">{chapter.symbol}</div><div><small>{chapter.tag}</small><h3>{chapter.title}</h3><p>{chapter.desc}</p></div><span className="chapter-status">{index===0?"กำลังพัฒนา":"โครงเรื่อง"}</span></article>)}</div><div className="section-heading"><div><div className="section-kicker">MEET YOUR COMPANIONS</div><h2>ตัวละครในจักรวาลเดียวกัน</h2></div></div><div className="cast-grid cast-grid-five">{cast.map((person,index)=><button key={person.id} className={`cast-card cast-${person.color}`} onClick={()=>setSelectedCharacter(person.id)}><div className="cast-art"><span className="cast-number">0{index+1}</span><span className="cast-initial">{person.name.slice(0,1)}</span><span className="cast-glow"/></div><div className="cast-info"><small>{person.role}</small><strong>{person.name}</strong><span>{person.type}</span></div><ChevronRight className="cast-arrow" size={17}/></button>)}</div>{selectedCast&&<div className="character-overlay" role="dialog" aria-modal="true" aria-label={selectedCast.name}><div className={`character-modal cast-${selectedCast.color}`}><button className="modal-close" onClick={()=>setSelectedCharacter(null)} aria-label="ปิด"><X/></button><div className="character-modal-art"><span>{selectedCast.name.slice(0,1)}</span></div><div className="section-kicker">{selectedCast.role}</div><h2>{selectedCast.name}</h2><p>{selectedCast.detail}</p><blockquote>“{selectedCast.intro}”</blockquote><button className="button button-outline" onClick={()=>{setSelectedCharacter(null);notify("ระบบบทสนทนาและเส้นทางตัวละครยังอยู่ระหว่างพัฒนา");}}>ดูข้อมูลตัวละคร</button></div></div>}</div>}
+    {page==="profile"&&<div className="page-enter"><div className="page-title-row"><div><div className="section-kicker">YOUR PERSONAL RECORD</div><h1>โปรไฟล์<span>การเรียนรู้</span></h1><p>ดูพัฒนาการและความคืบหน้าของการเดินทางครั้งนี้</p></div><div className="learn-seal">我</div></div><section className="profile-hero surface-card"><div className="profile-avatar">你</div><div><div className="section-kicker">INTERNATIONAL STUDENT</div><h2>นักศึกษาใหม่</h2><p>Zhengzhou Sias University · Year 1</p><span>LEVEL {level} · {progress.exp} EXP</span></div></section><div className="dashboard-grid profile-metrics"><article className="metric-card"><span className="metric-value">{progress.learnedIds.length}</span><span className="metric-label">คำศัพท์ที่เรียนแล้ว</span></article><article className="metric-card"><span className="metric-value">{progress.attempts}</span><span className="metric-label">ข้อที่ทำแบบทดสอบ</span></article><article className="metric-card"><span className="metric-value">{progress.correct}</span><span className="metric-label">ตอบถูก</span></article><article className="metric-card"><span className="metric-value">{progress.attempts?Math.round(progress.correct/progress.attempts*100):0}%</span><span className="metric-label">ความแม่นยำ</span></article></div><section className="surface-card profile-summary"><div className="section-kicker">LEARNING OVERVIEW</div><h3>พัฒนาการของคุณ</h3><div className="profile-bar"><span>Vocabulary</span><div><i style={{width:`${Math.min(progress.learnedIds.length/vocabulary.length*100,100)}%`}}/></div><b>{progress.learnedIds.length}/{vocabulary.length}</b></div><div className="profile-bar"><span>Quiz Accuracy</span><div><i style={{width:`${progress.attempts?progress.correct/progress.attempts*100:0}%`}}/></div><b>{progress.attempts?Math.round(progress.correct/progress.attempts*100):0}%</b></div></section></div>}
+    <footer className="site-footer">LOVE & LANGUAGE ACADEMY <span>·</span> 学习让世界更近</footer>
+   </main>
+  </div>
+  <nav className="mobile-nav">{nav.map(({id,label,icon:Icon})=><button key={id} className={page===id?"active":""} onClick={()=>setPage(id)}><Icon size={19}/><span>{label}</span></button>)}</nav>
+  {toast&&<div className="toast-message"><Check size={16}/>{toast}</div>}
+ </div>;
 }
-
 export default App;
