@@ -1,14 +1,15 @@
 export type GameProgress = {
   learnedIds:number[]; backlogIds:number[]; exp:number; goal:number; correct:number; attempts:number;
   listeningCorrect:number; listeningAttempts:number; grammarCorrect:number; grammarAttempts:number; restDays:number[]; streak:number; lastStudyDate:string;
-  todayCount:number; todayDate:string;
+  todayCount:number; todayDate:string; todayReviewCount:number; todayListeningCorrect:number; todayGrammarCorrect:number;
+  coins:number; claimedQuestIds:string[];
 };
 const STORAGE_KEY="hsk-learning-game-progress";
 const LEGACY_ID_MAP:Record<number,number>={1:1146,2:1221,3:1200,4:1204,5:1071,6:1188,7:1013,8:1115,9:1144,10:1241};
 function todayKey():string {
  const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
-const defaults=():GameProgress=>({learnedIds:[],backlogIds:[],exp:0,goal:7,correct:0,attempts:0,listeningCorrect:0,listeningAttempts:0,grammarCorrect:0,grammarAttempts:0,restDays:[0,6],streak:0,lastStudyDate:"",todayCount:0,todayDate:todayKey()});
+const defaults=():GameProgress=>({learnedIds:[],backlogIds:[],exp:0,goal:7,correct:0,attempts:0,listeningCorrect:0,listeningAttempts:0,grammarCorrect:0,grammarAttempts:0,restDays:[0,6],streak:0,lastStudyDate:"",todayCount:0,todayDate:todayKey(),todayReviewCount:0,todayListeningCorrect:0,todayGrammarCorrect:0,coins:0,claimedQuestIds:[]});
 function storage():Storage|null { try{return typeof window==="undefined"?null:window.localStorage;}catch{return null;} }
 export function loadProgress():GameProgress {
  try {
@@ -30,9 +31,21 @@ export function loadProgress():GameProgress {
    streak:Number.isFinite(parsed.streak)?Math.max(0,Number(parsed.streak)):0,
    lastStudyDate:typeof parsed.lastStudyDate==="string"?parsed.lastStudyDate:"",
    todayCount:Number.isFinite(parsed.todayCount)?Math.max(0,Number(parsed.todayCount)):0,
-   todayDate:typeof parsed.todayDate==="string"?parsed.todayDate:base.todayDate
+   todayDate:typeof parsed.todayDate==="string"?parsed.todayDate:base.todayDate,
+   todayReviewCount:Number.isFinite(parsed.todayReviewCount)?Math.max(0,Number(parsed.todayReviewCount)):0,
+   todayListeningCorrect:Number.isFinite(parsed.todayListeningCorrect)?Math.max(0,Number(parsed.todayListeningCorrect)):0,
+   todayGrammarCorrect:Number.isFinite(parsed.todayGrammarCorrect)?Math.max(0,Number(parsed.todayGrammarCorrect)):0,
+   coins:Number.isFinite(parsed.coins)?Math.max(0,Number(parsed.coins)):0,
+   claimedQuestIds:Array.isArray(parsed.claimedQuestIds)?[...new Set(parsed.claimedQuestIds.filter((id):id is string=>typeof id==="string"))]:[]
   };
-  if(value.todayDate!==todayKey()){value.todayCount=0;value.todayDate=todayKey();}
+  if(value.todayDate!==todayKey()){
+   value.todayCount=0;
+   value.todayReviewCount=0;
+   value.todayListeningCorrect=0;
+   value.todayGrammarCorrect=0;
+   value.claimedQuestIds=[];
+   value.todayDate=todayKey();
+  }
   return value;
  } catch{return defaults();}
 }
