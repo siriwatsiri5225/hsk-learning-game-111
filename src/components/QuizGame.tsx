@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { vocabulary } from "../data/vocabulary";
 import { createOptions, shuffle, type QuizOption } from "../utils/quiz";
 
-type Props = { onComplete?: (correct: number, total: number) => void };
+type Props = { onComplete?: (correct: number, total: number) => void; mode?: "recognition" | "listening" };
 
-export default function QuizGame({ onComplete }: Props) {
+export default function QuizGame({ onComplete, mode = "recognition" }: Props) {
   const createQuestionSet = () => shuffle(vocabulary).slice(0, Math.min(5, vocabulary.length));
   const [questions, setQuestions] = useState(createQuestionSet);
   const [index, setIndex] = useState(0);
@@ -17,6 +17,19 @@ export default function QuizGame({ onComplete }: Props) {
     [question],
   );
   const chosen = options.find((option) => option.id === selected);
+
+  useEffect(() => () => {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  }, []);
+
+  function playQuestionAudio() {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(question.hanzi);
+    utterance.lang = "zh-CN";
+    utterance.rate = 0.78;
+    window.speechSynthesis.speak(utterance);
+  }
 
   function answer(id: string) {
     if (selected !== null || finished) return;
@@ -64,8 +77,18 @@ export default function QuizGame({ onComplete }: Props) {
         <>
           <div className="quiz-meta"><span>QUESTION {index + 1}</span><span>{index + 1} / {questions.length}</span></div>
           <div className="quiz-progress"><span style={{ width: `${((index + 1) / questions.length) * 100}%` }} /></div>
-          <h2 className="quiz-question">คำว่า <strong>{question.hanzi}</strong> หมายถึงอะไร?</h2>
-          <div className="quiz-pinyin">{question.pinyin}</div>
+          {mode === "listening" ? (
+            <div className="listening-prompt">
+              <div className="listening-sound-mark">听</div>
+              <h2 className="quiz-question">ฟังเสียงภาษาจีน แล้วเลือกความหมาย</h2>
+              <button type="button" className="button button-outline listening-play" onClick={playQuestionAudio}> <span>▶</span> เล่นเสียงอีกครั้ง</button>
+            </div>
+          ) : (
+            <>
+              <h2 className="quiz-question">คำว่า <strong>{question.hanzi}</strong> หมายถึงอะไร?</h2>
+              <div className="quiz-pinyin">{question.pinyin}</div>
+            </>
+          )}
           <div className="quiz-options">
             {options.map((option) => (
               <button
@@ -81,7 +104,7 @@ export default function QuizGame({ onComplete }: Props) {
           </div>
           {selected !== null && (
             <div className={chosen?.correct ? "quiz-feedback good" : "quiz-feedback bad"}>
-              {chosen?.correct ? "ยอดเยี่ยม! ถูกต้อง" : `ยังไม่ถูก คำตอบคือ “${question.meaning}”`}
+              {chosen?.correct ? "ยอดเยี่ยม! ถูกต้อง" : `ยังไม่ถูก คำตอบคือ “${question.meaning}”`}{mode === "listening" && <span className="listening-answer"> {question.hanzi} · {question.pinyin}</span>}
               <button className="button button-primary" onClick={next}>{index === questions.length - 1 ? "ดูผลลัพธ์" : "ข้อต่อไป"}</button>
             </div>
           )}
