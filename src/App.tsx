@@ -35,7 +35,7 @@ function App(){
  useEffect(()=>{if(!toast)return;const timer=window.setTimeout(()=>setToast(""),2600);return()=>window.clearTimeout(timer);},[toast]);
  function notify(message:string){setToast(message);}
  function setWord(id:number){setWordId(id);setRevealed(false);}
- function moveWord(delta:number){const source=filteredWords.length?filteredWords:pathVocabulary;const at=source.findIndex(item=>item.id===word.id);const next=(at+delta+source.length)%source.length;setWord(source[next].id);}
+ function moveWord(delta:number){const source=reviewMode?reviewQueue.map(id=>vocabulary.find(item=>item.id===id)).filter((item):item is typeof vocabulary[number]=>Boolean(item)):backlogMode?backlogQueue.map(id=>vocabulary.find(item=>item.id===id)).filter((item):item is typeof vocabulary[number]=>Boolean(item)):filteredWords.length?filteredWords:pathVocabulary;if(!source.length)return;const at=source.findIndex(item=>item.id===word.id);const next=((at<0?0:at)+delta+source.length)%source.length;setWord(source[next].id);}
  function rateWord(status:ReviewStatus){
   const updated=updateReview(reviews[word.id]??createReview(word.id),status);
   setReviews(old=>({...old,[word.id]:updated}));
@@ -62,7 +62,7 @@ function App(){
   if(!queue.length)return;
   setPath("hsk");setPathTopic("all");setQuery("");
   setBacklogMode(false);setBacklogQueue([]);
-  setReviewQueue(queue);setReviewMode(true);setWord(queue[0]);setPage("learn");
+  setReviewQueue(queue);setReviewMode(true);setRevealed(false);setWord(queue[0]);setPage("learn");
   notify(`เริ่มรอบทบทวน ${queue.length} คำ`);
  }
  function exitReview(){setReviewMode(false);setReviewQueue([]);notify("ออกจากโหมดทบทวนแล้ว");}
@@ -71,7 +71,7 @@ function App(){
   if(!queue.length)return;
   setPath("hsk");setPathTopic("all");setQuery("");
   setReviewMode(false);setReviewQueue([]);
-  setBacklogQueue(queue);setBacklogMode(true);setWord(queue[0]);setPage("learn");
+  setBacklogQueue(queue);setBacklogMode(true);setRevealed(false);setWord(queue[0]);setPage("learn");
   notify(`เรียนต่อจากคำที่ค้างไว้ ${queue.length} คำ`);
  }
  function exitBacklog(){setBacklogMode(false);setBacklogQueue([]);notify("ออกจากคิวเรียนต่อแล้ว");}
