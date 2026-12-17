@@ -1,20 +1,36 @@
 import { useEffect, useMemo, useState } from "react";
-import { vocabulary } from "../data/vocabulary";
 import { createOptions, shuffle, type QuizOption } from "../utils/quiz";
+import type { Vocabulary } from "../data/vocabulary";
 
-type Props = { onComplete?: (correct: number, total: number, mode: "recognition" | "listening") => void; mode?: "recognition" | "listening" };
+type Props = {
+  words: Vocabulary[];
+  questionCount: number;
+  hintTokens?: number;
+  onUseHint?: () => void;
+  onComplete?: (correct: number, total: number, mode: "recognition" | "listening") => void;
+  mode?: "recognition" | "listening";
+};
 
-export default function QuizGame({ onComplete, mode = "recognition" }: Props) {
-  const createQuestionSet = () => shuffle(vocabulary).slice(0, Math.min(5, vocabulary.length));
+export default function QuizGame({
+  words,
+  questionCount,
+  hintTokens = 0,
+  onUseHint,
+  onComplete,
+  mode = "recognition",
+}: Props) {
+  const createQuestionSet = () => shuffle(words).slice(0, Math.min(questionCount, words.length));
   const [questions, setQuestions] = useState(createQuestionSet);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [hintUsed, setHintUsed] = useState(false);
+  const [eliminatedOptionId, setEliminatedOptionId] = useState<string | null>(null);
   const question = questions[index];
   const options = useMemo<QuizOption[]>(
-    () => (question ? createOptions(question, vocabulary) : []),
-    [question],
+    () => (question ? createOptions(question, words) : []),
+    [question, words],
   );
   const chosen = options.find((option) => option.id === selected);
 
@@ -31,8 +47,17 @@ export default function QuizGame({ onComplete, mode = "recognition" }: Props) {
     window.speechSynthesis.speak(utterance);
   }
 
+  function useHint() {
+    if (selected !== null || hintUsed || hintTokens < 1) return;
+    const wrongOption = options.find((option) => !option.correct);
+    if (!wrongOption) return;
+    setEliminatedOptionId(wrongOption.id);
+    setHintUsed(true);
+    onUseHint?.();
+  }
+
   function answer(id: string) {
-    if (selected !== null || finished) return;
+    if (selected !== null || finished || id === eliminatedOptionId) return;
     setSelected(id);
     if (options.find((option) => option.id === id)?.correct) {
       setScore((current) => current + 1);
@@ -48,6 +73,8 @@ export default function QuizGame({ onComplete, mode = "recognition" }: Props) {
     }
     setIndex((current) => current + 1);
     setSelected(null);
+    setHintUsed(false);
+    setEliminatedOptionId(null);
   }
 
   function restart() {
@@ -56,10 +83,12 @@ export default function QuizGame({ onComplete, mode = "recognition" }: Props) {
     setSelected(null);
     setScore(0);
     setFinished(false);
+    setHintUsed(false);
+    setEliminatedOptionId(null);
   }
 
   if (!question) {
-    return <section className="quiz-shell"><h2>ยังไม่มีคำศัพท์สำหรับแบบทดสอบ</h2></section>;
+    return <section className="quiz-shell"><h2>ยังไม่มีคำศัพท์ใน HSK ระดับนี้</h2></section>;
   }
 
   return (
@@ -71,7 +100,7 @@ export default function QuizGame({ onComplete, mode = "recognition" }: Props) {
           <h2>บททดสอบจบแล้ว</h2>
           <div className="quiz-score">{score}<span>/{questions.length}</span></div>
           <p>ตอบถูก {score} ข้อ · {Math.round((score / questions.length) * 100)}%</p>
-          <button className="button button-primary" onClick={restart}>ทำอีกครั้ง</button>
+          <button className="button button-primary" onClick={restart}>สุ่มชุดใหม่ในระดับเดิม</button>
         </>
       ) : (
         <>
@@ -95,12 +124,19 @@ export default function QuizGame({ onComplete, mode = "recognition" }: Props) {
                 key={option.id}
                 className={selected === null ? "quiz-option" : option.correct ? "quiz-option is-correct" : selected === option.id ? "quiz-option is-wrong" : "quiz-option"}
                 onClick={() => answer(option.id)}
-                disabled={selected !== null}
+                disabled={selected !== null || option.id === eliminatedOptionId}
+                hidden={option.id === eliminatedOptionId && selected === null}
               >
                 <span>{option.text}</span>
                 <span>{selected !== null && option.correct ? "✓" : selected === option.id ? "×" : ""}</span>
               </button>
             ))}
+          </div>
+          <div className="quiz-hint-row">
+            <span>{hintUsed ? "ใช้คำใบ้แล้วในข้อนี้" : "บัตรใบ้ช่วยตัดตัวเลือกที่ไม่ถูก 1 ข้อ"}</span>
+            <button type="button" className="quiz-hint-button" onClick={useHint} disabled={selected !== null || hintUsed || hintTokens < 1}>
+              ✦ ใช้คำใบ้ · เหลือ {hintTokens}
+            </button>
           </div>
           {selected !== null && (
             <div className={chosen?.correct ? "quiz-feedback good" : "quiz-feedback bad"}>
