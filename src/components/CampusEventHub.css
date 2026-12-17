@@ -1,0 +1,51 @@
+.campus-event-hub{display:grid;gap:14px;margin-top:18px}
+.campus-event-section{padding:18px;background:#fffdfa;border:1px solid #e6dfd3;border-radius:13px;box-shadow:0 7px 21px rgba(32,43,62,.035)}
+.campus-event-section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.campus-event-section-head h3{margin:6px 0 4px;color:#26354c;font:600 17px "Noto Sans Thai",sans-serif}
+.campus-event-section-head p{margin:0;color:#8b8a84;font-size:9px;line-height:1.7}
+.campus-event-refresh{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;padding:7px 9px;border:1px solid #e7ddc9;border-radius:20px;color:#9a7d4d;background:#faf5e9;font-size:7px;letter-spacing:1px;white-space:nowrap}
+.campus-event-story{display:grid;grid-template-columns:135px minmax(0,1fr);gap:17px;align-items:stretch}
+.campus-event-character{position:relative;min-height:230px;overflow:hidden;border:1px solid #e8e0d5;border-radius:10px;background:linear-gradient(145deg,#f5e9e2,#efe4d8)}
+.campus-event-character .anime-portrait{position:absolute!important;left:50%!important;bottom:0!important;width:auto!important;height:100%!important;aspect-ratio:2/3;transform:translateX(-50%)}
+.campus-event-copy{min-width:0}
+.campus-event-copy>small{color:#a58b5d;font-size:8px;letter-spacing:.7px}
+.campus-event-copy h4{margin:6px 0 7px;color:#26354c;font-size:15px}
+.campus-event-copy>p{margin:0;color:#697384;font-size:10px;line-height:1.9}
+.campus-event-language,.campus-festival-language{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:11px 0;padding:9px 11px;border:1px solid #eee6d8;border-radius:8px;background:#faf7f0}
+.campus-event-language>span,.campus-festival-language>span{padding:4px 6px;border-radius:4px;background:#f0e7d3;color:#917445;font-size:6px;font-weight:700;letter-spacing:.7px}
+.campus-event-language>b,.campus-festival-language>b{color:#26354c;font:600 19px "Noto Serif SC",serif}
+.campus-event-language>strong,.campus-festival-language>strong{color:#987f55;font-size:9px}
+.campus-event-language>em,.campus-festival-language>em{color:#656d7a;font-size:9px;font-style:normal}
+.campus-event-choices{display:grid;gap:7px}
+.campus-event-choices>button{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px;border:1px solid #e9e2d8;border-radius:8px;background:#fff;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.campus-event-choices>button:hover{border-color:#c6aa75;background:#fffcf5;transform:translateY(-1px)}
+.campus-event-choices>button>span:first-child{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#f2ecdf;color:#95794c;font:600 9px "DM Sans",sans-serif}
+.campus-event-choices>button>div{display:grid;gap:3px;min-width:0}
+.campus-event-choices>button b{color:#3a465b;font-size:9px}
+.campus-event-choices>button small{color:#8d9097;font-size:8px;line-height:1.6}
+.campus-event-choices>button i{color:#a0804d;font-size:7px;font-style:normal;white-space:nowrap}
+.campus-event-complete{display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid #dce8dc;border-radius:8px;background:#f2f7f0;color:#5e8064}
+.campus-event-complete>svg{flex-shrink:0;margin-top:1px}
+.campus-event-complete b{display:block;color:#48694f;font-size:9px}
+.campus-event-complete p{margin:4px 0 0;color:#6e806e;font-size:9px;line-height:1.8}
+.campus-event-locked{display:flex;align-items:center;gap:10px;padding:14px;border:1px dashed #e4d8c2;border-radius:9px;color:#95815e;background:#fbf7ee}
+.campus-event-locked>svg{flex-shrink:0}
+.campus-event-locked span{font-size:9px;line-height:1.8}
+.campus-festival-banner{display:grid;grid-template-columns:72px minmax(0,1fr);gap:13px;align-items:center;padding:14px;border:1px solid #d9c69e;border-radius:10px;background:linear-gradient(110deg,#f7efdd,#fffcf6)}
+.campus-festival-symbol{display:grid;place-items:center;width:66px;height:66px;border:1px solid #ddc99c;border-radius:50%;color:#9a7843;background:#fdf7e9}
+.campus-festival-banner small{color:#a48859;font-size:7px;letter-spacing:.8px}
+.campus-festival-banner h4{margin:5px 0;color:#28364d;font-size:16px}
+.campus-festival-banner p{margin:0;color:#747d89;font-size:9px;line-height:1.8}
+.campus-festival-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.campus-festival-choices>button{display:grid;grid-template-columns:31px minmax(0,1fr);align-items:start;gap:8px;min-width:0;padding:12px;border:1px solid #e9e1d5;border-radius:9px;background:white;text-align:left;cursor:pointer;transition:.18s}
+.campus-festival-choices>button:hover{border-color:#c4a76f;background:#fffcf6;transform:translateY(-2px)}
+.campus-festival-choice-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#f5efe2;color:#a0824d}
+.campus-festival-choice-copy{display:grid;gap:5px;min-width:0}
+.campus-festival-choice-copy b{color:#3e4a5f;font-size:9px;line-height:1.6}
+.campus-festival-choice-copy small{color:#89909a;font-size:8px;line-height:1.6}
+.campus-festival-choice-copy em{color:#a18452;font-size:7px;font-style:normal}
+.campus-festival-choices>button>strong{grid-column:2;color:#927646;font-size:8px;line-height:1.8}
+.campus-event-footnote{display:flex;align-items:center;gap:7px;padding:0 3px;color:#8c887e;font-size:8px;line-height:1.7}
+.campus-event-footnote svg{flex-shrink:0;color:#b39765}
+@media(max-width:760px){.campus-event-section{padding:13px}.campus-event-story{grid-template-columns:95px minmax(0,1fr);gap:11px}.campus-event-character{min-height:185px}.campus-event-section-head{flex-direction:column;gap:8px}.campus-event-refresh{align-self:flex-start}.campus-event-choices>button{grid-template-columns:22px minmax(0,1fr);gap:7px}.campus-event-choices>button i{grid-column:2}.campus-festival-choices{grid-template-columns:1fr}.campus-festival-choices>button{grid-template-columns:34px minmax(0,1fr) auto}.campus-festival-choices>button>strong{grid-column:3;grid-row:1;align-self:center;text-align:right}.campus-festival-banner{grid-template-columns:56px minmax(0,1fr);padding:11px}.campus-festival-symbol{width:52px;height:52px}.campus-festival-banner h4{font-size:13px}}
+@media(max-width:420px){.campus-event-story{grid-template-columns:1fr}.campus-event-character{min-height:195px;max-height:205px}.campus-event-choices>button{padding:8px}.campus-festival-banner p{font-size:8px}}
