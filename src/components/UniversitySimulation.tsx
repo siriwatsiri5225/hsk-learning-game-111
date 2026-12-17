@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, CalendarDays, Check, Clock3, Coffee, Compass, Gift, GraduationCap, Heart, Leaf, MapPin, Moon, Sparkles, Users } from "lucide-react";
 import "./UniversitySimulation.css";
+import AnimePortrait from "./AnimePortrait";
+import CampusEventHub from "./CampusEventHub";
 
 type CharacterId = "lin" | "meiling" | "yuqi" | "chen" | "kai";
 type LocationId = "classroom" | "library" | "cafeteria" | "garden" | "club";
@@ -219,10 +221,12 @@ export default function UniversitySimulation({ relationships, onBondChange, onRe
         <section className="university-friend-picker">
           <div className="university-section-top"><div><div className="section-kicker">A LITTLE TIME TOGETHER</div><h3>เลือกเพื่อนที่จะไปด้วยกัน</h3></div><button onClick={() => setSelectedLocation(null)}>ยกเลิก</button></div>
           <p>{selected.name}: {selected.description}</p>
-          <div className="university-friend-grid">{cast.map((person) => <button key={person.id} className={selectedFriend === person.id ? "active" : ""} onClick={() => setSelectedFriend(person.id)}><img src={"/characters/" + person.id + ".svg"} alt={person.name} /><span><b>{person.name}</b><small>สนิท {relationships[person.id] ?? 0}/10</small></span><Heart size={13} /></button>)}</div>
+          <div className="university-friend-grid">{cast.map((person) => <button key={person.id} className={selectedFriend === person.id ? "active" : ""} onClick={() => setSelectedFriend(person.id)}><AnimePortrait characterId={person.id} alt={person.name}/><span><b>{person.name}</b><small>สนิท {relationships[person.id] ?? 0}/10</small></span><Heart size={13} /></button>)}</div>
           <button className="university-confirm-visit" onClick={() => completeVisit(selected, selectedFriend)}>ยืนยันไปกับ{cast.find((person) => person.id === selectedFriend)?.name} <Compass size={15} /></button>
         </section>
       )}
+
+      <CampusEventHub attendedDays={attendedThisWeek} hasVisitedToday={save.visited.length > 0} onBondChange={onBondChange} onReward={onReward}/>
 
       {lastEvent && (
         <section className="university-recent-event">
