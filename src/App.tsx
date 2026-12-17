@@ -23,24 +23,6 @@ const cast=[
 const situationTopics=[{id:"intro",label:"แนะนำตัวและทำความรู้จัก",tags:["family","society","emotion","school"]},{id:"campus",label:"ชีวิตในมหาวิทยาลัย",tags:["school","daily","time","place","tech"]},{id:"food",label:"กินข้าวและสั่งอาหาร",tags:["food","shopping","number"]},{id:"shopping",label:"ซื้อของและจ่ายเงิน",tags:["shopping","number","food"]},{id:"travel",label:"เดินทางในเมือง",tags:["travel","place","time","number"]},{id:"health",label:"สุขภาพและอากาศ",tags:["health","weather","daily"]},{id:"friends",label:"คุยกับเพื่อน",tags:["emotion","family","society","grammar"]},{id:"everyday",label:"กิจวัตรประจำวัน",tags:["daily","time","food","school"]}];
 function loadStoryRelationships():Record<string,number>{try{const raw=window.localStorage.getItem("love-language-academy-story-v1");if(!raw)return{};const parsed=JSON.parse(raw) as {relationships?:Record<string,unknown>};const result:Record<string,number>={};for(const id of ["lin","meiling","yuqi","chen","kai"]){const value=parsed.relationships?.[id];result[id]=typeof value==="number"&&Number.isFinite(value)?Math.max(0,Math.min(10,value)):0;}return result;}catch{return{};}}
 
-function updateStoryRelationship(id:string):void {
- const current=loadStoryRelationships();
- const nextScore=Math.min(10,(current[id]??0)+1);
- try {
-  const raw=window.localStorage.getItem("love-language-academy-story-v1");
-  const parsed=(raw?JSON.parse(raw):{}) as {relationships?:Record<string,number>;[key:string]:unknown};
-  const relationships=parsed.relationships&&typeof parsed.relationships==="object"?{...parsed.relationships}:{};
-  relationships[id]=nextScore;
-  parsed.relationships=relationships;
-  if(!Number.isInteger(parsed.sceneIndex))parsed.sceneIndex=0;
-  if(!Number.isInteger(parsed.lineIndex))parsed.lineIndex=0;
-  if(!parsed.choices||typeof parsed.choices!=="object")parsed.choices={};
-  if(typeof parsed.completed!=="boolean")parsed.completed=false;
-  window.localStorage.setItem("love-language-academy-story-v1",JSON.stringify(parsed));
- } catch { /* Keep the interaction available even if storage is unavailable. */ }
- setRelationshipScores(old=>({...old,[id]:nextScore}));
- window.dispatchEvent(new CustomEvent("love-language-relationship-update",{detail:{id,score:nextScore}}));
-}
 function App(){
  const[page,setPage]=useState<Page>("home"),[path,setPath]=useState<LearningPath>("hsk"),[pathTopic,setPathTopic]=useState("all"),[wordId,setWordId]=useState(vocabulary[0]?.id??1001),[revealed,setRevealed]=useState(false),[query,setQuery]=useState(""),[progress,setProgress]=useState<GameProgress>(loadProgress),[reviews,setReviews]=useState<Record<number,WordReview>>(loadReviews),[reviewQueue,setReviewQueue]=useState<number[]>([]),[reviewMode,setReviewMode]=useState(false),[backlogQueue,setBacklogQueue]=useState<number[]>([]),[backlogMode,setBacklogMode]=useState(false),[selectedCharacter,setSelectedCharacter]=useState<string|null>(null),[relationshipScores,setRelationshipScores]=useState<Record<string,number>>(loadStoryRelationships),[practiceMode,setPracticeMode]=useState<PracticeMode>("recognition"),[toast,setToast]=useState(""),[pendingStudyIds,setPendingStudyIds]=useState<number[]|null>(null);
  const learned=new Set(progress.learnedIds);
@@ -57,7 +39,24 @@ function App(){
  useEffect(()=>{const resetDaily=()=>{const date=new Date();const key=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;setProgress(old=>old.todayDate===key?old:{...old,todayDate:key,todayCount:0});};window.addEventListener("focus",resetDaily);const interval=window.setInterval(resetDaily,60_000);return()=>{window.removeEventListener("focus",resetDaily);window.clearInterval(interval);};},[]);
  useEffect(()=>{if(!toast)return;const timer=window.setTimeout(()=>setToast(""),2600);return()=>window.clearTimeout(timer);},[toast]);
  function notify(message:string){setToast(message);}
- function setWord(id:number){setWordId(id);setRevealed(false);}
+ function updateStoryRelationship(id:string):void {
+ const current=loadStoryRelationships();
+ const nextScore=Math.min(10,(current[id]??0)+1);
+ try {
+  const raw=window.localStorage.getItem("love-language-academy-story-v1");
+  const parsed=(raw?JSON.parse(raw):{}) as {relationships?:Record<string,number>;[key:string]:unknown};
+  const relationships=parsed.relationships&&typeof parsed.relationships==="object"?{...parsed.relationships}:{};
+  relationships[id]=nextScore;
+  parsed.relationships=relationships;
+  if(!Number.isInteger(parsed.sceneIndex))parsed.sceneIndex=0;
+  if(!Number.isInteger(parsed.lineIndex))parsed.lineIndex=0;
+  if(!parsed.choices||typeof parsed.choices!=="object")parsed.choices={};
+  if(typeof parsed.completed!=="boolean")parsed.completed=false;
+  window.localStorage.setItem("love-language-academy-story-v1",JSON.stringify(parsed));
+ } catch { /* Keep the interaction available even if storage is unavailable. */ }
+ setRelationshipScores(old=>({...old,[id]:nextScore}));
+ window.dispatchEvent(new CustomEvent("love-language-relationship-update",{detail:{id,score:nextScore}}));
+} function setWord(id:number){setWordId(id);setRevealed(false);}
  function moveWord(delta:number){const source=reviewMode?reviewQueue.map(id=>vocabulary.find(item=>item.id===id)).filter((item):item is typeof vocabulary[number]=>Boolean(item)):backlogMode?backlogQueue.map(id=>vocabulary.find(item=>item.id===id)).filter((item):item is typeof vocabulary[number]=>Boolean(item)):filteredWords.length?filteredWords:pathVocabulary;if(!source.length)return;const at=source.findIndex(item=>item.id===word.id);const next=((at<0?0:at)+delta+source.length)%source.length;setWord(source[next].id);}
  function rateWord(status:ReviewStatus){
   const updated=updateReview(reviews[word.id]??createReview(word.id),status);
