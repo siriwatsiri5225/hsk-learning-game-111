@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import CharacterRoute from "./CharacterRoute";
+import UniversitySimulation from "./UniversitySimulation";
 import "./AcademyLife.css";
 
 export type AcademyItem = {
@@ -75,9 +76,12 @@ type Props = {
   onGift: (characterId: string, item: AcademyItem, bondAmount: number) => void;
   onBondChange: (characterId: string, amount: number) => void;
   onRouteReward: (exp: number, coins: number) => void;
+  onCampusReward: (exp: number, coins: number) => void;
+  onCampusBond: (characterId: string, amount: number) => void;
+  onNavigateToLearn: () => void;
 };
 
-type Tab = "market" | "wardrobe" | "gallery" | "routes" | "bonds";
+type Tab = "campus" | "market" | "wardrobe" | "gallery" | "routes" | "bonds";
 type Filter = "all" | "outfit" | "accessory" | "gift";
 
 function bondLabel(score: number) {
@@ -104,6 +108,9 @@ export default function AcademyLife({
   onGift,
   onBondChange,
   onRouteReward,
+  onCampusReward,
+  onCampusBond,
+  onNavigateToLearn,
 }: Props) {
   const [tab, setTab] = useState<Tab>("market");
   const [filter, setFilter] = useState<Filter>("all");
@@ -131,12 +138,15 @@ export default function AcademyLife({
       </section>
 
       <div className="academy-life-tabs" role="tablist" aria-label="เมนูชีวิตมหาวิทยาลัย">
+        <button className={tab === "campus" ? "active" : ""} onClick={() => setTab("campus")} role="tab" aria-selected={tab === "campus"}><MapPin size={16} /> มหาวิทยาลัย</button>
         <button className={tab === "market" ? "active" : ""} onClick={() => setTab("market")} role="tab" aria-selected={tab === "market"}><ShoppingBag size={16} /> ตลาด</button>
         <button className={tab === "wardrobe" ? "active" : ""} onClick={() => setTab("wardrobe")} role="tab" aria-selected={tab === "wardrobe"}><Package size={16} /> ตู้เสื้อผ้า</button>
         <button className={tab === "gallery" ? "active" : ""} onClick={() => setTab("gallery")} role="tab" aria-selected={tab === "gallery"}><Images size={16} /> Gallery</button>
         <button className={tab === "routes" ? "active" : ""} onClick={() => setTab("routes")} role="tab" aria-selected={tab === "routes"}><Map size={16} /> Routes</button>
         <button className={tab === "bonds" ? "active" : ""} onClick={() => setTab("bonds")} role="tab" aria-selected={tab === "bonds"}><Heart size={16} /> ความสัมพันธ์</button>
       </div>
+
+      {tab === "campus" && <UniversitySimulation relationships={relationships} onBondChange={onCampusBond} onReward={onCampusReward} onNavigate={onNavigateToLearn} />}
 
       {tab === "market" && (
         <section className="academy-market">
