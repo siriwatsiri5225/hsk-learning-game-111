@@ -134,3 +134,8 @@
 
 @media(max-width:760px){.academy-life-tabs{grid-template-columns:repeat(6,minmax(0,1fr));overflow-x:auto;scrollbar-width:thin}.academy-life-tabs button{min-width:0;padding:6px 1px}.academy-life-tabs button svg{width:14px;height:14px}}
 @media(max-width:420px){.academy-life-tabs{grid-template-columns:repeat(6,minmax(58px,1fr))}.academy-life-tabs button{font-size:7px}}
+
+.academy-art-study{background:linear-gradient(145deg,#f5ead0,#fff9ed)!important;color:#9b7844!important}
+.academy-study-card{border-color:#d9c49b;box-shadow:0 8px 20px rgba(167,132,72,.08)}
+.academy-study-card .academy-market-card-bottom{flex-wrap:wrap;gap:8px}
+.academy-study-card .academy-owned-label{font-size:10px;color:#766b59}
