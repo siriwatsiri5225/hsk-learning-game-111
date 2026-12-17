@@ -1,0 +1,62 @@
+# Implementation Status & Release Checklist
+
+อัปเดต: 17 ธันวาคม 2026  
+สาขาที่ตรวจ: `feature/love-language-academy`
+
+เอกสารนี้แยกสถานะ **มีโค้ดแล้ว**, **ผ่าน CI**, **ผ่านการทดสอบการใช้งานจริง**, และ **พร้อมเผยแพร่** ออกจากกัน เพื่อไม่ให้การ Build ผ่านถูกเข้าใจว่าเป็นการทดสอบครบทุกด้าน
+
+## สถานะระบบ
+
+| ระบบ | สถานะปัจจุบัน | หลักฐาน/ข้อจำกัด |
+|---|---|---|
+| HSK 1–6 data structure | Implemented · CI validated | 5,400 records; ตรวจจำนวน, ID, ระดับ และ field หลัก |
+| Thai localisation | Incomplete | 2,400 Thai AI drafts need review; 3,000 records remain English |
+| Vocabulary Studio | Implemented · CI build | เลือกระดับ/หลายระดับ, ค้นหา, ตัวกรอง, เลือกคำ, study sets |
+| Practice: vocabulary | Implemented · CI build | สุ่มจากคลังระดับที่เลือก; คำแปลอังกฤษ/ฉบับร่างมีป้ายกำกับ |
+| Practice: listening | Implemented · CI build | ใช้ browser speech synthesis ไม่ใช่เสียงเจ้าของภาษา/ไฟล์เสียงบันทึก |
+| Grammar | Implemented · content limited | 18 บทเริ่มต้น HSK 1 |
+| Spaced repetition | Implemented · logic tests | interval, Again, mastery state, due date |
+| Daily/weekly progress | Implemented · logic tests | เป้าหมาย, backlog, rest days, streak |
+| Main story | Implemented · content limited | 12 scenes; validation checks speakers, portraits, bilingual lines |
+| Character routes | Implemented · not E2E verified | มี route records และ persistent progress |
+| Character relationships | Implemented · logic validated | player affinity and 10 companion pairs; choice mapping checked |
+| Campus simulation | Implemented · not E2E verified | daily visit slots, event log and rewards |
+| Save backup/restore | Implemented · CI build | 7 local data stores; file format and restore data shape validated |
+| Lazy-loaded sections | Implemented · CI build | major pages loaded on demand |
+| Cloud account/sync | Not implemented | needs provider choice, credentials, privacy/security review |
+| Writing/stroke order/speech scoring | Not implemented | needs interaction design and suitable evaluation |
+| Full audio/music layer | Not implemented | speech synthesis only; no full licensed/original soundtrack |
+| Browser E2E and device QA | Pending | CI build does not replace real-browser/mobile testing |
+| Production deployment of latest commit | Blocked/needs verification | Vercel build-rate limit was reported; latest branch may be ahead of deployed preview |
+
+## CI validation
+
+คำสั่ง `npm run build` เรียก:
+1. `validate-vocabulary.mjs`
+2. `validate-story.mjs`
+3. `validate-learning-logic.mjs`
+4. `validate-grammar.mjs`
+5. `validate-hsk-levels.mjs`
+6. TypeScript `tsc --noEmit`
+7. Vite production build
+
+CI ผ่านหมายถึงขั้นตอนเหล่านี้ผ่านสำหรับ Commit ที่ระบุเท่านั้น ไม่ได้ยืนยันการทำงานทุกปุ่มในเบราว์เซอร์
+
+## Release checklist
+
+- [ ] ตรวจศัพท์ 5,400 คำเทียบกับประกาศ HSK 3.0 โดยตรง
+- [ ] ตรวจทานคำแปลไทยฉบับร่าง 2,400 รายการโดยผู้ตรวจภาษา
+- [ ] แปลไทยและตรวจทานรายการภาษาอังกฤษที่เหลือ 3,000 รายการ
+- [ ] ทดสอบเรียน/ทบทวน/กลับมาเรียนต่อหลัง Reload
+- [ ] ทดสอบสำรองและกู้คืนเซฟบน Chrome, Firefox และ Safari
+- [ ] ทดสอบเรื่องหลัก, ตัวเลือก, คะแนนสัมพันธ์, route completion และการกลับมาเล่นต่อ
+- [ ] ทดสอบ responsive จริงบนมือถือและแท็บเล็ต
+- [ ] ตรวจ keyboard navigation, focus states, contrast และ reduced motion
+- [ ] ตรวจ console/runtime errors และ network failures
+- [ ] ยืนยัน Vercel deployment ใช้ Commit เดียวกับ branch release
+- [ ] ทดสอบ custom domain และ access protection
+- [ ] ตรวจ privacy, attribution และสิทธิ์ของ asset/audio ทั้งหมด
+
+## หลักการอนุมัติรุ่น
+
+ห้ามเรียกว่าพร้อมใช้งานเต็มรูปแบบจนกว่ารายการที่มีผลต่อความถูกต้องของเนื้อหา ความปลอดภัยของเซฟ การเข้าถึง และการทดสอบบนอุปกรณ์จริงจะผ่านหลักฐานที่ระบุได้
