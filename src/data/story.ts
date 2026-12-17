@@ -141,7 +141,7 @@ export const chapterOne: StoryScene[] = [
       { speaker: "protagonist", text: "นี่มันอะไรกัน… ทุนการศึกษาปริศนา หนังสือที่ไม่มีในระบบ และประโยคที่ปรากฏขึ้นเอง" },
       { speaker: "narrator", text: "บนหน้าจอมีตัวอักษรใหม่ค่อย ๆ ปรากฏ: 语言系统 · LINGUA SYSTEM" },
     ],
-  },,
+  },
   {
     id: "orientation-fair",
     title: "แผนที่ที่ไม่มีในคู่มือ",
