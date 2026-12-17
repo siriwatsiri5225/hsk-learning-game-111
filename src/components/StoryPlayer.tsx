@@ -84,6 +84,20 @@ export default function StoryPlayer({ onComplete }: Props) {
   }, [save]);
 
   useEffect(() => {
+    const syncRelationship = (event: Event) => {
+      const detail = (event as CustomEvent<{ id: string; score: number }>).detail;
+      if (!detail || !relationshipIds.includes(detail.id as StoryCharacterId) || !Number.isFinite(detail.score)) return;
+      const score = Math.max(0, Math.min(10, detail.score));
+      setSave((current) => ({
+        ...current,
+        relationships: { ...current.relationships, [detail.id]: score },
+      }));
+    };
+    window.addEventListener("love-language-relationship-update", syncRelationship);
+    return () => window.removeEventListener("love-language-relationship-update", syncRelationship);
+  }, []);
+
+  useEffect(() => {
     const characterCount = Array.from(line.text).length;
     const reduceMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion || characterCount === 0) {
