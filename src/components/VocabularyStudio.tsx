@@ -181,6 +181,11 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
 
   useEffect(() => { setPageSize(60); }, [search, category, partOfSpeech, statusFilter, levelKey]);
 
+  const selectedCountInPool = allWords.filter((word) => selectedIds.has(word.id)).length;
+  const isLoading = loadingLevels.some((level) => effectiveLevels.includes(level));
+  const currentStudyWord = studyQueue?.[0] ?? null;
+  const currentStudyStatus = currentStudyWord ? (reviews[currentStudyWord.id]?.state ?? "new") : "new";
+
   useEffect(() => {
     if (!launchWordIds?.length) return;
     const levels = [...new Set(launchWordIds.map(levelFromAppId))].sort((a, b) => a - b);
@@ -203,11 +208,6 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
     setComplete(false);
     onLaunchConsumed?.();
   }, [launchKey, allWords, isLoading]);
-
-  const selectedCountInPool = allWords.filter((word) => selectedIds.has(word.id)).length;
-  const isLoading = loadingLevels.some((level) => effectiveLevels.includes(level));
-  const currentStudyWord = studyQueue?.[0] ?? null;
-  const currentStudyStatus = currentStudyWord ? (reviews[currentStudyWord.id]?.state ?? "new") : "new";
 
   function toggleLevel(level: number) {
     setSelectedLevels((current) => current.includes(level)
