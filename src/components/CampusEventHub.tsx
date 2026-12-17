@@ -15,6 +15,7 @@ type DailyEvent = {
   chinese: string;
   pinyin: string;
   meaning: string;
+  hskLevel: 1 | 2 | 3 | 4 | 5 | 6;
   choices: DailyChoice[];
 };
 
@@ -37,6 +38,7 @@ type Festival = {
   chinese: string;
   pinyin: string;
   meaning: string;
+  hskLevel: 1 | 2 | 3 | 4 | 5 | 6;
   choices: FestivalChoice[];
 };
 
@@ -76,6 +78,7 @@ const dailyEvents: DailyEvent[] = [
     chinese: "朋友",
     pinyin: "péngyou",
     meaning: "เพื่อน",
+    hskLevel: 1,
     choices: [
       { id: "search-together", label: "ช่วยหลินเดินย้อนหาสมุดด้วยกัน", response: "คุณทั้งคู่เจอสมุดอยู่ข้างกระถางต้นไม้ หลินเปิดหน้าว่างแล้วเขียนคำว่า 朋友 ให้คุณเป็นคำแรกของวันนี้", bond: 1, exp: 18, coins: 12 },
       { id: "comfort-lin", label: "ปลอบหลินก่อน แล้วช่วยไล่นึกเส้นทาง", response: "หลินค่อย ๆ ใจเย็นลงและนึกออกว่าวางสมุดไว้ตรงไหน เธอบอกว่าการมีคนช่วยคิดทำให้รู้สึกดีขึ้นมาก", bond: 2, exp: 14, coins: 10 },
@@ -91,6 +94,7 @@ const dailyEvents: DailyEvent[] = [
     chinese: "学习",
     pinyin: "xuéxí",
     meaning: "เรียน / เรียนรู้",
+    hskLevel: 1,
     choices: [
       { id: "explain-answer", label: "อธิบายวิธีคิดของตัวเองให้เธอฟัง", response: "เหม่ยหลิงตั้งใจฟังจนจบ ก่อนจะยอมรับว่าคุณอธิบายได้เป็นระบบกว่าที่เธอคิด", bond: 2, exp: 20, coins: 10 },
       { id: "ask-her-method", label: "ขอให้เหม่ยหลิงสอนวิธีคิดของเธอ", response: "เธอหยิบปากกามาอธิบายทีละขั้น แล้วเขียนคำว่า 学习 ไว้ท้ายกระดานเป็นเครื่องเตือนใจ", bond: 1, exp: 16, coins: 14 },
@@ -106,6 +110,7 @@ const dailyEvents: DailyEvent[] = [
     chinese: "谢谢",
     pinyin: "xièxie",
     meaning: "ขอบคุณ",
+    hskLevel: 1,
     choices: [
       { id: "order-alone", label: "ลองสั่งอาหารด้วยตัวเองทั้งหมด", response: "คุณสั่งได้ครบ แม้จะติดขัดเล็กน้อย อวี้ฉียกนิ้วโป้งและบอกว่าครั้งหน้าจะให้คุณเป็นคนนำทาง", bond: 2, exp: 22, coins: 12 },
       { id: "practice-first", label: "ซ้อมประโยคกับอวี้ฉีก่อนหนึ่งรอบ", response: "อวี้ฉีช่วยฝึกออกเสียงจนมั่นใจ แล้วเดินเข้าไปสั่งพร้อมคุณ เธอชมว่าคุณกล้าลองมากขึ้นแล้ว", bond: 1, exp: 18, coins: 14 },
@@ -121,6 +126,7 @@ const dailyEvents: DailyEvent[] = [
     chinese: "书",
     pinyin: "shū",
     meaning: "หนังสือ",
+    hskLevel: 1,
     choices: [
       { id: "compare-catalog", label: "ช่วยเทียบรหัสกับทะเบียนหนังสือ", response: "รหัสตรงกับหนังสือที่ถูกย้ายออกจากระบบเมื่อหลายปีก่อน เฉินถ่ายรูปหลักฐานไว้และยอมให้คุณร่วมค้นหาต่อ", bond: 2, exp: 20, coins: 12 },
       { id: "read-the-note", label: "ลองอ่านตัวอักษรและดูรอยเขียนใกล้ ๆ", response: "เฉินพบว่าลายมือบนที่คั่นคล้ายกับบันทึกในสมุดของเขาเอง เขาขอบคุณที่คุณสังเกตรายละเอียดเล็ก ๆ", bond: 1, exp: 16, coins: 16 },
@@ -136,6 +142,7 @@ const dailyEvents: DailyEvent[] = [
     chinese: "今天",
     pinyin: "jīntiān",
     meaning: "วันนี้",
+    hskLevel: 1,
     choices: [
       { id: "take-shortcut", label: "ลองเดินทางลัดไปกับไค", response: "ทางลัดพาคุณไปถึงลานเล็ก ๆ ที่มีไฟประดับสวยงาม ไคยอมรับว่าเขาตั้งใจพาคุณมาดูสถานที่นี้อยู่แล้ว", bond: 2, exp: 18, coins: 16 },
       { id: "ask-directions", label: "ขอให้ไคบอกเส้นทางก่อนค่อยตัดสินใจ", response: "ไคหัวเราะที่คุณระวังตัว แต่ก็วาดแผนที่ให้ดู เขาบอกว่าครั้งหน้าจะพาไปที่ที่น่าสนใจกว่านี้", bond: 1, exp: 16, coins: 12 },
@@ -153,6 +160,7 @@ const festivals: Festival[] = [
     chinese: "朋友",
     pinyin: "péngyou",
     meaning: "เพื่อน",
+    hskLevel: 1,
     choices: [
       { id: "write-wish", title: "เขียนคำอธิษฐานกับหลิน", description: "เลือกคำภาษาจีนหนึ่งคำแล้วเขียนลงบนโคมไฟ", characterId: "lin", response: "หลินเขียนคำว่า 平安 ลงบนโคมไฟของคุณทั้งคู่ และบอกว่าอยากให้ปีนี้เป็นปีที่อบอุ่น", bond: 2, exp: 35, coins: 25 },
       { id: "solve-riddle", title: "ตามหาเบาะแสกับเฉิน", description: "ไขปริศนาตัวอักษรที่ซ่อนอยู่ตามโคมไฟ", characterId: "chen", response: "เฉินไขรหัสบนโคมไฟดวงสุดท้ายได้สำเร็จ ข้างในมีคำอวยพรที่เขียนถึงนักศึกษาทุกคน", bond: 2, exp: 40, coins: 20 },
@@ -165,9 +173,10 @@ const festivals: Festival[] = [
     subtitle: "CAMPUS FOOD FAIR · ลองรสชาติจากหลายวัฒนธรรม",
     place: "ถนนอาหารหน้า Student Center",
     opening: "ชมรมต่างชาติจัดตลาดอาหารนานาชาติ แต่ละร้านมีป้ายชื่อเมนูเป็นภาษาของตัวเอง คุณได้รับคูปองสามใบและต้องเลือกกิจกรรมที่อยากทำก่อน",
-    chinese: "吃饭",
-    pinyin: "chīfàn",
-    meaning: "กินข้าว",
+    chinese: "食物",
+    pinyin: "shíwù",
+    meaning: "อาหาร",
+    hskLevel: 4,
     choices: [
       { id: "taste-challenge", title: "ร่วมเกมชิมอาหารกับอวี้ฉี", description: "ชิมเมนูใหม่และทายชื่ออาหารเป็นภาษาจีน", characterId: "yuqi", response: "อวี้ฉีหัวเราะเมื่อคุณทายผิดสองครั้ง แต่สุดท้ายก็ช่วยกันเก็บคะแนนได้ครบ", bond: 2, exp: 32, coins: 28 },
       { id: "tea-booth", title: "ช่วยเหม่ยหลิงดูแลบูธชา", description: "ฝึกพูดต้อนรับลูกค้าและแนะนำเครื่องดื่ม", characterId: "meiling", response: "เหม่ยหลิงสอนประโยคต้อนรับลูกค้าให้คุณ ก่อนยอมรับว่าคุณทำงานกับคนอื่นได้ดี", bond: 2, exp: 38, coins: 24 },
@@ -183,6 +192,7 @@ const festivals: Festival[] = [
     chinese: "音乐",
     pinyin: "yīnyuè",
     meaning: "ดนตรี",
+    hskLevel: 3,
     choices: [
       { id: "stage", title: "ขึ้นเวทีกับไค", description: "ลองเล่นกิจกรรมบนเวทีและสร้างความทรงจำใหม่", characterId: "kai", response: "ไคดึงคุณขึ้นเวทีอย่างมั่นใจ หลังจบเพลงเขาบอกว่าคุณกล้ากว่าที่คิด", bond: 2, exp: 38, coins: 22 },
       { id: "organize", title: "ช่วยเฉินจัดระบบเสียง", description: "เรียนรู้การทำงานเบื้องหลังเวที", characterId: "chen", response: "เฉินสอนคุณปรับอุปกรณ์และบอกว่าการทำงานเป็นทีมสำคัญพอ ๆ กับการแสดง", bond: 2, exp: 35, coins: 25 },
@@ -198,6 +208,7 @@ const festivals: Festival[] = [
     chinese: "学生",
     pinyin: "xuésheng",
     meaning: "นักเรียน / นักศึกษา",
+    hskLevel: 1,
     choices: [
       { id: "host", title: "ช่วยเหม่ยหลิงต้อนรับนักศึกษาใหม่", description: "ฝึกการแนะนำตัวและแลกเปลี่ยนภาษา", characterId: "meiling", response: "เหม่ยหลิงประทับใจที่คุณกล้าพูดกับคนที่ไม่รู้จัก และชมว่าคุณพัฒนาขึ้นมาก", bond: 2, exp: 38, coins: 24 },
       { id: "photo", title: "ถ่ายภาพกับอวี้ฉี", description: "ทำบันทึกภาพความทรงจำของแต่ละบูธ", characterId: "yuqi", response: "อวี้ฉีรวบรวมภาพของเพื่อนใหม่ทั้งหมดและชวนคุณทำอัลบั้มร่วมกัน", bond: 2, exp: 32, coins: 30 },
@@ -318,7 +329,7 @@ export default function CampusEventHub({ attendedDays, hasVisitedToday, onBondCh
               <small>{dailyEvent.place} · พบ {dailyEvent.name}</small>
               <h4>{dailyEvent.title}</h4>
               <p>{dailyEvent.opening}</p>
-              <div className="campus-event-language"><span>HSK VOCAB</span><b>{dailyEvent.chinese}</b><strong>{dailyEvent.pinyin}</strong><em>{dailyEvent.meaning}</em></div>
+              <div className="campus-event-language"><span>HSK {dailyEvent.hskLevel}</span><b>{dailyEvent.chinese}</b><strong>{dailyEvent.pinyin}</strong><em>{dailyEvent.meaning}</em></div>
               {dailyCompleted ? (
                 <div className="campus-event-complete"><Check size={15} /><div><b>เหตุการณ์วันนี้เสร็จแล้ว</b><p>{selectedDailyChoice?.response ?? "คุณเลือกเส้นทางของวันนี้เรียบร้อยแล้ว"}</p></div></div>
               ) : (
@@ -338,7 +349,7 @@ export default function CampusEventHub({ attendedDays, hasVisitedToday, onBondCh
           <div className="campus-festival-symbol"><Lamp size={31} /></div>
           <div><small>{festival.subtitle}</small><h4>{festival.title}</h4><p>{festival.place} · {festival.opening}</p></div>
         </div>
-        <div className="campus-festival-language"><span>HSK VOCAB</span><b>{festival.chinese}</b><strong>{festival.pinyin}</strong><em>{festival.meaning}</em></div>
+        <div className="campus-festival-language"><span>HSK {festival.hskLevel}</span><b>{festival.chinese}</b><strong>{festival.pinyin}</strong><em>{festival.meaning}</em></div>
         {!festivalUnlocked ? (
           <div className="campus-event-locked"><Trophy size={18} /><span>เข้าร่วมกิจกรรมในมหาวิทยาลัยให้ครบ 2 วันในสัปดาห์นี้ เพื่อปลดล็อกเทศกาล ({Math.min(attendedDays, 2)}/2 วัน)</span></div>
         ) : festivalCompleted ? (
