@@ -341,7 +341,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
           <div className="vs-study-hanzi">{currentStudyWord.hanzi}</div>
           {showMeaning ? (
             <div className="vs-study-meaning">
-              <b>{currentStudyWord.meaningLanguage === "en" ? "คำอธิบายภาษาอังกฤษจากแหล่งข้อมูล" : "ความหมายภาษาไทย"}</b>
+              <b>{currentStudyWord.meaningLanguage === "en" ? "คำอธิบายภาษาอังกฤษจากแหล่งข้อมูล" : currentStudyWord.translationStatus === "ai-draft-needs-review" ? "ความหมายภาษาไทย · ฉบับร่าง" : "ความหมายภาษาไทย"}</b>
               <strong>{currentStudyWord.meaning || "ยังไม่มีคำแปล"}</strong>
             </div>
           ) : <p className="vs-study-hint">ลองนึกความหมายก่อนเปิดเฉลย</p>}
@@ -358,7 +358,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
               <strong>{currentStudyWord.example || "ยังไม่มีประโยคตัวอย่าง"}</strong>
               <span>{currentStudyWord.examplePinyin}</span>
               {currentStudyWord.exampleMeaning && (
-                <p><b>{currentStudyWord.exampleMeaningLanguage === "en" ? "English" : "คำแปล"}</b> · {currentStudyWord.exampleMeaning}</p>
+                <p><b>{currentStudyWord.exampleMeaningLanguage === "en" ? "English" : currentStudyWord.translationStatus === "ai-draft-needs-review" ? "คำแปลไทยฉบับร่าง" : "คำแปลไทย"}</b> · {currentStudyWord.exampleMeaning}</p>
               )}
             </div>
           )}
@@ -374,7 +374,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
             </div>
           )}
         </div>
-        <p className="vs-source-note">เสียงอ่านใช้เสียงสังเคราะห์จากเบราว์เซอร์ · คำศัพท์ HSK 2–6 แสดงคำอธิบายภาษาอังกฤษจนกว่าจะตรวจคำแปลไทยเสร็จ</p>
+        <p className="vs-source-note">เสียงอ่านใช้เสียงสังเคราะห์จากเบราว์เซอร์ · {currentStudyWord.translationStatus === "ai-draft-needs-review" ? "คำแปลไทยฉบับร่าง ต้องตรวจทานก่อนใช้เป็นสื่อทางการ" : currentStudyWord.meaningLanguage === "en" ? "รายการนี้ยังใช้คำอธิบายภาษาอังกฤษจากแหล่งข้อมูล" : "คำแปลไทย"}</p>
       </section>
     );
   }
@@ -483,7 +483,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
                         <input type="checkbox" checked={checked} onChange={() => toggleWord(word.id)}/>
                         <span className="vs-word-hanzi">{word.hanzi}</span>
                         <span className="vs-word-number">{String(wordNumberById.get(word.id) ?? 0).padStart(3, "0")} / {LEVELS[word.hskLevel - 1]?.words ?? 0}</span>
-                        <span className="vs-word-details"><b>{word.pinyin}</b><span>{word.meaningLanguage==="en"&&<i className="vs-meaning-language">EN</i>}{word.meaning}</span></span>
+                        <span className="vs-word-details"><b>{word.pinyin}</b><span>{word.meaningLanguage === "en" ? <i className="vs-meaning-language">EN</i> : <i className="vs-meaning-language">{word.translationStatus === "ai-draft-needs-review" ? "TH*" : "TH"}</i>}{word.meaning}</span></span>
                         <span className="vs-word-tags"><i className={`vs-level-badge level-${word.hskLevel}`}>HSK {word.hskLevel}</i><small>{topicName(word.category)}</small><small>{word.partOfSpeech}</small></span>
                         <span className="vs-word-status">{STATUS_LABELS[status] ?? STATUS_LABELS.new}</span>
                       </label>
@@ -493,7 +493,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
                 {filteredWords.length > pageSize && <button className="vs-load-more" onClick={() => setPageSize((value) => value + 60)}>แสดงเพิ่มอีก 60 คำ · เหลือ {filteredWords.length - pageSize} คำ</button>}
               </>
             )}
-            <div className="vs-library-foot">ข้อมูล HSK 2–6 ใช้คำอธิบายภาษาอังกฤษจากชุดข้อมูลต้นทางและยังต้องแปล/ตรวจทานเป็นภาษาไทย · ไม่แสดงภาษาอังกฤษเป็นคำแปลไทย</div>
+            <div className="vs-library-foot">HSK 2 มีคำแปลไทยฉบับร่างครบ 200 คำและประโยคตัวอย่าง แต่ยังต้องตรวจทาน · HSK 3–6 ยังคงแสดงคำอธิบายภาษาอังกฤษจากแหล่งข้อมูลและยังไม่ได้แปลเป็นไทย</div>
           </div>
         </>
       )}
