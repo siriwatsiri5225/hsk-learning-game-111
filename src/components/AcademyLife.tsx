@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   BookOpen, Check, Coins, Coffee, Flower2, Gift, Glasses,
-  Heart, Images, LockKeyhole, Map, Music, Package, Shirt, ShoppingBag, Sparkles, Star, X,
+  Heart, Images, LockKeyhole, Map, MapPin, Music, Package, Shirt, ShoppingBag, Sparkles, Star, X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import CharacterRoute from "./CharacterRoute";
@@ -112,7 +112,7 @@ export default function AcademyLife({
   onCampusBond,
   onNavigateToLearn,
 }: Props) {
-  const [tab, setTab] = useState<Tab>("market");
+  const [tab, setTab] = useState<Tab>("campus");
   const [filter, setFilter] = useState<Filter>("all");
   const [selectedCgId, setSelectedCgId] = useState<string | null>(null);
   const [selectedCharacter, setSelectedCharacter] = useState("lin");
