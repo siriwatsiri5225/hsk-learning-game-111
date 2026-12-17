@@ -493,7 +493,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
                 {filteredWords.length > pageSize && <button className="vs-load-more" onClick={() => setPageSize((value) => value + 60)}>แสดงเพิ่มอีก 60 คำ · เหลือ {filteredWords.length - pageSize} คำ</button>}
               </>
             )}
-            <div className="vs-library-foot">HSK 1 มีคำแปลความหมายไทยและประโยคตัวอย่างไทยฉบับร่าง 300 รายการ · HSK 2 มีคำแปลไทยฉบับร่าง 200 คำและประโยคตัวอย่าง · ทั้งสองระดับยังต้องตรวจทาน · HSK 3–6 ยังคงแสดงคำอธิบายภาษาอังกฤษจากแหล่งข้อมูล</div>
+            <div className="vs-library-foot">HSK 1 มีคำแปลความหมายไทยและประโยคตัวอย่างไทยฉบับร่าง 300 รายการ · HSK 2 มีคำแปลไทยฉบับร่าง 200 คำ · HSK 3 มีคำแปลไทยฉบับร่าง 500 คำ · ทั้งสามระดับยังต้องตรวจทาน · HSK 4–6 ยังแสดงคำอธิบายภาษาอังกฤษจากแหล่งข้อมูล</div>
           </div>
         </>
       )}
