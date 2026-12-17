@@ -6,7 +6,7 @@
 .campus-event-refresh{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;padding:7px 9px;border:1px solid #e7ddc9;border-radius:20px;color:#9a7d4d;background:#faf5e9;font-size:7px;letter-spacing:1px;white-space:nowrap}
 .campus-event-story{display:grid;grid-template-columns:135px minmax(0,1fr);gap:17px;align-items:stretch}
 .campus-event-character{position:relative;min-height:230px;overflow:hidden;border:1px solid #e8e0d5;border-radius:10px;background:linear-gradient(145deg,#f5e9e2,#efe4d8)}
-.campus-event-character .anime-portrait{position:absolute!important;left:50%!important;bottom:0!important;width:auto!important;height:100%!important;aspect-ratio:2/3;transform:translateX(-50%)}
+.campus-event-character .anime-portrait{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%;aspect-ratio:auto!important;transform:none!important;object-fit:contain!important;object-position:center bottom!important;}
 .campus-event-copy{min-width:0}
 .campus-event-copy>small{color:#a58b5d;font-size:8px;letter-spacing:.7px}
 .campus-event-copy h4{margin:6px 0 7px;color:#26354c;font-size:15px}
