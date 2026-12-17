@@ -163,7 +163,7 @@ export default function StoryPlayer({ onComplete }: Props) {
             const score = save.relationships[id] ?? 0;
             return (
               <div className="relationship-card" key={id}>
-                <div className={`relationship-avatar avatar-${person.color}`}>{person.initial}</div>
+                <div className={`relationship-avatar avatar-${person.color}`}><img src={`/characters/${id}.svg`} alt={person.name} loading="lazy" /></div>
                 <div className="relationship-info"><b>{person.name}</b><small>{affinityLabel(score)}</small><div className="relationship-meter"><i style={{ width: `${score * 10}%` }} /></div></div>
                 <strong>{score}</strong>
               </div>
@@ -184,7 +184,7 @@ export default function StoryPlayer({ onComplete }: Props) {
         </div>
         <div className="story-progress-track"><i style={{ width: `${progressPercent}%` }} /></div>
         <div className="story-dialogue-area">
-          <div className={`story-speaker-mark speaker-${speaker.color}`}>{speaker.initial}</div>
+          <div className={`story-speaker-mark speaker-${speaker.color}`}>{line.speaker === "narrator" ? speaker.initial : <img src={`/characters/${line.speaker}.svg`} alt={speaker.name} />}</div>
           <div className="story-dialogue-content">
             <div className="story-speaker-meta"><b>{speaker.name}</b><small>{speaker.role}</small></div>
             <p className="story-line-text" aria-live="polite">{visibleText}{isTyping && <span className="story-type-caret" aria-hidden="true">▍</span>}</p>
