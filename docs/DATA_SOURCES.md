@@ -16,3 +16,11 @@
 - The HSK source's numbered headwords and pinyin are the curriculum reference. Thai glosses should be reviewed against a Thai-Chinese dictionary and by a qualified Chinese-language reviewer before a formal educational release.
 - Generated example translations, additional explanations, stroke-order data, audio licensing, listening items and mock-exam content must each have their own source and QA record.
 - Do not label generated practice tests as official HSK exam papers.
+
+## HSK 1 grammar learning content
+
+- The project includes an initial set of 18 original Thai-language grammar lessons in `src/data/grammar.ts`.
+- Their scope is informed by the HSK 2025 syllabus grammar outline (HSK Level 1 section, printed page 383 onward) and publicly listed HSK 1 grammar categories.
+- Lesson explanations, Thai translations, examples and quiz questions are newly authored for this app; they are not copied from the third-party TSV dataset.
+- This is an introductory subset, not the complete official HSK 1 grammar inventory. Expand and cross-check the complete 70-point Level 1 outline before claiming full grammar coverage.
+- Each lesson is checked in CI for a unique ID, pattern, explanation, examples with pinyin and Thai translations, and a four-option quiz with an answer key.
