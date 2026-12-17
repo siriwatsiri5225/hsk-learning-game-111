@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronRight, Heart, RotateCcw, Sparkles } from "lucide-react";
+import { ChevronRight, Heart, Sparkles } from "lucide-react";
 import { chapterOne, storyCharacters, type StoryCharacterId, type StoryChoice } from "../data/story";
 
 type StorySave = {
@@ -117,10 +117,6 @@ export default function StoryPlayer({ onComplete }: Props) {
     });
   }
 
-  function replayChapter() {
-    completionHandled.current = false;
-    setSave(defaults());
-  }
 
   if (save.completed) {
     return (
@@ -144,7 +140,6 @@ export default function StoryPlayer({ onComplete }: Props) {
             );
           })}
         </div>
-        <button className="button button-outline story-replay" onClick={replayChapter}><RotateCcw size={14} /> อ่านบทนี้อีกครั้ง</button>
         <p className="story-disclaimer">บทสนทนาและเหตุการณ์เป็นเรื่องแต่ง ใช้มหาวิทยาลัยเป็นฉากหลังของเรื่องเล่าเท่านั้น</p>
       </section>
     );
