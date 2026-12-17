@@ -24,7 +24,7 @@ export function loadProgress():GameProgress {
    attempts:Number.isFinite(parsed.attempts)?Math.max(0,Number(parsed.attempts)):0,
    listeningCorrect:Number.isFinite(parsed.listeningCorrect)?Math.max(0,Number(parsed.listeningCorrect)):0,
    listeningAttempts:Number.isFinite(parsed.listeningAttempts)?Math.max(0,Number(parsed.listeningAttempts)):0,
-   restDays:Array.isArray(parsed.restDays)?[...new Set(parsed.restDays.filter((v):v is number=>Number.isInteger(v)&&v>=0&&v<=6))].slice(0,2):[0,6],
+   restDays:Array.isArray(parsed.restDays)&&new Set(parsed.restDays.filter((v):v is number=>Number.isInteger(v)&&v>=0&&v<=6)).size===2?[...new Set(parsed.restDays.filter((v):v is number=>Number.isInteger(v)&&v>=0&&v<=6))].slice(0,2):[0,6],
    streak:Number.isFinite(parsed.streak)?Math.max(0,Number(parsed.streak)):0,
    lastStudyDate:typeof parsed.lastStudyDate==="string"?parsed.lastStudyDate:"",
    todayCount:Number.isFinite(parsed.todayCount)?Math.max(0,Number(parsed.todayCount)):0,
