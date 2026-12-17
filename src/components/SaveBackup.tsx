@@ -26,6 +26,23 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function isValidSaveValue(key: SaveKey, value: unknown): boolean {
+  switch (key) {
+    case "hsk-learning-game-progress":
+      return isRecord(value) && Array.isArray(value.learnedIds);
+    case "hsk-learning-game-reviews":
+    case "love-language-academy-story-v1":
+    case "love-language-daily-character-talks-v1":
+    case "love-language-character-routes-v1":
+    case "love-language-campus-day-v1":
+      return isRecord(value);
+    case "love-language-vocabulary-sets-v1":
+      return Array.isArray(value);
+    default:
+      return false;
+  }
+}
+
 function parseBackup(value: unknown): BackupEnvelope {
   if (!isRecord(value) || value.format !== "love-language-academy-save" || value.version !== 1 || !isRecord(value.saves)) {
     throw new Error("ไฟล์นี้ไม่ใช่ไฟล์สำรองของ Love & Language Academy รุ่นที่รองรับ");
@@ -39,8 +56,15 @@ function parseBackup(value: unknown): BackupEnvelope {
       throw new Error("ข้อมูลในไฟล์สำรองไม่ถูกต้อง กรุณาเลือกไฟล์ JSON สำรองที่สร้างจากเกมนี้");
     }
     if (typeof raw === "string") {
-      try { JSON.parse(raw); } catch {
-        throw new Error("พบข้อมูลเซฟที่อ่านไม่ได้ ไฟล์อาจเสียหายหรือถูกแก้ไข");
+      try {
+        const parsed: unknown = JSON.parse(raw);
+        if (!isValidSaveValue(key, parsed)) {
+          throw new Error("รูปแบบข้อมูลเซฟในหมวดนี้ไม่ถูกต้อง");
+        }
+      } catch (error) {
+        throw new Error(error instanceof Error && error.message === "รูปแบบข้อมูลเซฟในหมวดนี้ไม่ถูกต้อง"
+          ? error.message
+          : "พบข้อมูลเซฟที่อ่านไม่ได้ ไฟล์อาจเสียหายหรือถูกแก้ไข");
       }
     }
     saves[key] = raw;
@@ -149,8 +173,12 @@ export default function SaveBackup() {
     if (!confirmed) return;
 
     const previous = new Map<SaveKey, string | null>();
+    let restoreStarted = false;
     try {
+      // Read every existing save before changing anything. A read failure must never
+      // trigger rollback writes against an incomplete snapshot.
       for (const key of SAVE_KEYS) previous.set(key, window.localStorage.getItem(key));
+      restoreStarted = true;
       for (const key of SAVE_KEYS) {
         if (!Object.prototype.hasOwnProperty.call(pending.backup.saves, key)) continue;
         const raw = pending.backup.saves[key];
@@ -160,12 +188,13 @@ export default function SaveBackup() {
       window.alert("กู้คืนเซฟสำเร็จ เกมจะโหลดข้อมูลที่กู้คืนมาใหม่");
       window.location.reload();
     } catch {
-      for (const key of SAVE_KEYS) {
-        try {
-          const raw = previous.get(key);
-          if (raw === undefined || raw === null) window.localStorage.removeItem(key);
-          else window.localStorage.setItem(key, raw);
-        } catch { /* Best-effort rollback if browser storage becomes unavailable. */ }
+      if (restoreStarted) {
+        for (const [key, raw] of previous.entries()) {
+          try {
+            if (raw === null) window.localStorage.removeItem(key);
+            else window.localStorage.setItem(key, raw);
+          } catch { /* Best-effort rollback if browser storage becomes unavailable. */ }
+        }
       }
       setStatus({ kind: "error", message: "กู้คืนไม่สำเร็จ ระบบพยายามคืนค่าเซฟก่อนเริ่มกู้คืนแล้ว กรุณาตรวจพื้นที่จัดเก็บของเบราว์เซอร์" });
     }
