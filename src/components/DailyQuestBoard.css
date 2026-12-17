@@ -1,0 +1,174 @@
+.daily-quest-board {
+  margin: 1.8rem 0 2rem;
+  padding: 1.4rem;
+  border: 1px solid rgba(185, 154, 98, .28);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(217, 169, 185, .16), transparent 32%),
+    linear-gradient(145deg, #fffefa, #f7f3eb);
+  box-shadow: 0 16px 38px rgba(23, 36, 61, .065);
+}
+.daily-quest-board-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.daily-quest-board-heading h2 {
+  margin: .28rem 0 .35rem;
+  color: #17243d;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+.daily-quest-board-heading p {
+  margin: 0;
+  color: #777d8b;
+  font-size: .83rem;
+  line-height: 1.65;
+}
+.daily-quest-wallet {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  flex-shrink: 0;
+  padding: .65rem .85rem;
+  border: 1px solid #eadfc8;
+  border-radius: 14px;
+  background: rgba(255,255,255,.82);
+}
+.daily-quest-wallet > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 11px;
+  color: #906c31;
+  background: #f4ead5;
+}
+.daily-quest-wallet small, .daily-quest-wallet b { display: block; }
+.daily-quest-wallet small { color: #90919a; font-size: .68rem; }
+.daily-quest-wallet b { margin-top: .12rem; color: #23314b; font-size: 1rem; }
+.daily-quest-summary { margin: 1.15rem 0 1rem; }
+.daily-quest-summary-count { display: flex; align-items: baseline; gap: .3rem; color: #8b8e98; font-size: .78rem; }
+.daily-quest-summary-count strong { color: #17243d; font-size: 1.35rem; }
+.daily-quest-summary-track, .daily-quest-progress {
+  overflow: hidden;
+  height: 7px;
+  border-radius: 999px;
+  background: #eae6de;
+}
+.daily-quest-summary-track { margin: .45rem 0 .35rem; }
+.daily-quest-summary-track i, .daily-quest-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b99a62, #d9a9b9);
+  transition: width .3s ease;
+}
+.daily-quest-summary > small { color: #9799a2; font-size: .7rem; }
+.daily-quest-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem;
+}
+.daily-quest-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid #e9e4da;
+  border-radius: 16px;
+  background: rgba(255,255,255,.92);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.daily-quest-card:hover { border-color: #cfb98c; box-shadow: 0 9px 23px rgba(23,36,61,.06); transform: translateY(-2px); }
+.daily-quest-card.is-complete { border-color: rgba(185,154,98,.55); }
+.daily-quest-card.is-claimed { background: #fbfaf7; }
+.daily-quest-card-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.daily-quest-icon {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border-radius: 11px;
+  color: #947545;
+  background: #f4eddf;
+}
+.daily-quest-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .22rem;
+  color: #91939b;
+  font-size: .65rem;
+  font-weight: 650;
+}
+.daily-quest-card.is-complete .daily-quest-status { color: #8a6b35; }
+.daily-quest-card.is-claimed .daily-quest-status { color: #628070; }
+.daily-quest-card h4 { margin: .8rem 0 .25rem; color: #24314a; font-size: .96rem; }
+.daily-quest-description { min-height: 2.7rem; margin: 0; color: #858997; font-size: .73rem; line-height: 1.55; }
+.daily-quest-progress-meta { display: flex; justify-content: space-between; margin: .9rem 0 .35rem; color: #999ba2; font-size: .68rem; }
+.daily-quest-progress-meta b { color: #525d71; }
+.daily-quest-progress { height: 6px; }
+.daily-quest-sponsor {
+  display: grid;
+  grid-template-columns: 35px auto;
+  align-items: center;
+  column-gap: .55rem;
+  margin-top: .9rem;
+  min-height: 42px;
+}
+.daily-quest-avatar {
+  grid-row: span 2;
+  width: 35px;
+  height: 42px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 9px;
+  background: #f2e5e9;
+}
+.daily-quest-sponsor > div small, .daily-quest-sponsor > div b { display: block; }
+.daily-quest-sponsor > div small { color: #a0a0a7; font-size: .61rem; }
+.daily-quest-sponsor > div b { color: #38445a; font-size: .75rem; }
+.daily-quest-sponsor > p { grid-column: 1 / -1; margin: .4rem 0 0; color: #8c8990; font-size: .68rem; line-height: 1.5; font-style: italic; }
+.daily-quest-reward {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .7rem;
+  margin: .8rem 0;
+  padding-top: .65rem;
+  border-top: 1px solid #f0ece5;
+}
+.daily-quest-reward span { display: inline-flex; align-items: center; gap: .25rem; color: #8a7048; font-size: .7rem; font-weight: 700; }
+.daily-quest-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  width: 100%;
+  min-height: 37px;
+  margin-top: auto;
+  padding: .5rem .65rem;
+  border: 1px solid #e5dfd4;
+  border-radius: 10px;
+  color: #59647a;
+  background: #fff;
+  font-size: .74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+.daily-quest-action:hover { border-color: #c5ad7c; background: #fbf8f0; }
+.daily-quest-action.claim { border-color: #b99a62; color: #fff; background: #9b7b45; }
+.daily-quest-action.claim:hover { background: #84683a; }
+.daily-quest-action.claimed { border-color: #dbe7df; color: #648070; background: #eef4ef; cursor: default; }
+.daily-quest-action:focus-visible { outline: 3px solid rgba(185,154,98,.25); outline-offset: 2px; }
+@media (max-width: 1100px) {
+  .daily-quest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .daily-quest-board { padding: 1rem; border-radius: 17px; }
+  .daily-quest-board-heading { flex-direction: column; }
+  .daily-quest-wallet { align-self: flex-start; }
+  .daily-quest-grid { grid-template-columns: 1fr; gap: .65rem; }
+  .daily-quest-description { min-height: unset; }
+  .daily-quest-card { padding: .9rem; }
+}
