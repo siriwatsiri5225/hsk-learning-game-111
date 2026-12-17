@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, CalendarDays, Check, Clock3, Coffee, Compass, Gift, GraduationCap, Heart, Leaf, MapPin, Moon, Sparkles, Users } from "lucide-react";
 import "./UniversitySimulation.css";
 
@@ -102,6 +102,7 @@ export default function UniversitySimulation({ relationships, onBondChange, onRe
   const [selectedLocation, setSelectedLocation] = useState<LocationId | null>(null);
   const [selectedFriend, setSelectedFriend] = useState<CharacterId>("lin");
   const [notice, setNotice] = useState("");
+  const visitLock = useRef(new Set<LocationId>());
   const today = dateKey();
   const now = new Date();
   const weekday = now.getDay();
@@ -148,7 +149,9 @@ export default function UniversitySimulation({ relationships, onBondChange, onRe
   }
 
   function completeVisit(location: Location, friendId?: CharacterId) {
-    if (save.visited.includes(location.id) || save.visited.length >= 3) return;
+    if (save.dateKey !== today || save.visited.includes(location.id) || save.visited.length >= 3 || visitLock.current.has(location.id)) return;
+    visitLock.current.add(location.id);
+    window.setTimeout(() => visitLock.current.delete(location.id), 600);
     const friend = friendId ? cast.find((person) => person.id === friendId) : undefined;
     const message = friend ? getFriendLine(location.id, friend.id) : location.id === "classroom"
       ? "คุณเข้าเรียนตรงเวลา อาจารย์เริ่มคาบด้วยบทสนทนาภาษาจีนสั้น ๆ ก่อนเข้าสู่บทเรียนวันนี้"
