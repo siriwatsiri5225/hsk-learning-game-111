@@ -3,7 +3,7 @@ import path from "node:path";
 
 const expected = new Map([[2,200],[3,500],[4,1000],[5,1600],[6,1800]]);
 const seen = new Set();
-let thaiDraftCount = 0;
+const localizedDraftCounts = new Map();
 let englishPendingCount = 0;
 
 for (const [level,count] of expected) {
@@ -22,17 +22,17 @@ for (const [level,count] of expected) {
     if (seen.has(word.id)) throw new Error(`Duplicate app ID: ${word.id}`);
     seen.add(word.id);
 
-    if (level === 2) {
+    if (level === 2 || level === 3) {
       if (word.meaningLanguage !== "th" || word.exampleMeaningLanguage !== "th") {
-        throw new Error(`HSK 2 must provide Thai meaning and example translation: ${label}`);
+        throw new Error(`HSK ${level} must provide Thai meaning and example translation: ${label}`);
       }
       if (!word.meaning?.trim() || !word.exampleMeaning?.trim()) {
         throw new Error(`Missing Thai translation on ${label}`);
       }
       if (word.translationStatus !== "ai-draft-needs-review") {
-        throw new Error(`HSK 2 translations must remain labelled as unreviewed drafts: ${label}`);
+        throw new Error(`HSK ${level} translations must remain labelled as unreviewed drafts: ${label}`);
       }
-      thaiDraftCount += 1;
+      localizedDraftCounts.set(level, (localizedDraftCounts.get(level) ?? 0) + 1);
     } else {
       if (word.meaningLanguage !== "en" || word.exampleMeaningLanguage !== "en" ||
           word.translationStatus !== "needs-thai-review") {
@@ -45,7 +45,10 @@ for (const [level,count] of expected) {
 }
 
 if (seen.size !== 5100) throw new Error(`Expected 5,100 Level 2–6 entries, found ${seen.size}`);
-if (thaiDraftCount !== 200) throw new Error(`Expected 200 HSK 2 Thai draft translations, found ${thaiDraftCount}`);
-console.log(`HSK 2 Thai translations: ${thaiDraftCount}/200 draft entries (editorial review still required)`);
-console.log(`HSK 3–6 English pending Thai localization: ${englishPendingCount} entries`);
+for (const [level,expectedCount] of [[2,200],[3,500]]) {
+  const actual = localizedDraftCounts.get(level) ?? 0;
+  if (actual !== expectedCount) throw new Error(`Expected ${expectedCount} HSK ${level} Thai draft translations, found ${actual}`);
+  console.log(`HSK ${level} Thai draft translations: ${actual}/${expectedCount} (editorial review still required)`);
+}
+console.log(`HSK 4–6 English pending Thai localization: ${englishPendingCount} entries`);
 console.log("HSK 1–6 expansion data checks passed.");
