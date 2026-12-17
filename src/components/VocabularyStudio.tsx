@@ -97,6 +97,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
   const [category, setCategory] = useState("all");
   const [partOfSpeech, setPartOfSpeech] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [translationFilter, setTranslationFilter] = useState<"all" | "thai-draft" | "english">("all");
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [targetCount, setTargetCount] = useState(20);
   const [customCount, setCustomCount] = useState("20");
@@ -180,14 +181,17 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
       const searchable = [word.hanzi, word.pinyin, word.meaning, word.category, word.partOfSpeech, word.example]
         .join(" ").toLocaleLowerCase();
       const status = reviews[word.id]?.state ?? "new";
+      const hasThaiDraft = word.translationStatus === "ai-draft-needs-review" || word.exampleTranslationStatus === "ai-draft-needs-review";
+      const hasEnglishSource = word.meaningLanguage === "en" || word.exampleMeaningLanguage === "en";
       return (!needle || searchable.includes(needle)) &&
         (category === "all" || word.category === category) &&
         (partOfSpeech === "all" || word.partOfSpeech === partOfSpeech) &&
-        (statusFilter === "all" || status === statusFilter);
+        (statusFilter === "all" || status === statusFilter) &&
+        (translationFilter === "all" || (translationFilter === "thai-draft" && hasThaiDraft) || (translationFilter === "english" && hasEnglishSource));
     });
-  }, [allWords, search, category, partOfSpeech, statusFilter, reviews]);
+  }, [allWords, search, category, partOfSpeech, statusFilter, translationFilter, reviews]);
 
-  useEffect(() => { setPageSize(60); }, [search, category, partOfSpeech, statusFilter, levelKey]);
+  useEffect(() => { setPageSize(60); }, [search, category, partOfSpeech, statusFilter, translationFilter, levelKey]);
 
   const selectedCountInPool = allWords.filter((word) => selectedIds.has(word.id)).length;
   const isLoading = loadingLevels.some((level) => effectiveLevels.includes(level));
@@ -466,6 +470,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
               <label><Filter size={14}/><select value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">ทุกหมวดหมู่</option>{categories.map((item) => <option key={item} value={item}>{topicName(item)}</option>)}</select></label>
               <label><select value={partOfSpeech} onChange={(event) => setPartOfSpeech(event.target.value)}><option value="all">ชนิดคำทั้งหมด</option>{partOfSpeechOptions.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
               <label><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}><option value="all">ทุกสถานะการเรียน</option><option value="new">ยังไม่เรียน</option><option value="learning">กำลังเรียน</option><option value="reviewing">กำลังทบทวน</option><option value="known">รู้แล้ว</option><option value="mastered">เชี่ยวชาญ</option></select></label>
+              <label><select value={translationFilter} onChange={(event) => setTranslationFilter(event.target.value as "all" | "thai-draft" | "english")}><option value="all">ทุกสถานะคำแปล</option><option value="thai-draft">คำแปลไทยฉบับร่าง</option><option value="english">ยังเป็นภาษาอังกฤษ</option></select></label>
             </div>
 
             {isLoading && <div className="vs-loading">กำลังโหลดข้อมูล HSK {loadingLevels.filter((level) => effectiveLevels.includes(level)).join(", ")}…</div>}
