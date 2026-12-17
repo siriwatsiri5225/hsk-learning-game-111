@@ -51,3 +51,9 @@
 - HSK 2–3 original English glosses remain preserved in `sourceDefinition`. Chinese headwords, pinyin, source IDs, level assignments and original example sentences were retained.
 - All newly authored Thai translations are drafts, not expert-reviewed or certified teaching content. Review grammar, usage, register, alternative senses and example alignment before a formal education release.
 - HSK 4–6 (4,400 entries) remain English pending Thai localization. Do not imply that the full HSK 1–6 library is Thai-localized.
+
+## Thai localization progress — HSK 4
+
+- HSK 4: Thai draft glosses and Thai example-sentence translations are now present for entries 1–200 of 1,000.
+- Entries 2001–2200 are marked `ai-draft-needs-review`; entries 2201 onward remain in English and marked `needs-thai-review`.
+- Do not report HSK 4 as fully localized until all 1,000 entries have draft translations and then complete editorial review.
