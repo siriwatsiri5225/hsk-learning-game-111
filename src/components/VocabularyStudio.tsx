@@ -9,6 +9,8 @@ import "./VocabularyStudio.css";
 
 type Props = {
   reviews: Record<number, WordReview>;
+  launchWordIds?: number[] | null;
+  onLaunchConsumed?: () => void;
   onWordRated: (wordId: number, status: ReviewStatus) => void;
 };
 
@@ -71,11 +73,21 @@ function speakChinese(text: string) {
   window.speechSynthesis.speak(utterance);
 }
 
+function levelFromAppId(id: number): number {
+  const sourceNo = id - 1000;
+  if (sourceNo <= 300) return 1;
+  if (sourceNo <= 500) return 2;
+  if (sourceNo <= 1000) return 3;
+  if (sourceNo <= 2000) return 4;
+  if (sourceNo <= 3600) return 5;
+  return 6;
+}
+
 function topicName(value: string) {
   return value.split(" / ").map((part) => TAG_LABELS[part] ?? part).join(" / ");
 }
 
-export default function VocabularyStudio({ reviews, onWordRated }: Props) {
+export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsumed, onWordRated }: Props) {
   const [levelData, setLevelData] = useState<LevelRecord>({ 1: vocabulary });
   const [selectedLevels, setSelectedLevels] = useState<number[]>([]);
   const [scope, setScope] = useState<"selected" | "cumulative">("selected");
@@ -106,6 +118,7 @@ export default function VocabularyStudio({ reviews, onWordRated }: Props) {
   }, [selectedLevels, scope]);
 
   const levelKey = effectiveLevels.join(",");
+  const launchKey = launchWordIds?.join(",") ?? "";
   useEffect(() => {
     let active = true;
     const missing = effectiveLevels.filter((level) => level > 1 && !levelData[level]);
@@ -167,6 +180,29 @@ export default function VocabularyStudio({ reviews, onWordRated }: Props) {
   }, [allWords, search, category, partOfSpeech, statusFilter, reviews]);
 
   useEffect(() => { setPageSize(60); }, [search, category, partOfSpeech, statusFilter, levelKey]);
+
+  useEffect(() => {
+    if (!launchWordIds?.length) return;
+    const levels = [...new Set(launchWordIds.map(levelFromAppId))].sort((a, b) => a - b);
+    setSelectedLevels(levels);
+    setScope("selected");
+    setSelectedIds(new Set(launchWordIds));
+    setCategory("all");
+    setPartOfSpeech("all");
+    setStatusFilter("all");
+    setSearch("");
+    setComplete(false);
+  }, [launchKey]);
+
+  useEffect(() => {
+    if (!launchWordIds?.length || isLoading) return;
+    const wordsById = new Map(allWords.map((word) => [word.id, word]));
+    if (!launchWordIds.every((id) => wordsById.has(id))) return;
+    setStudyQueue(launchWordIds.map((id) => wordsById.get(id)!));
+    setShowMeaning(false);
+    setComplete(false);
+    onLaunchConsumed?.();
+  }, [launchKey, allWords, isLoading]);
 
   const selectedCountInPool = allWords.filter((word) => selectedIds.has(word.id)).length;
   const isLoading = loadingLevels.some((level) => effectiveLevels.includes(level));
