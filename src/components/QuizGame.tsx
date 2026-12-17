@@ -23,7 +23,7 @@ export default function QuizGame({ onComplete, mode = "recognition" }: Props) {
   }, []);
 
   function playQuestionAudio() {
-    if (!("speechSynthesis" in window)) return;
+    if (!question || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(question.hanzi);
     utterance.lang = "zh-CN";
