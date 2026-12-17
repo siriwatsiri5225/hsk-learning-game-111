@@ -71,3 +71,11 @@
 - HSK 4 progress update: entries 2001–2800 now contain Thai draft glosses and Thai example-sentence translations (800/1,000). Entries 2801–3000 remain in English pending Thai localization.
 
 - HSK 4 progress update: entries 2001–2850 now contain Thai draft glosses and Thai example-sentence translations (850/1,000). Entries 2851–3000 remain in English pending Thai localization.
+
+## HSK 4 Thai localization completed — 17 December 2026
+
+- All 1,000 HSK 4 entries now have Thai draft glosses and Thai example-sentence translations.
+- Each HSK 4 record is marked `translationStatus: "ai-draft-needs-review"` and the app labels these as draft translations.
+- Original English source definitions remain preserved in `sourceDefinition`. Chinese headwords, pinyin, source IDs, level assignments and original Chinese example sentences are retained.
+- HSK 4 Thai content has not yet received qualified editorial review; verify alternative senses, natural Thai phrasing and example alignment before formal educational use.
+- HSK 5–6 remain English pending Thai localization.
