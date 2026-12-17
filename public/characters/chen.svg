@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" role="img" aria-labelledby="title desc">
+<title id="title">Chen · The Quiet Mind</title><desc id="desc">Original vector-style anime portrait of Chen · The Quiet Mind.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0eaf4"/><stop offset="1" stop-color="#7893b4"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#344b68"/><stop offset=".55" stop-color="#15263c"/><stop offset="1" stop-color="#344b68"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#354f6d"/><stop offset="1" stop-color="#1c2638"/></linearGradient>
+ <radialGradient id="skin"><stop stop-color="#ffe7dc"/><stop offset="1" stop-color="#e9b9ae"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="300" height="420" rx="18" fill="url(#bg)"/>
+<circle cx="150" cy="170" r="112" fill="#c6d9ea" opacity=".28"/>
+<circle cx="34" cy="63" r="3" fill="#fff" opacity=".75"/><circle cx="258" cy="58" r="4" fill="#fff" opacity=".75"/><circle cx="263" cy="289" r="3" fill="#fff" opacity=".7"/><path d="m37 205 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="#fff" opacity=".58"/>
+<ellipse cx="152" cy="406" rx="103" ry="15" fill="#283247" opacity=".16" filter="url(#shadow)"/>
+<path d="M73 187C55 92 106 48 160 49c69 0 99 55 80 148l-18 124H79Z" fill="url(#hair)"/>
+<path d="M112 238h79v91h-79Z" fill="url(#skin)"/>
+<path d="M50 420c8-67 34-94 89-109l14 19 15-19c55 15 79 43 87 109Z" fill="url(#cloth)"/><path d="m137 312 16 18 15-18-15 89Z" fill="#f0f4f7"/><path d="M144 345h18v54h-18Z" fill="#91abc6"/>
+<ellipse cx="153" cy="170" rx="66" ry="86" fill="url(#skin)" stroke="#b9867f" stroke-width="1.4"/>
+<path d="M87 172q-12-22-24-7-4 28 27 35m126-28q12-22 24-7 4 28-27 35" fill="#e7b7ae" stroke="#c58e87" stroke-width="2"/>
+<path d="M105 155q20-14 39-3m22 0q20-13 38 2" fill="none" stroke="#15263c" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="124" cy="176" rx="14" ry="19" fill="#fff9f5"/><ellipse cx="183" cy="176" rx="14" ry="19" fill="#fff9f5"/>
+<ellipse cx="126" cy="179" rx="8" ry="13" fill="#5783ae"/><ellipse cx="181" cy="179" rx="8" ry="13" fill="#5783ae"/>
+<ellipse cx="127" cy="182" rx="4" ry="8" fill="#232234"/><ellipse cx="182" cy="182" rx="4" ry="8" fill="#232234"/>
+<circle cx="129" cy="172" r="3.5" fill="#fff"/><circle cx="184" cy="172" r="3.5" fill="#fff"/>
+<path d="M151 184q-5 15 0 17" fill="none" stroke="#c58d82" stroke-width="2" stroke-linecap="round"/>
+<path d="M139 214q14 10 28 0" fill="none" stroke="#ad6276" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="105" cy="207" rx="12" ry="6" fill="#ed9b9d" opacity=".28"/><ellipse cx="199" cy="207" rx="12" ry="6" fill="#ed9b9d" opacity=".28"/>
+<path d="M85 139c-8 59 0 108 13 151l-27 6c-22-56-20-120 14-157Z" fill="#233b58"/>
+<path d="M76 149C68 82 115 43 164 54c48 10 72 44 60 100-17-7-29-26-33-47-18 25-44 34-72 34-13 24-28 39-43 49Z" fill="url(#hair)"/>
+<path d="M211 93q21-23 42-4l-21 21Z" fill="#b4c6db" stroke="#607c9c" stroke-width="3"/>
+<path d="M107 66q41-31 88-6" fill="none" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>
+<rect x="15" y="15" width="270" height="390" rx="13" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+<text x="24" y="382" font-family="sans-serif" font-size="9" letter-spacing="2" fill="#fff" opacity=".8">CHEN · THE QUIET MIND</text>
+</svg>
