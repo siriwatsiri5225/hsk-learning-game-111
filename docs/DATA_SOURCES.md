@@ -3,7 +3,7 @@
 ## HSK 3.0 Level 1 vocabulary
 
 - **Syllabus basis:** 《HSK 考试大纲》 / Syllabus for the Chinese Proficiency Test, published by the Center for Language Education and Cooperation in November 2025. The current HSK 3.0 global launch was announced for 13 December 2026.
-- **Official exam information:** https://www.chinesetest.cn/
+- **Official 2025 HSK syllabus (primary curriculum reference):** [HSK Examination Syllabus PDF, vocabulary outline](https://download.chinesetest.cn/newhsk-site/Syllabus/H_DG_1110.pdf), published by the Center for Language Education and Cooperation. The Level 1 vocabulary table is numbered 1–300 on printed pages 77–83. The PDF table includes each headword, pinyin, and part of speech (including secondary senses shown in parentheses).\n- **Official exam information:** https://www.chinesetest.cn/
 - **Official HSK 3.0 announcement:** https://old.chinesetest.cn/gonewcontent.do?flag=kdnew&id=51336883
 - **Source transcription used for the initial dataset:** [itsyujay/hsk3-vocabulary](https://github.com/itsyujay/hsk3-vocabulary), file `dist/levels/hsk3_level_1.json`, version 2026.11.7.
 - **Source data license:** CC BY 4.0. The dataset states that its headwords, levels, pinyin, parts of speech and syllabus metadata are transcribed from the 2025 syllabus; its English definitions, sample sentences, example translations and topic tags are original to that dataset.
@@ -12,7 +12,7 @@
 
 ## Accuracy and scope notes
 
-- The current imported file contains 300 HSK 3.0 Level 1 entries.
+- The current imported file contains 300 HSK 3.0 Level 1 entries, corresponding to the 300 numbered Level 1 rows in the 2025 official syllabus (printed pages 77–83). The official table begins with 爱 / ài and ends with 做饭 / zuòfàn; the local record order follows the numbered source transcription.\n- Headwords and pinyin originate from the syllabus transcription. Part-of-speech abbreviations and secondary senses are now translated into Thai while preserving parenthetical distinctions. The source transcription is still a secondary dataset, so a final line-by-line verification against the official PDF remains part of release QA.
 - The HSK source's numbered headwords and pinyin are the curriculum reference. Thai glosses should be reviewed against a Thai-Chinese dictionary and by a qualified Chinese-language reviewer before a formal educational release.
 - Generated example translations, additional explanations, stroke-order data, audio licensing, listening items and mock-exam content must each have their own source and QA record.
 - Do not label generated practice tests as official HSK exam papers.
