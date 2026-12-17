@@ -1,0 +1,69 @@
+.character-route{margin-top:4px}
+.character-route-header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:15px}
+.character-route-header h2{margin:4px 0;color:#27354c;font:700 21px Georgia,"Noto Serif Thai",serif}
+.character-route-header p{margin:0;color:#888d97;font-size:10px;line-height:1.7}
+.character-route-stats{display:flex;gap:7px;flex-shrink:0}
+.character-route-stats span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 10px;border:1px solid #e7dfd1;border-radius:8px;color:#94876f;background:#fffdfa;font-size:7px}
+.character-route-stats b{color:#987846;font-size:15px}
+.character-route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.character-route-card{display:grid;grid-template-columns:120px minmax(0,1fr);overflow:hidden;border:1px solid #e6e0d7;border-radius:12px;background:#fffdfa}
+.character-route-card-art{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:205px;overflow:hidden;background:linear-gradient(160deg,#f5e8eb,#fdf8f2)}
+.character-route-card-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;object-position:center bottom}
+.character-route-card-art>span{position:absolute;left:7px;right:7px;bottom:7px;display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 3px;border-radius:4px;color:#fff;background:#17243dba;font-size:7px;letter-spacing:.7px}
+.route-gold .character-route-card-art,.route-gold .character-route-banner-art{background:linear-gradient(160deg,#f3ebdc,#fff9ec)}
+.route-mint .character-route-card-art,.route-mint .character-route-banner-art{background:linear-gradient(160deg,#e6f1e9,#f9fcf8)}
+.route-blue .character-route-card-art,.route-blue .character-route-banner-art{background:linear-gradient(160deg,#e4edf4,#fafcfd)}
+.route-violet .character-route-card-art,.route-violet .character-route-banner-art{background:linear-gradient(160deg,#ede7f5,#faf8ff)}
+.character-route-card.locked .character-route-card-art img{filter:grayscale(1);opacity:.38}
+.character-route-card-copy{display:flex;flex-direction:column;align-items:flex-start;padding:12px;min-width:0}
+.character-route-card-copy>small{color:#a28a61;font-size:7px;letter-spacing:1px}
+.character-route-card-copy h3{margin:4px 0;color:#29364d;font:700 17px Georgia,"Noto Serif Thai",serif}
+.character-route-card-copy>b{min-height:26px;color:#786b58;font-size:9px}
+.character-route-affinity{display:flex;justify-content:space-between;width:100%;margin-top:9px;color:#8d9095;font-size:8px}
+.character-route-affinity strong{color:#8d744b;font-variant-numeric:tabular-nums}
+.character-route-meter{width:100%;height:5px;margin:5px 0 7px;overflow:hidden;border-radius:5px;background:#eeeae2}
+.character-route-meter i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#c6a875,#977546)}
+.character-route-card-copy p{min-height:32px;margin:0;color:#8a8f98;font-size:8px;line-height:1.65}
+.character-route-card-copy button,.character-route-start button,.character-route-complete button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:31px;margin-top:auto;padding:7px 10px;border:1px solid #b99a62;border-radius:6px;color:white;background:#967646;font-size:8px;cursor:pointer}
+.character-route-card-copy button:disabled,.character-route-start button:disabled{border-color:#e9e3d9;color:#a2a3a2;background:#f1efea;cursor:not-allowed}
+.character-route-play{padding:13px;border:1px solid #e8e1d6;border-radius:12px;background:#fffdfa}
+.character-route-back{display:flex;align-items:center;gap:5px;margin-bottom:12px;padding:5px 0;border:0;color:#8b7754;background:transparent;font-size:9px;cursor:pointer}
+.character-route-banner{display:flex;align-items:center;gap:15px;min-height:130px;padding:12px;border-radius:9px;background:linear-gradient(120deg,#f7eaed,#fffaf4)}
+.character-route-banner-art{display:grid;place-items:end center;flex-shrink:0;width:90px;height:105px;overflow:hidden;border-radius:7px;background:#fff9}
+.character-route-banner-art img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.character-route-banner-copy{min-width:0}
+.character-route-banner-copy>small{color:#9b865f;font-size:7px;letter-spacing:1px}
+.character-route-banner-copy h3{margin:5px 0;color:#29354b;font:700 17px Georgia,"Noto Serif Thai",serif}
+.character-route-banner-copy p{margin:0 0 7px;color:#777f8a;font-size:9px;line-height:1.7}
+.character-route-banner-copy>span{display:inline-flex;align-items:center;gap:5px;color:#9a794b;font-size:8px}
+.character-route-start,.character-route-complete{display:flex;align-items:center;flex-direction:column;gap:8px;padding:28px 16px;text-align:center}
+.character-route-start>svg{color:#a68b5e}
+.character-route-start>b{color:#354057;font-size:12px}
+.character-route-start p,.character-route-complete p{max-width:460px;margin:0;color:#8a9099;font-size:9px;line-height:1.8}
+.character-route-start button{margin-top:7px;min-width:150px}
+.character-route-complete>span{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;color:#64816e;background:#eaf2ec}
+.character-route-complete h3{margin:0;color:#29364d;font:700 18px Georgia,"Noto Serif Thai",serif}
+.character-route-reward{display:flex;align-items:center;gap:6px;margin:7px 0;color:#9c7a45;font-size:9px}
+.character-route-complete button{margin:5px 0 0}
+.character-route-scene{padding:15px 4px 4px}
+.character-route-scene-meta{display:flex;justify-content:space-between;gap:10px;color:#998665;font-size:8px}
+.character-route-scene-progress{height:5px;margin:8px 0 14px;overflow:hidden;border-radius:5px;background:#eeeae2}
+.character-route-scene-progress i{display:block;height:100%;background:linear-gradient(90deg,#c8af7d,#977748)}
+.character-route-dialogue{padding:17px;border:1px solid #eee5d8;border-radius:10px;background:linear-gradient(120deg,#faf5eb,#fffdfa)}
+.character-route-dialogue .section-kicker{font-size:7px}
+.character-route-dialogue p{margin:9px 0 0;color:#485569;font-size:11px;line-height:2}
+.character-route-choices{display:grid;gap:7px;margin-top:13px}
+.character-route-choices>b,.character-route-reply>b{color:#9a7e50;font-size:9px}
+.character-route-choices button{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #e8e2d8;border-radius:8px;color:#455268;background:#fffefa;text-align:left;cursor:pointer}
+.character-route-choices button:hover{border-color:#b99a62;background:#fcf8ef}
+.character-route-choices button>span{color:#a58a5a;font-size:8px;font-weight:700}
+.character-route-choices button>b{flex:1;font-size:9px;font-weight:500}
+.character-route-choices button>svg{color:#af9668}
+.character-route-reply{margin-top:13px;padding:13px;border:1px solid #e3e8e2;border-radius:9px;background:#f7faf7}
+.character-route-reply p{margin:6px 0 11px;color:#4d6255;font-size:10px;line-height:1.8}
+.character-route-reply button{display:flex;align-items:center;gap:5px;margin-left:auto;padding:8px 11px;border:1px solid #9eae9f;border-radius:6px;color:#fff;background:#728b78;font-size:8px;cursor:pointer}
+.character-route-footnote{display:flex;align-items:center;gap:6px;margin:13px 0 0;color:#989083;font-size:8px;line-height:1.6}
+.character-route-footnote svg{flex-shrink:0;color:#b2935e}
+@media(max-width:1050px){.character-route-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.character-route-header{flex-direction:column}.character-route-stats{align-self:flex-start}.character-route-card{grid-template-columns:105px minmax(0,1fr)}.character-route-card-art{min-height:195px}.character-route-play{padding:10px}.character-route-scene-meta{flex-direction:column;gap:4px}.character-route-dialogue{padding:13px}}
+@media(max-width:420px){.character-route-card{grid-template-columns:88px minmax(0,1fr)}.character-route-card-art{min-height:190px}.character-route-card-copy{padding:9px}.character-route-card-copy h3{font-size:15px}.character-route-card-copy>b{font-size:8px}.character-route-banner-art{width:70px;height:90px}.character-route-banner-copy h3{font-size:14px}.character-route-dialogue p{font-size:10px}}
