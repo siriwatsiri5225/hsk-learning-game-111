@@ -26,7 +26,7 @@ for (const character of ["lin", "meiling", "yuqi", "chen", "kai", "protagonist"]
   const image = resolve(root, `public/characters/${character}.svg`);
   assert(existsSync(image), `Missing portrait asset: public/characters/${character}.svg`);
   if (character === "protagonist") {
-    assert(player.includes("characters/" + "${line.speaker}" + ".svg"), "Protagonist portrait is not used by the StoryPlayer.");
+    assert(player.includes('src="/characters/protagonist.svg"'), "Protagonist portrait is not used by the StoryPlayer.");
   } else {
     assert(app.includes(`id:"${character}"`), `Missing character profile in App.tsx: ${character}.`);
   }
