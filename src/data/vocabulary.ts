@@ -14,7 +14,13 @@ export type Vocabulary = {
   examplePinyin: string;
   exampleMeaning: string;
   category: string;
-  hskLevel: 1;
+  hskLevel: number;
+  meaningLanguage?: "th" | "en";
+  exampleMeaningLanguage?: "th" | "en";
+  translationStatus?: string;
+  sourceDefinition?: string;
+  sourceNo?: number;
+  sourceLevel?: number;
   partOfSpeech: string;
   audioText: string;
   tags: string[];

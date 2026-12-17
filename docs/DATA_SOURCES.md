@@ -17,6 +17,15 @@
 - Generated example translations, additional explanations, stroke-order data, audio licensing, listening items and mock-exam content must each have their own source and QA record.
 - Do not label generated practice tests as official HSK exam papers.
 
+## HSK 3.0 Level 2–6 vocabulary
+
+- Additional Level 2–6 records are imported from `itsyujay/hsk3-vocabulary`, dataset version 2026.11.7, under CC BY 4.0. The dataset's README declares permission for reuse in apps with attribution.
+- Source files: `dist/levels/hsk3_level_2.json` through `hsk3_level_6.json`; the imported local files are `public/data/hsk2.json` through `hsk6.json`.
+- Imported new-entry counts: Level 2 = 200, Level 3 = 500, Level 4 = 1,000, Level 5 = 1,600, Level 6 = 1,800. Including the existing 300 Level 1 records, the six levels contain 5,400 new-entry records.
+- Local stable IDs use `1000 + official source number`, preserving the upstream `hsk3-NNNNN` source ID separately.
+- Source English definitions and example translations are retained as English and explicitly tagged as English. They are not presented as Thai translations. Thai localisation and educational review remain outstanding for Levels 2–6.
+- Before a formal release, cross-check all imported headwords and pinyin against the official November 2025 syllabus. The upstream dataset is a secondary transcription of that syllabus, not the official publisher.
+
 ## HSK 1 grammar learning content
 
 - The project includes an initial set of 18 original Thai-language grammar lessons in `src/data/grammar.ts`.

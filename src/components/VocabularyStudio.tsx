@@ -96,6 +96,7 @@ export default function VocabularyStudio({ reviews, onWordRated }: Props) {
   const [showMeaning, setShowMeaning] = useState(false);
   const [complete, setComplete] = useState(false);
   const [notice, setNotice] = useState("");
+  const [retryKey, setRetryKey] = useState(0);
 
   const effectiveLevels = useMemo(() => {
     if (!selectedLevels.length) return [];
@@ -132,7 +133,7 @@ export default function VocabularyStudio({ reviews, onWordRated }: Props) {
       if (active) setLoadingLevels((current) => current.filter((level) => !missing.includes(level)));
     });
     return () => { active = false; };
-  }, [levelKey]);
+  }, [levelKey, retryKey]
 
   useEffect(() => {
     try { window.localStorage.setItem(SETS_KEY, JSON.stringify(savedSets)); } catch { /* Storage may be unavailable. */ }
@@ -423,7 +424,7 @@ export default function VocabularyStudio({ reviews, onWordRated }: Props) {
             </div>
 
             {isLoading && <div className="vs-loading">กำลังโหลดข้อมูล HSK {loadingLevels.filter((level) => effectiveLevels.includes(level)).join(", ")}…</div>}
-            {loadError && <div className="vs-error">{loadError} <button onClick={() => setSelectedLevels([...selectedLevels])}>ลองใหม่</button></div>}
+            {loadError && <div className="vs-error">{loadError} <button onClick={() => setRetryKey((value) => value + 1)}>ลองใหม่</button></div>}
             {!isLoading && !allWords.length && <div className="vs-empty"><b>กำลังเตรียมคลังคำศัพท์</b><span>รอข้อมูลระดับที่เลือกโหลดเสร็จ</span></div>}
             {!isLoading && allWords.length > 0 && !filteredWords.length && <div className="vs-empty"><b>ไม่พบคำศัพท์ที่ตรงกับตัวกรอง</b><span>ลองเปลี่ยนคำค้นหาหรือหมวดหมู่</span></div>}
             {!isLoading && filteredWords.length > 0 && (
