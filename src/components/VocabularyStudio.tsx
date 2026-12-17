@@ -157,6 +157,14 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
     [levelKey, levelData]
   );
 
+  const wordNumberById = useMemo(() => {
+    const positions = new Map<number, number>();
+    for (const level of effectiveLevels) {
+      (levelData[level] ?? []).forEach((word, index) => positions.set(word.id, index + 1));
+    }
+    return positions;
+  }, [levelKey, levelData]);
+
   const categories = useMemo(
     () => [...new Set(allWords.map((word) => word.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "th")),
     [allWords]
@@ -327,6 +335,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
           <div className="vs-study-meta">
             <span className={`vs-level-badge level-${currentStudyWord.hskLevel}`}>HSK {currentStudyWord.hskLevel}</span>
             <span>{STATUS_LABELS[currentStudyStatus] ?? STATUS_LABELS.new}</span>
+            <span>คำที่ {String(wordNumberById.get(currentStudyWord.id) ?? 0).padStart(3, "0")} / {LEVELS[currentStudyWord.hskLevel - 1]?.words ?? 0}</span>
             <span>เหลือ {studyQueue.length} คำ</span>
           </div>
           <div className="vs-study-hanzi">{currentStudyWord.hanzi}</div>
@@ -473,6 +482,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
                       <label key={word.id} className={checked ? "vs-word-row selected" : "vs-word-row"}>
                         <input type="checkbox" checked={checked} onChange={() => toggleWord(word.id)}/>
                         <span className="vs-word-hanzi">{word.hanzi}</span>
+                        <span className="vs-word-number">{String(wordNumberById.get(word.id) ?? 0).padStart(3, "0")} / {LEVELS[word.hskLevel - 1]?.words ?? 0}</span>
                         <span className="vs-word-details"><b>{word.pinyin}</b><span>{word.meaningLanguage==="en"&&<i className="vs-meaning-language">EN</i>}{word.meaning}</span></span>
                         <span className="vs-word-tags"><i className={`vs-level-badge level-${word.hskLevel}`}>HSK {word.hskLevel}</i><small>{topicName(word.category)}</small><small>{word.partOfSpeech}</small></span>
                         <span className="vs-word-status">{STATUS_LABELS[status] ?? STATUS_LABELS.new}</span>
