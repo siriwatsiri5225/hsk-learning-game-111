@@ -1,21 +1,35 @@
-.anime-portrait{display:block;background-repeat:no-repeat!important;background-size:500% auto!important;background-position:center 38%!important;background-color:#f1e9df}
-.anime-portrait-lin{background-position:0% 38%!important}
-.anime-portrait-meiling{background-position:25% 38%!important}
-.anime-portrait-yuqi{background-position:50% 38%!important}
-.anime-portrait-chen{background-position:75% 38%!important}
-.anime-portrait-kai{background-position:100% 38%!important}
+.anime-portrait{
+  display:block;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-position:center 34%!important;
+  background-color:#f1e9df;
+}
+.anime-portrait-lin,.anime-portrait-meiling,.anime-portrait-yuqi,.anime-portrait-chen,.anime-portrait-kai{
+  background-size:cover!important;
+  background-position:center 34%!important;
+}
 .cast-grid-five .anime-portrait{filter:none!important}
 .character-modal-art .anime-portrait{width:100%;height:100%;border-radius:9px}
-.academy-cg-art .anime-portrait,.academy-cg-modal-art .anime-portrait{position:absolute;inset:0;width:100%;height:100%;background-size:500% auto!important}
-.academy-bond-portrait .anime-portrait{position:absolute;inset:0;width:100%;height:100%;background-size:500% auto!important}
-.relationship-avatar .anime-portrait,.story-speaker-mark .anime-portrait{width:100%;height:100%;background-size:500% auto!important}
-.character-route-banner-art .anime-portrait{width:100%;height:100%;background-size:500% auto!important}
-.character-route-card-art .anime-portrait{width:100%;height:100%;background-size:500% auto!important}
+.academy-cg-art .anime-portrait,.academy-cg-modal-art .anime-portrait{position:absolute;inset:0;width:100%;height:100%;background-size:cover!important}
+.academy-bond-portrait .anime-portrait{position:absolute;inset:0;width:100%;height:100%;background-size:cover!important}
+.relationship-avatar .anime-portrait,.story-speaker-mark .anime-portrait{width:100%;height:100%;background-size:cover!important}
+.character-route-banner-art .anime-portrait{width:100%;height:100%;background-size:cover!important}
+.character-route-card-art .anime-portrait{width:100%;height:100%;background-size:cover!important}
 
-/* Keep the character artwork at its original portrait ratio instead of stretching it. */
-.cast-art .anime-portrait.cast-portrait,.cast-grid-five .cast-art .anime-portrait.cast-portrait{inset:auto!important;top:0!important;bottom:0!important;left:50%!important;right:auto!important;width:auto!important;height:100%!important;aspect-ratio:2/3;transform:translateX(-50%)}
+/* Keep each separate portrait centered and at the correct vertical ratio. */
+.cast-art .anime-portrait.cast-portrait,.cast-grid-five .cast-art .anime-portrait.cast-portrait{
+  inset:auto!important;top:0!important;bottom:0!important;left:50%!important;right:auto!important;
+  width:auto!important;height:100%!important;aspect-ratio:3/4;transform:translateX(-50%);
+}
 .cast-grid-five .cast-card:hover .anime-portrait.cast-portrait{transform:translateX(-50%) translateY(-4px) scale(1.045)!important}
-.character-modal-art .anime-portrait{position:relative!important;inset:auto!important;width:auto!important;height:100%!important;aspect-ratio:2/3;margin:0 auto}
-.academy-cg-art .anime-portrait,.academy-cg-modal-art .anime-portrait,.academy-bond-portrait .anime-portrait{position:absolute!important;inset:auto auto 0 50%!important;width:auto!important;height:100%!important;aspect-ratio:2/3;transform:translateX(-50%)}
-.relationship-avatar .anime-portrait,.story-speaker-mark .anime-portrait{position:absolute!important;inset:0 auto 0 50%!important;width:auto!important;height:100%!important;aspect-ratio:2/3;transform:translateX(-50%)}
-.character-route-banner-art .anime-portrait,.character-route-card-art .anime-portrait{position:absolute!important;inset:auto auto 0 50%!important;width:auto!important;height:100%!important;aspect-ratio:2/3;transform:translateX(-50%)}
+.character-modal-art .anime-portrait{position:relative!important;inset:auto!important;width:auto!important;height:100%!important;aspect-ratio:3/4;margin:0 auto}
+.academy-cg-art .anime-portrait,.academy-cg-modal-art .anime-portrait,.academy-bond-portrait .anime-portrait{
+  position:absolute!important;inset:auto auto 0 50%!important;width:auto!important;height:100%!important;aspect-ratio:3/4;transform:translateX(-50%)
+}
+.relationship-avatar .anime-portrait,.story-speaker-mark .anime-portrait{
+  position:absolute!important;inset:0 auto 0 50%!important;width:auto!important;height:100%!important;aspect-ratio:3/4;transform:translateX(-50%)
+}
+.character-route-banner-art .anime-portrait,.character-route-card-art .anime-portrait{
+  position:absolute!important;inset:auto auto 0 50%!important;width:auto!important;height:100%!important;aspect-ratio:3/4;transform:translateX(-50%)
+}
