@@ -63,3 +63,5 @@
 - HSK 4 progress update: entries 2001–2500 now have Thai draft glosses and Thai example-sentence translations (500/1,000). Entries 2501–3000 remain in English pending Thai localization.
 
 - HSK 4 progress update: entries 2001–2550 now have Thai draft glosses and Thai example-sentence translations (550/1,000). Entries 2551–3000 remain in English pending Thai localization.
+
+- HSK 4 progress update: entries 2001–2600 now contain Thai draft glosses and Thai example-sentence translations (600/1,000). Entries 2601–3000 remain in English pending Thai localization.
