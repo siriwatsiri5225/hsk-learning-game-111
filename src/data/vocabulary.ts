@@ -1,8 +1,8 @@
 /**
  * HSK 3.0 Level 1 vocabulary dataset.
  * Official headwords, pinyin, POS and examples are drawn from the 2025 syllabus transcription.
- * Thai glosses are editorial study translations. Sentence translations are intentionally left blank
- * until reviewed; do not treat English source glosses as Thai translations.
+ * Thai glosses are editorial study translations. Thai example translations are AI-authored drafts
+ * awaiting qualified editorial review and are marked on each record.
  * Source data: itsyujay/hsk3-vocabulary (CC BY 4.0), with syllabus provenance recorded in docs/DATA_SOURCES.md.
  */
 export type Vocabulary = {
@@ -17,6 +17,7 @@ export type Vocabulary = {
   hskLevel: number;
   meaningLanguage?: "th" | "en";
   exampleMeaningLanguage?: "th" | "en";
+  exampleTranslationStatus?: string;
   translationStatus?: string;
   sourceDefinition?: string;
   sourceNo?: number;
