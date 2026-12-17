@@ -12,7 +12,7 @@ type StorySave = {
   completed: boolean;
 };
 
-type Props = { onComplete?: (exp: number) => void };
+type Props = { onComplete?: (exp: number) => void; onRelationshipChange?: (relationships: Record<string, number>) => void };
 
 const STORAGE_KEY = "love-language-academy-story-v1";
 const relationshipIds: StoryCharacterId[] = ["lin", "meiling", "yuqi", "chen", "kai"];
@@ -131,7 +131,7 @@ function affinityLabel(score: number): string {
   return "ยังไม่สนิท";
 }
 
-export default function StoryPlayer({ onComplete }: Props) {
+export default function StoryPlayer({ onComplete, onRelationshipChange }: Props) {
   const [save, setSave] = useState<StorySave>(loadStory);
   const [typedState, setTypedState] = useState({ key: "", count: 0 });
   const completionHandled = useRef(save.completed);
@@ -282,6 +282,7 @@ export default function StoryPlayer({ onComplete }: Props) {
       characterBonds,
       choices: { ...save.choices, [scene.id]: choice.id },
     });
+    onRelationshipChange?.(relationships);
   }
 
 

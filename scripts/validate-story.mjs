@@ -50,6 +50,37 @@ assert(story.includes('id: "arrival"'), "Chapter opening scene is missing.");
 assert(app.includes("<StoryPlayer onComplete={handleStoryComplete}/>"), "Story player is not connected to the app.");
 assert(app.includes("progress.learnedIds.length>=5"), "Story unlock is not tied to retained vocabulary.");
 
+// Keep every character-to-character relationship effect attached to a real story choice.
+const bondPairs = [...player.matchAll(/\{ id: "([^"]+)", first: "([^"]+)", second: "([^"]+)", initialScore: (\d+)/g)];
+const bondIds = bondPairs.map((match) => match[1]);
+assert(bondPairs.length === 10 && new Set(bondIds).size === 10,
+  `Expected 10 unique character relationship pairs, found ${bondPairs.length}.`);
+for (const [, id, first, second, initialScore] of bondPairs) {
+  assert(first !== second, `Relationship pair ${id} points to the same character twice.`);
+  assert(Number(initialScore) >= 0 && Number(initialScore) <= 10, `Relationship pair ${id} has an invalid initial score.`);
+}
+
+const mappingBlock = player.match(/const choiceBondChanges:[\s\S]*?= \{([\s\S]*?)\n\};/);
+assert(Boolean(mappingBlock), "Character relationship choice mapping is missing.");
+if (mappingBlock) {
+  const validChoiceKeys = new Set();
+  for (let index = 0; index < sceneIds.length; index += 1) {
+    const sceneStart = story.indexOf('id: "' + sceneIds[index] + '"');
+    const nextSceneStart = index + 1 < sceneIds.length
+      ? story.indexOf('id: "' + sceneIds[index + 1] + '"', sceneStart + 1)
+      : story.length;
+    const sceneText = story.slice(sceneStart, nextSceneStart < 0 ? story.length : nextSceneStart);
+    const ids = [...sceneText.matchAll(/id: "([^"]+)"/g)].map((match) => match[1]);
+    for (const choiceId of ids.slice(1)) validChoiceKeys.add(sceneIds[index] + ":" + choiceId);
+  }
+  const mappedKeys = [...mappingBlock[1].matchAll(/"([^"]+):([^"]+)":\s*\{/g)]
+    .map((match) => match[1] + ":" + match[2]);
+  for (const key of mappedKeys) {
+    assert(validChoiceKeys.has(key), `Character relationship effect references an unknown story choice: ${key}.`);
+  }
+}
+assert(player.includes("onRelationshipChange?.(relationships)"), "Story relationship changes are not synchronized to the app.");
+assert(app.includes("onRelationshipChange={setRelationshipScores}"), "App does not receive relationship updates from the story.");
 if (errors.length) {
   console.error("Story/content validation failed:");
   for (const error of errors) console.error(`- ${error}`);

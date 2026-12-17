@@ -109,12 +109,28 @@ Retain the Love & Language Academy identity (navy, ivory, gold, rose and premium
 - Upstream HSK 3.0 vocabulary dataset: https://github.com/itsyujay/hsk3-vocabulary
 - Upstream dataset is identified in this project as CC BY 4.0; retain appropriate attribution and verify the license for any newly reused fields/assets.
 
-## 6. Current baseline — do not overstate completion
+## 6. Audited implementation baseline — 17 December 2026
 
-At the time of this revision, the app has:
-- 300 HSK 3.0 Level 1 entries.
-- A basic vocabulary flashcard and ungrouped word list.
-- Five companion profile records and simple SVG portrait assets.
-- One initial story chapter with basic dialogue/choice logic.
+The current branch contains 5,400 structured new-word records across HSK 1–6 (300 / 200 / 500 / 1,000 / 1,600 / 1,800). The build validators check record counts, stable IDs, level assignment, core Chinese fields, and localisation flags. This is a structural audit; it is **not** a claim that every entry has been independently checked against the official syllabus or proofread by a Thai-language editor.
 
-It does not yet have complete HSK 1–6 data, a full study-set builder, a properly organized dictionary, premium character artwork, a complete character route system, or a polished effects/audio layer.
+Localisation status from the current datasets:
+- HSK 1–4: 2,000 entries contain Thai meanings and example translations marked `ai-draft-needs-review`.
+- HSK 5: 400 entries contain Thai draft translations; 1,200 remain in English.
+- HSK 6: 1,800 remain in English.
+- Total: 2,400 Thai draft entries awaiting editorial review and 3,000 English-pending entries.
+
+Implemented and build-validated on the branch:
+- HSK 1–6 level datasets, on-demand level loading, multi-level selection, search/filtering, word-level selection, personal study sets and study queues.
+- Five companion profiles, a 12-scene main chapter, individual character routes, daily conversations, campus activities, relationship progression and a 10-pair companion relationship network.
+- Local learning/review progress, daily and weekly goals, grammar starter lessons, vocabulary practice, listening practice using browser speech, and save backup/restore for seven local data stores.
+- Major academy sections are lazy-loaded to reduce the initial JavaScript bundle.
+
+Still incomplete or requiring further release work:
+- Human review of the 2,400 Thai translation drafts and Thai localisation of the remaining 3,000 English entries.
+- Independent source-to-syllabus verification of all 5,400 vocabulary records.
+- Advanced writing, stroke-order and speaking/pronunciation assessment; browser speech synthesis is not recorded native audio.
+- Expanded story chapters, richer character art/expressions, and a fully authored audio/music layer.
+- Cloud sync/accounts, browser end-to-end tests, accessibility review and live-device responsive QA.
+- Latest branch commits may be ahead of the latest successful Vercel deployment; deployment status must be checked separately from GitHub CI.
+
+Do not describe draft translations as editor-approved or claim release readiness based only on a passing build.
