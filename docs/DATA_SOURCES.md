@@ -8,7 +8,7 @@
 - **Source transcription used for the initial dataset:** [itsyujay/hsk3-vocabulary](https://github.com/itsyujay/hsk3-vocabulary), file `dist/levels/hsk3_level_1.json`, version 2026.11.7.
 - **Source data license:** CC BY 4.0. The dataset states that its headwords, levels, pinyin, parts of speech and syllabus metadata are transcribed from the 2025 syllabus; its English definitions, sample sentences, example translations and topic tags are original to that dataset.
 - **Attribution:** “HSK 3.0 vocabulary data and examples from itsyujay/hsk3-vocabulary, derived from the November 2025 HSK examination syllabus; licensed CC BY 4.0.” Repository: https://github.com/itsyujay/hsk3-vocabulary
-- **Local transformation:** IDs are namespaced as 1001–1300 to avoid colliding with the earlier prototype's local progress IDs. Chinese headwords, pinyin, example sentences, example pinyin, topic tags and source IDs are retained. Thai glosses are editorial translations for study support. Thai translations for sample sentences are not yet supplied and are intentionally left blank rather than showing an English sentence translation as Thai.
+- **Local transformation:** IDs are namespaced as 1001–1300 to avoid colliding with the earlier prototype's local progress IDs. Chinese headwords, pinyin, example sentences, example pinyin, topic tags and source IDs are retained. Thai glosses are editorial translations for study support. Thai sample-sentence translations have now been added as AI-authored drafts for all 300 Level 1 entries; they are explicitly marked as unreviewed and require editorial review before formal educational use.
 
 ## Accuracy and scope notes
 
@@ -41,4 +41,4 @@
 - These translations are marked `ai-draft-needs-review`; they are working drafts and have **not** been reviewed by a qualified Thai-Chinese language editor. The app must label them as drafts.
 - The original English gloss is preserved in `sourceDefinition` for traceability. Source IDs, headwords, pinyin, source levels and example sentences are unchanged.
 - HSK 3–6 remain in English with `needs-thai-review` status. Do not describe these levels as Thai-localized until translation and editorial review are complete.
-- HSK 1 has Thai glosses, but example-sentence Thai translations remain outstanding.
+- HSK 1 has Thai glosses and draft Thai translations for all 300 example sentences; the example translations still require qualified editorial review.
