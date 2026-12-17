@@ -2,7 +2,7 @@ export type GameProgress = {
   learnedIds:number[]; backlogIds:number[]; exp:number; goal:number; correct:number; attempts:number;
   listeningCorrect:number; listeningAttempts:number; grammarCorrect:number; grammarAttempts:number; restDays:number[]; streak:number; lastStudyDate:string;
   todayCount:number; todayDate:string; todayReviewCount:number; todayReviewedIds:number[]; todayListeningCorrect:number; todayGrammarCorrect:number;
-  coins:number; claimedQuestIds:string[]; ownedCosmeticIds:string[]; equippedOutfitId:string|null; equippedAccessoryId:string|null; giftInventory:Record<string,number>;
+  coins:number; hintTokens:number; claimedQuestIds:string[]; ownedCosmeticIds:string[]; equippedOutfitId:string|null; equippedAccessoryId:string|null; giftInventory:Record<string,number>;
   weekKey:string; weekNewWords:number; weekReviewedIds:number[]; weekListeningCorrect:number; weekGrammarCorrect:number; weeklyClaimedQuestIds:string[];
 };
 const STORAGE_KEY="hsk-learning-game-progress";
@@ -19,7 +19,7 @@ export function getWeekKey(date=new Date()):string {
  const week=1+Math.round((thursday.getTime()-firstThursday.getTime())/604800000);
  return `${weekYear}-W${String(week).padStart(2,"0")}`;
 }
-const defaults=():GameProgress=>({learnedIds:[],backlogIds:[],exp:0,goal:7,correct:0,attempts:0,listeningCorrect:0,listeningAttempts:0,grammarCorrect:0,grammarAttempts:0,restDays:[0,6],streak:0,lastStudyDate:"",todayCount:0,todayDate:todayKey(),todayReviewCount:0,todayReviewedIds:[],todayListeningCorrect:0,todayGrammarCorrect:0,coins:0,claimedQuestIds:[],ownedCosmeticIds:[],equippedOutfitId:null,equippedAccessoryId:null,giftInventory:{},weekKey:getWeekKey(),weekNewWords:0,weekReviewedIds:[],weekListeningCorrect:0,weekGrammarCorrect:0,weeklyClaimedQuestIds:[]});
+const defaults=():GameProgress=>({learnedIds:[],backlogIds:[],exp:0,goal:7,correct:0,attempts:0,listeningCorrect:0,listeningAttempts:0,grammarCorrect:0,grammarAttempts:0,restDays:[0,6],streak:0,lastStudyDate:"",todayCount:0,todayDate:todayKey(),todayReviewCount:0,todayReviewedIds:[],todayListeningCorrect:0,todayGrammarCorrect:0,coins:0,hintTokens:0,claimedQuestIds:[],ownedCosmeticIds:[],equippedOutfitId:null,equippedAccessoryId:null,giftInventory:{},weekKey:getWeekKey(),weekNewWords:0,weekReviewedIds:[],weekListeningCorrect:0,weekGrammarCorrect:0,weeklyClaimedQuestIds:[]});
 function storage():Storage|null { try{return typeof window==="undefined"?null:window.localStorage;}catch{return null;} }
 export function loadProgress():GameProgress {
  try {
@@ -47,6 +47,7 @@ export function loadProgress():GameProgress {
    todayListeningCorrect:Number.isFinite(parsed.todayListeningCorrect)?Math.max(0,Number(parsed.todayListeningCorrect)):0,
    todayGrammarCorrect:Number.isFinite(parsed.todayGrammarCorrect)?Math.max(0,Number(parsed.todayGrammarCorrect)):0,
    coins:Number.isFinite(parsed.coins)?Math.max(0,Number(parsed.coins)):0,
+   hintTokens:Number.isFinite(parsed.hintTokens)?Math.max(0,Math.floor(Number(parsed.hintTokens))):0,
    claimedQuestIds:Array.isArray(parsed.claimedQuestIds)?[...new Set(parsed.claimedQuestIds.filter((id):id is string=>typeof id==="string"))]:[],
    ownedCosmeticIds:Array.isArray(parsed.ownedCosmeticIds)?[...new Set(parsed.ownedCosmeticIds.filter((id):id is string=>typeof id==="string"))]:[],
    equippedOutfitId:typeof parsed.equippedOutfitId==="string"?parsed.equippedOutfitId:null,
