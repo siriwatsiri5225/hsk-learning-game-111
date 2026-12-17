@@ -2,9 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 
 const expected = new Map([[2,200],[3,500],[4,1000],[5,1600],[6,1800]]);
+const expectedThaiDrafts = new Map([[2,200],[3,500],[4,200]]);
 const seen = new Set();
-const localizedDraftCounts = new Map();
-let englishPendingCount = 0;
+const thaiDraftCounts = new Map();
+const englishPendingCounts = new Map();
 
 for (const [level,count] of expected) {
   const file = path.resolve("public/data", `hsk${level}.json`);
@@ -22,33 +23,32 @@ for (const [level,count] of expected) {
     if (seen.has(word.id)) throw new Error(`Duplicate app ID: ${word.id}`);
     seen.add(word.id);
 
-    if (level === 2 || level === 3) {
+    if (word.translationStatus === "ai-draft-needs-review") {
       if (word.meaningLanguage !== "th" || word.exampleMeaningLanguage !== "th") {
-        throw new Error(`HSK ${level} must provide Thai meaning and example translation: ${label}`);
+        throw new Error(`Thai draft status requires both Thai fields: ${label}`);
       }
       if (!word.meaning?.trim() || !word.exampleMeaning?.trim()) {
         throw new Error(`Missing Thai translation on ${label}`);
       }
-      if (word.translationStatus !== "ai-draft-needs-review") {
-        throw new Error(`HSK ${level} translations must remain labelled as unreviewed drafts: ${label}`);
+      thaiDraftCounts.set(level, (thaiDraftCounts.get(level) ?? 0) + 1);
+    } else if (word.translationStatus === "needs-thai-review") {
+      if (word.meaningLanguage !== "en" || word.exampleMeaningLanguage !== "en") {
+        throw new Error(`Pending localization must remain explicitly labelled as English: ${label}`);
       }
-      localizedDraftCounts.set(level, (localizedDraftCounts.get(level) ?? 0) + 1);
+      englishPendingCounts.set(level, (englishPendingCounts.get(level) ?? 0) + 1);
     } else {
-      if (word.meaningLanguage !== "en" || word.exampleMeaningLanguage !== "en" ||
-          word.translationStatus !== "needs-thai-review") {
-        throw new Error(`HSK ${level} source meanings must remain explicitly labelled as English pending Thai review: ${label}`);
-      }
-      englishPendingCount += 1;
+      throw new Error(`Unexpected translation status on ${label}: ${word.translationStatus}`);
     }
   }
   console.log(`HSK ${level}: ${rows.length} entries validated`);
 }
 
 if (seen.size !== 5100) throw new Error(`Expected 5,100 Level 2–6 entries, found ${seen.size}`);
-for (const [level,expectedCount] of [[2,200],[3,500]]) {
-  const actual = localizedDraftCounts.get(level) ?? 0;
+for (const [level,expectedCount] of expectedThaiDrafts) {
+  const actual = thaiDraftCounts.get(level) ?? 0;
   if (actual !== expectedCount) throw new Error(`Expected ${expectedCount} HSK ${level} Thai draft translations, found ${actual}`);
-  console.log(`HSK ${level} Thai draft translations: ${actual}/${expectedCount} (editorial review still required)`);
+  console.log(`HSK ${level} Thai draft translations: ${actual}/${expected.get(level)}`);
 }
-console.log(`HSK 4–6 English pending Thai localization: ${englishPendingCount} entries`);
+const englishPendingTotal = [...englishPendingCounts.values()].reduce((sum,count)=>sum+count,0);
+console.log(`HSK 4–6 English pending Thai localization: ${englishPendingTotal} entries`);
 console.log("HSK 1–6 expansion data checks passed.");
