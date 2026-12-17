@@ -1,4 +1,3 @@
-import AnimePortrait from "./AnimePortrait";
 import { useMemo, useRef, useState } from "react";
 import AnimePortrait from "./AnimePortrait";
 import { ArrowLeft, Check, ChevronRight, Heart, LockKeyhole, Map, Sparkles, Star } from "lucide-react";
