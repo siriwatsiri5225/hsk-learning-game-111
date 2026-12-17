@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { vocabulary } from "../data/vocabulary";
 import { createOptions, shuffle, type QuizOption } from "../utils/quiz";
 
-type Props = { onComplete?: (correct: number, total: number) => void; mode?: "recognition" | "listening" };
+type Props = { onComplete?: (correct: number, total: number, mode: "recognition" | "listening") => void; mode?: "recognition" | "listening" };
 
 export default function QuizGame({ onComplete, mode = "recognition" }: Props) {
   const createQuestionSet = () => shuffle(vocabulary).slice(0, Math.min(5, vocabulary.length));
@@ -43,7 +43,7 @@ export default function QuizGame({ onComplete, mode = "recognition" }: Props) {
     if (index === questions.length - 1) {
       const finalScore = score;
       setFinished(true);
-      onComplete?.(finalScore, questions.length);
+      onComplete?.(finalScore, questions.length, mode);
       return;
     }
     setIndex((current) => current + 1);
