@@ -1,0 +1,13 @@
+.anime-portrait{display:block;background-repeat:no-repeat!important;background-size:300% 200%!important;background-color:#f1e9df}
+.anime-portrait-lin{background-position:0 0!important}
+.anime-portrait-meiling{background-position:50% 0!important}
+.anime-portrait-yuqi{background-position:100% 0!important}
+.anime-portrait-chen{background-position:0 100%!important}
+.anime-portrait-kai{background-position:50% 100%!important}
+.cast-grid-five .anime-portrait{filter:none!important}
+.character-modal-art .anime-portrait{width:100%;height:100%;border-radius:9px}
+.academy-cg-art .anime-portrait,.academy-cg-modal-art .anime-portrait{position:absolute;inset:0;width:100%;height:100%;background-size:300% 200%!important}
+.academy-bond-portrait .anime-portrait{position:absolute;inset:0;width:100%;height:100%;background-size:300% 200%!important}
+.relationship-avatar .anime-portrait,.story-speaker-mark .anime-portrait{width:100%;height:100%;background-size:300% 200%!important}
+.character-route-banner-art .anime-portrait{width:100%;height:100%;background-size:300% 200%!important}
+.character-route-card-art .anime-portrait{width:100%;height:100%;background-size:300% 200%!important}
