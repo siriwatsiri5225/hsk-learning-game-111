@@ -156,3 +156,22 @@
 .practice-word-warning{background:#fff4e7;color:#9a7042}
 .practice-word-ready{background:#f1f6ef;color:#68816a}
 @media(max-width:760px){.practice-word-list{grid-template-columns:1fr;max-height:300px}.practice-word-picker{padding:11px}.practice-word-picker-head{align-items:flex-start;flex-direction:column}.practice-word-actions span{width:100%;margin-left:0}}
+
+/* Creator identity and attribution */
+.brand-lockup small{letter-spacing:1.05px;color:#ddc895!important}
+.sidebar-creator-credit{display:block;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff20;color:#b6c0cd;font-size:7px;letter-spacing:1.3px;line-height:1.8}
+.sidebar-creator-credit b{color:#e5c88e;font-size:9px;letter-spacing:1.6px}
+.banner-stamp{min-width:130px;letter-spacing:1.1px}
+.banner-stamp i{display:block;margin-top:5px;padding-top:5px;border-top:1px solid #d9bd8340;color:#e8d4ac;font:600 7px "DM Sans",sans-serif;letter-spacing:1.1px;white-space:nowrap}
+.creator-credit-card{position:relative;display:flex;align-items:center;gap:15px;margin-top:13px;padding:16px 19px;overflow:hidden;background:linear-gradient(110deg,#fffdfa,#f8f2e7)}
+.creator-credit-mark{display:grid;place-items:center;flex:none;width:45px;height:45px;border:1px solid #cbb27f;border-radius:50%;color:#a28654;font:24px "Noto Serif SC",serif;background:#fbf6eb}
+.creator-credit-card>div:nth-child(2){min-width:0}
+.creator-credit-card h3{margin:4px 0 3px;color:#293951;font:700 13px "DM Sans",sans-serif;letter-spacing:1.5px}
+.creator-credit-card p{max-width:560px;margin:0;color:#898479;font-size:9px;line-height:1.7}
+.creator-signature{margin-left:auto;color:#ac946b;font:italic 10px Georgia,serif;letter-spacing:1px;white-space:nowrap}
+.site-footer{display:flex;flex-direction:column;align-items:center;gap:7px}
+.site-footer>strong{font-weight:600;letter-spacing:2px}
+.site-footer-credit{color:#a88c5c;font:8px "DM Sans",sans-serif;letter-spacing:1.7px}
+.site-footer-credit b{color:#8b7045;font-weight:700}
+.site-footer>small{color:#aaa49a;font:7px "DM Sans",sans-serif;letter-spacing:1.1px}
+@media(max-width:760px){.creator-credit-card{align-items:flex-start;padding:13px}.creator-signature{display:none}.creator-credit-card h3{font-size:11px}.creator-credit-card p{font-size:8px}.banner-stamp{right:12px;bottom:18px;min-width:112px;font-size:7px}.banner-stamp i{font-size:6px}.brand-lockup small{font-size:7px;letter-spacing:.7px}.site-footer-credit{font-size:7px;letter-spacing:1px}}
