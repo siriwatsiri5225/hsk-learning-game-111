@@ -437,7 +437,7 @@ export default function VocabularyStudio({ reviews, onWordRated }: Props) {
                       <label key={word.id} className={checked ? "vs-word-row selected" : "vs-word-row"}>
                         <input type="checkbox" checked={checked} onChange={() => toggleWord(word.id)}/>
                         <span className="vs-word-hanzi">{word.hanzi}</span>
-                        <span className="vs-word-details"><b>{word.pinyin}</b><span>{word.meaning}</span></span>
+                        <span className="vs-word-details"><b>{word.pinyin}</b><span>{word.meaningLanguage==="en"&&<i className="vs-meaning-language">EN</i>}{word.meaning}</span></span>
                         <span className="vs-word-tags"><i className={`vs-level-badge level-${word.hskLevel}`}>HSK {word.hskLevel}</i><small>{topicName(word.category)}</small><small>{word.partOfSpeech}</small></span>
                         <span className="vs-word-status">{STATUS_LABELS[status] ?? STATUS_LABELS.new}</span>
                       </label>
