@@ -3,6 +3,7 @@ export type GameProgress = {
   todayCount:number; todayDate:string;
 };
 const STORAGE_KEY="hsk-learning-game-progress";
+const LEGACY_ID_MAP:Record<number,number>={1:1146,2:1221,3:1200,4:1204,5:1071,6:1188,7:1013,8:1115,9:1144,10:1241};
 function todayKey():string {
  const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
@@ -14,7 +15,7 @@ export function loadProgress():GameProgress {
   const parsed=JSON.parse(raw) as Partial<GameProgress>; const base=defaults();
   const value:GameProgress={
    ...base,...parsed,
-   learnedIds:Array.isArray(parsed.learnedIds)?[...new Set(parsed.learnedIds.filter((v):v is number=>Number.isInteger(v)&&v>0))]:[],
+   learnedIds:Array.isArray(parsed.learnedIds)?[...new Set(parsed.learnedIds.filter((v):v is number=>Number.isInteger(v)&&v>0).map(id=>LEGACY_ID_MAP[id]??id))]:[],
    exp:Number.isFinite(parsed.exp)?Math.max(0,Number(parsed.exp)):0,
    goal:Number.isFinite(parsed.goal)?Math.max(1,Number(parsed.goal)):7,
    correct:Number.isFinite(parsed.correct)?Math.max(0,Number(parsed.correct)):0,
