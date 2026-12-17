@@ -5,7 +5,8 @@ import { createOptions, shuffle, type QuizOption } from "../utils/quiz";
 type Props = { onComplete?: (correct: number, total: number) => void };
 
 export default function QuizGame({ onComplete }: Props) {
-  const [questions] = useState(() => shuffle(vocabulary).slice(0, Math.min(5, vocabulary.length)));
+  const createQuestionSet = () => shuffle(vocabulary).slice(0, Math.min(5, vocabulary.length));
+  const [questions, setQuestions] = useState(createQuestionSet);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState(0);
@@ -27,7 +28,7 @@ export default function QuizGame({ onComplete }: Props) {
 
   function next() {
     if (index === questions.length - 1) {
-      const finalScore = score + (chosen?.correct ? 0 : 0);
+      const finalScore = score;
       setFinished(true);
       onComplete?.(finalScore, questions.length);
       return;
@@ -37,6 +38,7 @@ export default function QuizGame({ onComplete }: Props) {
   }
 
   function restart() {
+    setQuestions(createQuestionSet());
     setIndex(0);
     setSelected(null);
     setScore(0);
