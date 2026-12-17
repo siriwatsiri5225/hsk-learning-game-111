@@ -14,7 +14,8 @@ export function updateReview(review:WordReview,status:ReviewStatus):WordReview {
  const now=new Date();
  const interval=status==="again"?0:status==="hard"?Math.max(1,Math.ceil(review.interval*1.2)):status==="good"?(review.interval===0?1:Math.round(review.interval*2)):(review.interval===0?2:Math.round(review.interval*3));
  const due=new Date(now);due.setDate(due.getDate()+interval);
- const correctCount=review.correctCount+(status==="again"?0:1);const state=status==="again"?"learning":stateFromHistory(correctCount,interval);\n return{wordId:review.wordId,correctCount,wrongCount:review.wrongCount+(status==="again"?1:0),interval,nextReview:due.toISOString(),lastReviewed:now.toISOString(),state};
+ const correctCount=review.correctCount+(status==="again"?0:1);const state=status==="again"?"learning":stateFromHistory(correctCount,interval);
+ return{wordId:review.wordId,correctCount,wrongCount:review.wrongCount+(status==="again"?1:0),interval,nextReview:due.toISOString(),lastReviewed:now.toISOString(),state};
 }
 export function isDueForReview(review:WordReview,now=Date.now()):boolean{const time=Date.parse(review.nextReview);return Number.isFinite(time)&&time<=now;}
 export function loadReviews():Record<number,WordReview>{
