@@ -175,3 +175,26 @@
 .site-footer-credit b{color:#8b7045;font-weight:700}
 .site-footer>small{color:#aaa49a;font:7px "DM Sans",sans-serif;letter-spacing:1.1px}
 @media(max-width:760px){.creator-credit-card{align-items:flex-start;padding:13px}.creator-signature{display:none}.creator-credit-card h3{font-size:11px}.creator-credit-card p{font-size:8px}.banner-stamp{right:12px;bottom:18px;min-width:112px;font-size:7px}.banner-stamp i{font-size:6px}.brand-lockup small{font-size:7px;letter-spacing:.7px}.site-footer-credit{font-size:7px;letter-spacing:1px}}
+
+/* Relationship network between companions */
+.story-complete-layout{display:grid;gap:14px;max-width:1000px}
+.relationship-network{margin-top:14px;padding:19px}
+.relationship-network-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.relationship-network-heading h3{font-size:16px;color:var(--navy);margin:5px 0 4px}
+.relationship-network-heading p{font-size:9px;line-height:1.7;color:#918d83;margin:0;max-width:560px}
+.relationship-network-count{border:1px solid #e6ddcc;border-radius:20px;padding:6px 10px;font:600 9px "DM Sans",sans-serif;color:#92784e;white-space:nowrap}
+.relationship-network-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.relationship-network-card{display:grid;grid-template-columns:67px minmax(0,1fr) auto;gap:9px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0;background:#fffdf9}
+.relationship-pair-avatars{display:flex;align-items:center;justify-content:center}
+.relationship-pair-avatars .relationship-avatar{width:35px;height:35px;overflow:hidden;border:2px solid #fffdf9;margin-left:-9px}
+.relationship-pair-avatars .relationship-avatar:first-child{margin-left:0}
+.relationship-pair-portrait{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.relationship-network-info{min-width:0}
+.relationship-network-title{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.relationship-network-title b{font-size:10px;color:var(--navy)}
+.relationship-network-title span{font-size:8px;color:#9b7e4e;white-space:nowrap}
+.relationship-network-info p{font-size:8px;line-height:1.6;color:#88857e;margin:4px 0 7px}
+.relationship-network-card>strong{font:600 10px "DM Sans",sans-serif;color:#967b50;white-space:nowrap}
+.relationship-network-note{font-size:8px;color:#9a9489;margin:12px 0 0}
+@media(max-width:760px){.relationship-network{padding:14px}.relationship-network-grid{grid-template-columns:1fr}.relationship-network-card{grid-template-columns:60px minmax(0,1fr) auto;padding:9px}.relationship-pair-avatars .relationship-avatar{width:33px;height:33px}}
+@media(max-width:420px){.relationship-network-heading{align-items:flex-start}.relationship-network-card{grid-template-columns:52px minmax(0,1fr) auto;gap:6px}.relationship-network-title b{font-size:9px}.relationship-network-info p{font-size:7px}}

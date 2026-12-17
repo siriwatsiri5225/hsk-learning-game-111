@@ -7,6 +7,7 @@ type StorySave = {
   sceneIndex: number;
   lineIndex: number;
   relationships: Record<string, number>;
+  characterBonds: Record<CharacterBondId, number>;
   choices: Record<string, string>;
   completed: boolean;
 };
@@ -15,10 +16,71 @@ type Props = { onComplete?: (exp: number) => void };
 
 const STORAGE_KEY = "love-language-academy-story-v1";
 const relationshipIds: StoryCharacterId[] = ["lin", "meiling", "yuqi", "chen", "kai"];
+
+type CompanionId = "lin" | "meiling" | "yuqi" | "chen" | "kai";
+type CharacterBondId =
+  | "lin-meiling" | "lin-yuqi" | "lin-chen" | "lin-kai"
+  | "meiling-yuqi" | "meiling-chen" | "meiling-kai"
+  | "yuqi-chen" | "yuqi-kai" | "chen-kai";
+
+type CharacterBondProfile = {
+  id: CharacterBondId;
+  first: CompanionId;
+  second: CompanionId;
+  initialScore: number;
+  summary: string;
+};
+
+const characterBondProfiles: CharacterBondProfile[] = [
+  { id: "lin-meiling", first: "lin", second: "meiling", initialScore: 6, summary: "เพื่อนร่วมชั้นต่างนิสัยที่คอยช่วยเหลือกัน แม้มีมุมเห็นไม่ตรงกัน" },
+  { id: "lin-yuqi", first: "lin", second: "yuqi", initialScore: 8, summary: "เพื่อนสนิทที่เติมพลังให้กันและคำนึงถึงความรู้สึกของอีกฝ่าย" },
+  { id: "lin-chen", first: "lin", second: "chen", initialScore: 5, summary: "หลินให้พื้นที่กับเฉิน ส่วนเฉินคอยช่วยเหลืออย่างเงียบ ๆ" },
+  { id: "lin-kai", first: "lin", second: "kai", initialScore: 4, summary: "ไคชอบแหย่หลิน แต่ก็พร้อมช่วยเมื่อเธอต้องการ" },
+  { id: "meiling-yuqi", first: "meiling", second: "yuqi", initialScore: 6, summary: "คนหนึ่งสุขุม อีกคนสดใส แต่ทั้งคู่ทำให้งานกลุ่มเดินหน้าได้ดี" },
+  { id: "meiling-chen", first: "meiling", second: "chen", initialScore: 7, summary: "คู่คิดสายเรียนที่ชอบค้นข้อมูลและตรวจสอบรายละเอียด" },
+  { id: "meiling-kai", first: "meiling", second: "kai", initialScore: 3, summary: "คู่กัดที่ชอบประชันไหวพริบและไม่ยอมแพ้กันง่าย ๆ" },
+  { id: "yuqi-chen", first: "yuqi", second: "chen", initialScore: 5, summary: "อวี้ฉีชวนเฉินออกจากโลกเงียบ ๆ ของตัวเองอยู่เสมอ" },
+  { id: "yuqi-kai", first: "yuqi", second: "kai", initialScore: 8, summary: "คู่หูสายกิจกรรมที่ชอบหยอกล้อและสร้างบรรยากาศ" },
+  { id: "chen-kai", first: "chen", second: "kai", initialScore: 4, summary: "เฉินระวังตัว ส่วนไคมีเบาะแสบางอย่างที่ยังไม่เล่าทั้งหมด" },
+];
+
+const defaultCharacterBonds = characterBondProfiles.reduce((result, pair) => {
+  result[pair.id] = pair.initialScore;
+  return result;
+}, {} as Record<CharacterBondId, number>);
+
+const choiceBondChanges: Record<string, Partial<Record<CharacterBondId, number>>> = {
+  "arrival:ask": { "lin-yuqi": 1 },
+  "lin:accept": { "lin-meiling": 1 },
+  "meiling:retry": { "meiling-chen": 1 },
+  "lunch:join": { "lin-yuqi": 1, "yuqi-kai": 1 },
+  "lunch:observe": { "yuqi-kai": 1 },
+  "chen:investigate": { "chen-kai": 1, "meiling-chen": 1 },
+  "kai:banter": { "yuqi-kai": 1 },
+  "orientation-fair:research-map": { "meiling-chen": 1 },
+  "orientation-fair:ask-student": { "meiling-yuqi": 1 },
+  "language-club:speak-stage": { "lin-yuqi": 1 },
+  "language-club:help-backstage": { "lin-yuqi": 1 },
+  "archive-clue:scan-records": { "meiling-chen": 2, "chen-kai": 1 },
+  "archive-clue:photograph-clue": { "lin-chen": 1 },
+  "rainy-evening:walk-together": { "lin-meiling": 1 },
+  "rainy-evening:share-umbrella": { "lin-yuqi": 1 },
+  "system-message:press-kai": { "chen-kai": -1 },
+  "system-message:trust-team": { "yuqi-kai": 1, "chen-kai": 2, "lin-meiling": 1 },
+};
+
+function bondLabel(score: number): string {
+  if (score >= 9) return "ผูกพัน";
+  if (score >= 7) return "สนิท";
+  if (score >= 4) return "เพื่อน";
+  if (score >= 1) return "รู้จักกัน";
+  return "ห่างเหิน";
+}
 const defaults = (): StorySave => ({
   sceneIndex: 0,
   lineIndex: 0,
   relationships: { lin: 0, meiling: 0, yuqi: 0, chen: 0, kai: 0 },
+  characterBonds: { ...defaultCharacterBonds },
   choices: {},
   completed: false,
 });
@@ -40,10 +102,20 @@ function loadStory(): StorySave {
       ? Math.max(0, Math.min(chapterOne.length - 1, Number(parsed.sceneIndex)))
       : 0;
     const lineLimit = chapterOne[sceneIndex].lines.length - 1;
+    const characterBonds = { ...base.characterBonds };
+    if (parsed.characterBonds && typeof parsed.characterBonds === "object") {
+      for (const pair of characterBondProfiles) {
+        const value = parsed.characterBonds[pair.id];
+        characterBonds[pair.id] = typeof value === "number" && Number.isFinite(value)
+          ? Math.max(0, Math.min(10, value))
+          : pair.initialScore;
+      }
+    }
     return {
       sceneIndex,
       lineIndex: Number.isInteger(parsed.lineIndex) ? Math.max(0, Math.min(lineLimit, Number(parsed.lineIndex))) : 0,
       relationships,
+      characterBonds,
       choices: parsed.choices && typeof parsed.choices === "object" ? parsed.choices : {},
       completed: parsed.completed === true,
     };
@@ -75,6 +147,48 @@ export default function StoryPlayer({ onComplete }: Props) {
   const atLastLine = save.lineIndex >= scene.lines.length - 1;
   const choicesVisible = atLastLine && !isTyping && Boolean(scene.choices?.length);
   const progressPercent = save.completed ? 100 : Math.round(((save.sceneIndex + save.lineIndex / scene.lines.length) / chapterOne.length) * 100);
+
+  const bondBoard = (
+    <section className="relationship-network surface-card" aria-label="ความสัมพันธ์ระหว่างตัวละคร">
+      <div className="relationship-network-heading">
+        <div>
+          <div className="section-kicker">FRIENDSHIP DYNAMICS</div>
+          <h3>ความสัมพันธ์ระหว่างเพื่อน</h3>
+          <p>ความสนิทของตัวละครแต่ละคู่เปลี่ยนตามตัวเลือกที่คุณตัดสินใจในเนื้อเรื่อง</p>
+        </div>
+        <span className="relationship-network-count">10 คู่</span>
+      </div>
+      <div className="relationship-network-grid">
+        {characterBondProfiles.map((pair) => {
+          const first = storyCharacters[pair.first];
+          const second = storyCharacters[pair.second];
+          const score = save.characterBonds[pair.id] ?? pair.initialScore;
+          return (
+            <article className="relationship-network-card" key={pair.id}>
+              <div className="relationship-pair-avatars" aria-hidden="true">
+                <div className={"relationship-avatar avatar-" + first.color}>
+                  <AnimePortrait className="relationship-pair-portrait" characterId={pair.first} alt="" />
+                </div>
+                <div className={"relationship-avatar avatar-" + second.color}>
+                  <AnimePortrait className="relationship-pair-portrait" characterId={pair.second} alt="" />
+                </div>
+              </div>
+              <div className="relationship-network-info">
+                <div className="relationship-network-title">
+                  <b>{first.name} × {second.name}</b>
+                  <span>{bondLabel(score)}</span>
+                </div>
+                <p>{pair.summary}</p>
+                <div className="relationship-meter"><i style={{ width: (score * 10) + "%" }} /></div>
+              </div>
+              <strong>{score}/10</strong>
+            </article>
+          );
+        })}
+      </div>
+      <p className="relationship-network-note">ค่าความสัมพันธ์จะถูกบันทึกไว้ในเครื่อง และจะไม่รีเซ็ตเมื่อกลับมาเล่นต่อ</p>
+    </section>
+  );
 
   useEffect(() => {
     try {
@@ -153,11 +267,19 @@ export default function StoryPlayer({ onComplete }: Props) {
     for (const [id, value] of Object.entries(choice.affinity ?? {})) {
       relationships[id] = Math.max(0, Math.min(10, (relationships[id] ?? 0) + (value ?? 0)));
     }
+    const characterBonds = { ...save.characterBonds };
+    const choiceKey = scene.id + ":" + choice.id;
+    const bondChanges = choiceBondChanges[choiceKey] ?? {};
+    for (const [bondId, change] of Object.entries(bondChanges)) {
+      const id = bondId as CharacterBondId;
+      characterBonds[id] = Math.max(0, Math.min(10, (characterBonds[id] ?? 0) + Number(change)));
+    }
     setSave({
       ...save,
       sceneIndex: Math.min(save.sceneIndex + 1, chapterOne.length - 1),
       lineIndex: 0,
       relationships,
+      characterBonds,
       choices: { ...save.choices, [scene.id]: choice.id },
     });
   }
@@ -165,6 +287,7 @@ export default function StoryPlayer({ onComplete }: Props) {
 
   if (save.completed) {
     return (
+      <div className="story-complete-layout">
       <section className="story-complete surface-card">
         <div className="story-complete-mark"><Sparkles size={26} /></div>
         <div className="section-kicker">CHAPTER 01 · COMPLETE</div>
@@ -187,10 +310,13 @@ export default function StoryPlayer({ onComplete }: Props) {
         </div>
         <p className="story-disclaimer">บทสนทนาและเหตุการณ์เป็นเรื่องแต่ง ใช้มหาวิทยาลัยเป็นฉากหลังของเรื่องเล่าเท่านั้น</p>
       </section>
+      {bondBoard}
+      </div>
     );
   }
 
   return (
+    <>
     <div className="story-player-layout">
       <section className={`story-player scene-${scene.background}`}>
         <div className="story-player-top">
@@ -247,5 +373,7 @@ export default function StoryPlayer({ onComplete }: Props) {
         <div className="story-save-note"><Heart size={14} /> บันทึกฉากและความสัมพันธ์อัตโนมัติ</div>
       </aside>
     </div>
+    {bondBoard}
+    </>
   );
 }
