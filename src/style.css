@@ -125,3 +125,34 @@
 .header-coins{display:flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid rgba(212,187,133,.4);border-radius:20px;background:rgba(255,255,255,.08);color:#f1d59b;font:600 11px "DM Sans","Noto Sans Thai",sans-serif;cursor:pointer}
 .header-coins span{margin-left:3px;padding-left:7px;border-left:1px solid rgba(241,213,155,.35);font-size:9px}
 @media(max-width:760px){.practice-hsk-panel{padding:14px}.practice-hsk-heading{display:block}.practice-hsk-pool{display:inline-block;margin-top:9px}.practice-hsk-levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.practice-hsk-controls{align-items:flex-start;flex-direction:column}.header-coins{font-size:9px;padding:5px 6px}.header-coins span{display:none}}
+
+/* Practice: choose a level, then train the exact words you want to remember. */
+.practice-word-picker{margin-top:15px;padding:15px;border:1px solid #e9e1d4;border-radius:12px;background:#fffefa}
+.practice-word-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.practice-word-picker-head>div{display:grid;gap:4px}
+.practice-word-picker-head b{color:#2b3950;font-size:12px}
+.practice-word-picker-head small{color:#8e887d;font-size:10px}
+.practice-word-picker-head>span{padding:6px 9px;border-radius:16px;background:#f4eee2;color:#927648;font-size:9px;white-space:nowrap}
+.practice-word-mode{display:flex;gap:6px;margin-top:12px;padding:4px;border-radius:9px;background:#f2efe8}
+.practice-word-mode button{flex:1;padding:9px 10px;border:1px solid transparent;border-radius:7px;background:transparent;color:#77766f;font:600 10px "Noto Sans Thai",sans-serif;cursor:pointer}
+.practice-word-mode button.active{border-color:#e5dcc9;background:#fffefa;color:#81683e;box-shadow:0 2px 6px #27364b0b}
+.practice-word-search{display:flex;align-items:center;gap:8px;margin-top:12px;padding:9px 11px;border:1px solid #e8e1d5;border-radius:8px;background:white;color:#9a8660}
+.practice-word-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#38465c;font:10px "Noto Sans Thai",sans-serif}
+.practice-word-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.practice-word-actions button{padding:7px 9px;border:1px solid #e4dccf;border-radius:6px;background:#fff;color:#776b57;font-size:9px;cursor:pointer}
+.practice-word-actions button:disabled{opacity:.4;cursor:not-allowed}
+.practice-word-actions span{margin-left:auto;color:#999185;font-size:9px}
+.practice-word-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:330px;overflow:auto;padding-right:3px}
+.practice-word-list label{display:grid;grid-template-columns:15px 46px 48px minmax(0,1fr);align-items:center;gap:7px;min-width:0;padding:8px;border:1px solid #eee8de;border-radius:7px;background:white;cursor:pointer}
+.practice-word-list label.selected{border-color:#c9b17f;background:#fbf6eb}
+.practice-word-list input{width:13px;height:13px;accent-color:#a88a56}
+.practice-word-index{color:#9d8a67;font:8px "DM Sans",sans-serif;white-space:nowrap}
+.practice-word-list>label>b{color:#273650;font:19px "Noto Serif SC",serif}
+.practice-word-list>label>span:last-child{display:grid;gap:3px;min-width:0}
+.practice-word-list strong{overflow:hidden;color:#a08250;font:9px "DM Sans",sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.practice-word-list small{overflow:hidden;color:#77766e;font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.practice-word-more{display:block;width:100%;margin-top:8px;padding:9px;border:1px dashed #d9c9aa;border-radius:7px;background:#faf6ed;color:#8b7248;font-size:9px;cursor:pointer}
+.practice-word-warning,.practice-word-ready{margin:10px 0 0;padding:9px 11px;border-radius:7px;font-size:9px;line-height:1.6}
+.practice-word-warning{background:#fff4e7;color:#9a7042}
+.practice-word-ready{background:#f1f6ef;color:#68816a}
+@media(max-width:760px){.practice-word-list{grid-template-columns:1fr;max-height:300px}.practice-word-picker{padding:11px}.practice-word-picker-head{align-items:flex-start;flex-direction:column}.practice-word-actions span{width:100%;margin-left:0}}
