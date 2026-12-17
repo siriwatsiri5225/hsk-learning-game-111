@@ -4,8 +4,10 @@ import { resolve } from "node:path";
 const root = process.cwd();
 const storyPath = resolve(root, "src/data/story.ts");
 const appPath = resolve(root, "src/App.tsx");
+const playerPath = resolve(root, "src/components/StoryPlayer.tsx");
 const story = readFileSync(storyPath, "utf8");
 const app = readFileSync(appPath, "utf8");
+const player = readFileSync(playerPath, "utf8");
 const errors = [];
 const assert = (condition, message) => { if (!condition) errors.push(message); };
 
@@ -23,7 +25,7 @@ for (const speaker of speakers) {
 for (const character of ["lin", "meiling", "yuqi", "chen", "kai", "protagonist"]) {
   const image = resolve(root, `public/characters/${character}.svg`);
   assert(existsSync(image), `Missing portrait asset: public/characters/${character}.svg`);
-  assert(app.includes(`id:"${character}"`), `Missing character profile in App.tsx: ${character}.`);
+  if (character === "protagonist") {\n    assert(player.includes("characters/\u0024{line.speaker}.svg"), "Protagonist portrait is not used by the StoryPlayer.");\n  } else {\n    assert(app.includes(`id:"${character}"`), `Missing character profile in App.tsx: ${character}.`);\n  }
 }
 
 const chineseLines = [...story.matchAll(/chinese: "([^"]+)"/g)].map((match) => match[1]);
