@@ -99,3 +99,29 @@
 .character-affinity-caption{font-size:8px;color:#a29a8c}
 @media(max-width:760px){.cast-grid-five .cast-art{height:170px}.character-modal{padding:18px}.character-modal-art{height:190px;min-height:190px}}
 @media(prefers-reduced-motion:reduce){.cast-grid-five .cast-portrait{animation:none}.cast-grid-five .cast-card{transition:none}.character-affinity-track i{transition:none}}
+
+/* HSK-scoped practice and visible economy */
+.practice-hsk-panel{margin:18px 0 22px;padding:20px 22px;background:#fffdf8;border:1px solid #e7ddca;border-radius:16px;box-shadow:0 8px 24px rgba(30,42,64,.045)}
+.practice-hsk-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.practice-hsk-heading h2{margin:4px 0 5px;font-size:20px;color:#17253d}
+.practice-hsk-heading p{margin:0;color:#8a8377;font-size:12px}
+.practice-hsk-pool{white-space:nowrap;padding:7px 11px;border-radius:20px;background:#f3eee3;color:#9a7b43;font-size:11px;font-weight:700}
+.practice-hsk-levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:17px}
+.practice-hsk-levels button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border:1px solid #e9e1d4;border-radius:11px;background:#fff;color:#27334a;cursor:pointer;transition:.18s}
+.practice-hsk-levels button b{font-size:13px}.practice-hsk-levels button small{font-size:10px;color:#9b9488}
+.practice-hsk-levels button:hover{border-color:#bd9e62;transform:translateY(-1px)}
+.practice-hsk-levels button.active{border-color:#b18d4d;background:#f8f1df;box-shadow:inset 0 0 0 1px #d6bc87;color:#7c6335}
+.practice-hsk-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding-top:13px;border-top:1px solid #eee8de}
+.practice-hsk-controls label{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:#29364b}
+.practice-hsk-controls select{min-width:104px;padding:8px 10px;border:1px solid #dfd4c1;border-radius:8px;background:white;color:#25334b;font:inherit}
+.practice-hsk-controls>span{font-size:11px;color:#888174}
+.practice-translation-warning,.practice-hsk-note{margin:12px 0 0;padding:10px 12px;border-radius:9px;background:#fff6e6;color:#866b3e;font-size:11px;line-height:1.6}
+.practice-load-error{color:#a43c32;font-size:12px}
+.practice-quiz-loading{padding:32px 20px;border:1px dashed #d7c8ab;border-radius:12px;background:#fffdf8;text-align:center;color:#766b59}
+.quiz-hint-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #eee8de}
+.quiz-hint-row>span{font-size:10px;color:#8e877c}
+.quiz-hint-button{border:1px solid #c9ad76;border-radius:20px;padding:7px 12px;background:#fbf4e5;color:#8a6a32;font-size:11px;font-weight:700;cursor:pointer}
+.quiz-hint-button:disabled{opacity:.45;cursor:not-allowed}
+.header-coins{display:flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid rgba(212,187,133,.4);border-radius:20px;background:rgba(255,255,255,.08);color:#f1d59b;font:600 11px "DM Sans","Noto Sans Thai",sans-serif;cursor:pointer}
+.header-coins span{margin-left:3px;padding-left:7px;border-left:1px solid rgba(241,213,155,.35);font-size:9px}
+@media(max-width:760px){.practice-hsk-panel{padding:14px}.practice-hsk-heading{display:block}.practice-hsk-pool{display:inline-block;margin-top:9px}.practice-hsk-levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.practice-hsk-controls{align-items:flex-start;flex-direction:column}.header-coins{font-size:9px;padding:5px 6px}.header-coins span{display:none}}
