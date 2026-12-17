@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import {
   BookOpen, Check, Coins, Coffee, Flower2, Gift, Glasses,
-  Heart, Music, Package, Shirt, ShoppingBag, Sparkles, Star,
+  Heart, Images, LockKeyhole, Map, Music, Package, Shirt, ShoppingBag, Sparkles, Star, X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import CharacterRoute from "./CharacterRoute";
 import "./AcademyLife.css";
 
 export type AcademyItem = {
@@ -49,6 +50,19 @@ export const academyItems: AcademyItem[] = [
   { id: "gift-musicbox", name: "กล่องดนตรีจิ๋ว", description: "ของขวัญแทนคำขอบคุณ มอบให้ใครก็ได้", price: 45, kind: "gift", icon: Music, bond: 1, label: "ของขวัญพิเศษ" },
 ];
 
+const cgMemories = [
+  { id: "lin-garden", characterId: "lin", title: "กลีบดอกไม้ในสวน", description: "ช่วงบ่ายที่หลินยอมเล่าความทรงจำในวัยเด็กให้ฟัง", location: "CAMPUS GARDEN", required: 3, color: "rose" },
+  { id: "lin-promise", characterId: "lin", title: "คำสัญญาใต้แสงดาว", description: "คำสัญญาที่ทั้งคู่จะกลับมาอ่านหนังสือด้วยกัน", location: "LIBRARY WALKWAY", required: 7, color: "rose" },
+  { id: "meiling-study", characterId: "meiling", title: "คู่แข่งคนสำคัญ", description: "คืนที่เหม่ยหลิงยอมรับว่าการมีคู่แข่งที่ดีทำให้เธอเติบโต", location: "ECONOMICS BUILDING", required: 3, color: "gold" },
+  { id: "meiling-rooftop", characterId: "meiling", title: "คำชมที่ไม่ยอมพูด", description: "ช่วงเวลาที่เธอเผยด้านอ่อนโยนออกมาเพียงเล็กน้อย", location: "ROOFTOP AT DUSK", required: 7, color: "gold" },
+  { id: "yuqi-festival", characterId: "yuqi", title: "เทศกาลอาหาร", description: "วันที่อวี้ฉีพาคุณออกสำรวจร้านโปรดทั่วเมือง", location: "FOOD STREET", required: 3, color: "mint" },
+  { id: "yuqi-lake", characterId: "yuqi", title: "ภาพถ่ายริมทะเลสาบ", description: "รูปถ่ายที่กลายเป็นความทรงจำประจำเทอม", location: "CAMPUS LAKE", required: 7, color: "mint" },
+  { id: "chen-library", characterId: "chen", title: "บันทึกในห้องสมุด", description: "เบาะแสแรกของเรื่องราวที่เฉินกำลังตามหา", location: "OLD LIBRARY", required: 3, color: "blue" },
+  { id: "chen-secret", characterId: "chen", title: "รหัสที่ถูกถอดได้", description: "เฉินยอมแบ่งปันความลับที่เก็บไว้มานาน", location: "ARCHIVE ROOM", required: 7, color: "blue" },
+  { id: "kai-shortcut", characterId: "kai", title: "ทางลับหลังอาคาร", description: "การผจญภัยเล็ก ๆ ที่เริ่มจากคำท้าของไค", location: "WEST CAMPUS", required: 3, color: "violet" },
+  { id: "kai-bridge", characterId: "kai", title: "แสงไฟบนสะพาน", description: "สถานที่พิเศษที่ไคเลือกพาคนสำคัญมาเห็น", location: "RIVERSIDE BRIDGE", required: 7, color: "violet" },
+];
+
 type Props = {
   coins: number;
   ownedCosmeticIds: string[];
@@ -59,9 +73,11 @@ type Props = {
   onPurchase: (item: AcademyItem) => void;
   onEquip: (slot: "outfit" | "accessory", itemId: string | null) => void;
   onGift: (characterId: string, item: AcademyItem, bondAmount: number) => void;
+  onBondChange: (characterId: string, amount: number) => void;
+  onRouteReward: (exp: number, coins: number) => void;
 };
 
-type Tab = "market" | "wardrobe" | "bonds";
+type Tab = "market" | "wardrobe" | "gallery" | "routes" | "bonds";
 type Filter = "all" | "outfit" | "accessory" | "gift";
 
 function bondLabel(score: number) {
@@ -86,9 +102,12 @@ export default function AcademyLife({
   onPurchase,
   onEquip,
   onGift,
+  onBondChange,
+  onRouteReward,
 }: Props) {
   const [tab, setTab] = useState<Tab>("market");
   const [filter, setFilter] = useState<Filter>("all");
+  const [selectedCgId, setSelectedCgId] = useState<string | null>(null);
   const [selectedCharacter, setSelectedCharacter] = useState("lin");
   const owned = useMemo(() => new Set(ownedCosmeticIds), [ownedCosmeticIds]);
   const outfit = getItem(equippedOutfitId, "outfit");
@@ -112,8 +131,10 @@ export default function AcademyLife({
       </section>
 
       <div className="academy-life-tabs" role="tablist" aria-label="เมนูชีวิตมหาวิทยาลัย">
-        <button className={tab === "market" ? "active" : ""} onClick={() => setTab("market")} role="tab" aria-selected={tab === "market"}><ShoppingBag size={16} /> ตลาดนักศึกษา</button>
+        <button className={tab === "market" ? "active" : ""} onClick={() => setTab("market")} role="tab" aria-selected={tab === "market"}><ShoppingBag size={16} /> ตลาด</button>
         <button className={tab === "wardrobe" ? "active" : ""} onClick={() => setTab("wardrobe")} role="tab" aria-selected={tab === "wardrobe"}><Package size={16} /> ตู้เสื้อผ้า</button>
+        <button className={tab === "gallery" ? "active" : ""} onClick={() => setTab("gallery")} role="tab" aria-selected={tab === "gallery"}><Images size={16} /> Gallery</button>
+        <button className={tab === "routes" ? "active" : ""} onClick={() => setTab("routes")} role="tab" aria-selected={tab === "routes"}><Map size={16} /> Routes</button>
         <button className={tab === "bonds" ? "active" : ""} onClick={() => setTab("bonds")} role="tab" aria-selected={tab === "bonds"}><Heart size={16} /> ความสัมพันธ์</button>
       </div>
 
@@ -175,6 +196,37 @@ export default function AcademyLife({
           </div>
         </section>
       )}
+
+      {tab === "gallery" && (
+        <section className="academy-gallery">
+          <div className="academy-life-section-heading"><div><div className="section-kicker">MEMORIES COLLECTION</div><h2>แกลเลอรีความทรงจำ</h2><p>ภาพเหตุการณ์พิเศษจะค่อย ๆ เปิดตามระดับความสัมพันธ์ของแต่ละคน</p></div><span className="academy-item-count">{cgMemories.filter((memory) => (relationships[memory.characterId] ?? 0) >= memory.required).length}/{cgMemories.length} UNLOCKED</span></div>
+          <div className="academy-gallery-grid">
+            {cgMemories.map((memory, index) => {
+              const person = characters.find((entry) => entry.id === memory.characterId)!;
+              const score = relationships[memory.characterId] ?? 0;
+              const unlocked = score >= memory.required;
+              return <button type="button" className={"academy-cg-card cg-" + memory.color + (unlocked ? " unlocked" : " locked")} key={memory.id} disabled={!unlocked} onClick={() => setSelectedCgId(memory.id)}>
+                <div className="academy-cg-art"><div className="academy-cg-glow" /><img src={"/characters/" + memory.characterId + ".svg"} alt={person.name} loading="lazy" /><span className="academy-cg-scene-label">{memory.location}</span>{!unlocked && <span className="academy-cg-lock"><LockKeyhole size={17} /> LOCKED</span>}<span className="academy-cg-number">MEMORY · {String(index + 1).padStart(2,"0")}</span></div>
+                <div className="academy-cg-copy"><small>{person.name} · RELATIONSHIP {memory.required}+</small><b>{memory.title}</b><span>{unlocked ? memory.description : "ต้องมีความสัมพันธ์ " + memory.required + "/10 · ปัจจุบัน " + score + "/10"}</span></div>
+              </button>;
+            })}
+          </div>
+          {selectedCgId && (() => {
+            const memory = cgMemories.find((entry) => entry.id === selectedCgId);
+            if (!memory) return null;
+            const person = characters.find((entry) => entry.id === memory.characterId)!;
+            return <div className="academy-cg-overlay" role="dialog" aria-modal="true" aria-label={memory.title} onClick={() => setSelectedCgId(null)}>
+              <div className={"academy-cg-modal cg-" + memory.color} onClick={(event) => event.stopPropagation()}>
+                <button className="academy-cg-close" onClick={() => setSelectedCgId(null)} aria-label="ปิด"><X size={18} /></button>
+                <div className="academy-cg-modal-art"><div className="academy-cg-glow" /><img src={"/characters/" + memory.characterId + ".svg"} alt={person.name} /></div>
+                <div className="academy-cg-modal-copy"><small>{memory.location} · {person.name}</small><h2>{memory.title}</h2><p>{memory.description}</p><span><Heart size={14} /> ความทรงจำที่ปลดล็อกแล้ว</span></div>
+              </div>
+            </div>;
+          })()}
+        </section>
+      )}
+
+      {tab === "routes" && <CharacterRoute relationships={relationships} onBondChange={onBondChange} onReward={onRouteReward} />}
 
       {tab === "bonds" && (
         <section className="academy-bonds">
