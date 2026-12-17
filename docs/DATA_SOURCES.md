@@ -1,0 +1,18 @@
+# Learning data sources and attribution
+
+## HSK 3.0 Level 1 vocabulary
+
+- **Syllabus basis:** 《HSK 考试大纲》 / Syllabus for the Chinese Proficiency Test, published by the Center for Language Education and Cooperation in November 2025. The current HSK 3.0 global launch was announced for 13 December 2026.
+- **Official exam information:** https://www.chinesetest.cn/
+- **Official HSK 3.0 announcement:** https://old.chinesetest.cn/gonewcontent.do?flag=kdnew&id=51336883
+- **Source transcription used for the initial dataset:** [itsyujay/hsk3-vocabulary](https://github.com/itsyujay/hsk3-vocabulary), file `dist/levels/hsk3_level_1.json`, version 2026.11.7.
+- **Source data license:** CC BY 4.0. The dataset states that its headwords, levels, pinyin, parts of speech and syllabus metadata are transcribed from the 2025 syllabus; its English definitions, sample sentences, example translations and topic tags are original to that dataset.
+- **Attribution:** “HSK 3.0 vocabulary data and examples from itsyujay/hsk3-vocabulary, derived from the November 2025 HSK examination syllabus; licensed CC BY 4.0.” Repository: https://github.com/itsyujay/hsk3-vocabulary
+- **Local transformation:** IDs are namespaced as 1001–1300 to avoid colliding with the earlier prototype's local progress IDs. Chinese headwords, pinyin, example sentences, example pinyin, topic tags and source IDs are retained. Thai glosses are editorial translations for study support. Thai translations for sample sentences are not yet supplied and are intentionally left blank rather than showing an English sentence translation as Thai.
+
+## Accuracy and scope notes
+
+- The current imported file contains 300 HSK 3.0 Level 1 entries.
+- The HSK source's numbered headwords and pinyin are the curriculum reference. Thai glosses should be reviewed against a Thai-Chinese dictionary and by a qualified Chinese-language reviewer before a formal educational release.
+- Generated example translations, additional explanations, stroke-order data, audio licensing, listening items and mock-exam content must each have their own source and QA record.
+- Do not label generated practice tests as official HSK exam papers.
