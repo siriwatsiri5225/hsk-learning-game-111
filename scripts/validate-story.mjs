@@ -47,7 +47,7 @@ for (const [index, text] of chineseLines.entries()) {
 
 assert(story.includes('id: "mystery"'), "Chapter ending mystery scene is missing.");
 assert(story.includes('id: "arrival"'), "Chapter opening scene is missing.");
-assert(app.includes("<StoryPlayer onComplete={handleStoryComplete}/>"), "Story player is not connected to the app.");
+assert(app.includes("<StoryPlayer onComplete={handleStoryComplete} onRelationshipChange={setRelationshipScores}/>"), "Story player is not connected to the app.");
 assert(app.includes("progress.learnedIds.length>=5"), "Story unlock is not tied to retained vocabulary.");
 
 // Keep every character-to-character relationship effect attached to a real story choice.
