@@ -29,7 +29,7 @@ function App(){
  function moveWord(delta:number){const source=filteredWords.length?filteredWords:vocabulary;const at=source.findIndex(item=>item.id===word.id);const next=(at+delta+source.length)%source.length;setWord(source[next].id);}
  function rateWord(status:ReviewStatus){
   setReviews(old=>({...old,[word.id]:updateReview(old[word.id]??createReview(word.id),status)}));
-  if(!learned.has(word.id))setProgress(old=>({...old,learnedIds:[...old.learnedIds,word.id],exp:old.exp+10,todayCount:old.todayCount+1}));
+  if(status!=="again"&&!learned.has(word.id))setProgress(old=>({...old,learnedIds:[...old.learnedIds,word.id],exp:old.exp+10,todayCount:old.todayCount+1}));
   notify(status==="again"?"บันทึกไว้ทบทวนอีกครั้งแล้ว":"บันทึกความคืบหน้าแล้ว");moveWord(1);
  }
  function startReview(){if(!dueWords.length)return;setWord(dueWords[0].id);setPath("hsk");setPage("learn");}
