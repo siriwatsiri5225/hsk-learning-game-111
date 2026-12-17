@@ -37,7 +37,11 @@ export function loadProgress():GameProgress {
    todayListeningCorrect:Number.isFinite(parsed.todayListeningCorrect)?Math.max(0,Number(parsed.todayListeningCorrect)):0,
    todayGrammarCorrect:Number.isFinite(parsed.todayGrammarCorrect)?Math.max(0,Number(parsed.todayGrammarCorrect)):0,
    coins:Number.isFinite(parsed.coins)?Math.max(0,Number(parsed.coins)):0,
-   claimedQuestIds:Array.isArray(parsed.claimedQuestIds)?[...new Set(parsed.claimedQuestIds.filter((id):id is string=>typeof id==="string"))]:[],\n   ownedCosmeticIds:Array.isArray(parsed.ownedCosmeticIds)?[...new Set(parsed.ownedCosmeticIds.filter((id):id is string=>typeof id==="string"))]:[],\n   equippedOutfitId:typeof parsed.equippedOutfitId==="string"?parsed.equippedOutfitId:null,\n   equippedAccessoryId:typeof parsed.equippedAccessoryId==="string"?parsed.equippedAccessoryId:null,\n   giftInventory:parsed.giftInventory&&typeof parsed.giftInventory==="object"&&!Array.isArray(parsed.giftInventory)?Object.fromEntries(Object.entries(parsed.giftInventory).filter((entry):entry is [string,number]=>typeof entry[0]==="string"&&Number.isInteger(entry[1])&&Number(entry[1])>0)):{}
+   claimedQuestIds:Array.isArray(parsed.claimedQuestIds)?[...new Set(parsed.claimedQuestIds.filter((id):id is string=>typeof id==="string"))]:[],
+   ownedCosmeticIds:Array.isArray(parsed.ownedCosmeticIds)?[...new Set(parsed.ownedCosmeticIds.filter((id):id is string=>typeof id==="string"))]:[],
+   equippedOutfitId:typeof parsed.equippedOutfitId==="string"?parsed.equippedOutfitId:null,
+   equippedAccessoryId:typeof parsed.equippedAccessoryId==="string"?parsed.equippedAccessoryId:null,
+   giftInventory:parsed.giftInventory&&typeof parsed.giftInventory==="object"&&!Array.isArray(parsed.giftInventory)?Object.fromEntries(Object.entries(parsed.giftInventory).filter((entry):entry is [string,number]=>typeof entry[0]==="string"&&Number.isInteger(entry[1])&&Number(entry[1])>0)):{}
   };
   if(value.todayDate!==todayKey()){
    value.todayCount=0;
