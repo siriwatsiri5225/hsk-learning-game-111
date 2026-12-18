@@ -192,7 +192,7 @@ export const hsk3GrammarSyllabus: GrammarSyllabusPoint[] =  [
     "id": "H3S032",
     "title": "วลีบุพบท 介宾短语",
     "category": "วลี",
-    "lessonId": "H3-30"
+    "lessonId": "H3-29"
   },
   {
     "id": "H3S033",
