@@ -124,3 +124,5 @@
 - **Runtime behavior:** the writing lesson loads character stroke paths from jsDelivr when a learner opens a character. Internet access is required; stroke-path files are not bundled for offline use in this release.
 - **Learning support:** the lesson shows stroke sequence, individual stroke animations, and a draw-along quiz; it also provides general stroke-order principles, basic stroke-form explanations, memory techniques, and spaced recall suggestions. The app's Thai explanations are original study guidance, not official HSK teaching material.
 - **Accuracy note:** stroke order follows the referenced Hanzi Writer data. Stroke-order conventions can contain character-specific exceptions, so the animation for the selected character takes precedence over general mnemonic rules.
+
+- HSK 6 progress update: entries 4741–4790 now have Thai draft glosses and Thai example-sentence translations (190/1,800). Entries 4791–6400 remain English pending Thai localization.
