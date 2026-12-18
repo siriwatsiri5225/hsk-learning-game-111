@@ -8,6 +8,7 @@ import ts from "typescript";
 const temp = mkdtempSync(join(tmpdir(), "academy-grammar-"));
 const sourcePath = join(process.cwd(), "src/data/grammar.ts");
 const syllabusPath = join(process.cwd(), "src/data/grammarSyllabus.ts");
+const hsk2SyllabusPath = join(process.cwd(), "src/data/grammarSyllabusHsk2.ts");
 try {
   const source = readFileSync(sourcePath, "utf8");
   const compiled = ts.transpileModule(source, {
@@ -27,10 +28,17 @@ try {
   const syllabusCompiledPath = join(temp, "grammarSyllabus.mjs");
   writeFileSync(syllabusCompiledPath, syllabusCompiled, "utf8");
   const { hsk1GrammarSyllabus } = await import(pathToFileURL(syllabusCompiledPath).href);
+  const hsk2SyllabusSource = readFileSync(hsk2SyllabusPath, "utf8");
+  const hsk2SyllabusCompiled = ts.transpileModule(hsk2SyllabusSource, {
+    compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022, strict: true },
+  }).outputText;
+  const hsk2SyllabusCompiledPath = join(temp, "grammarSyllabusHsk2.mjs");
+  writeFileSync(hsk2SyllabusCompiledPath, hsk2SyllabusCompiled, "utf8");
+  const { hsk2GrammarSyllabus } = await import(pathToFileURL(hsk2SyllabusCompiledPath).href);
 
   const levels = [
     { label: "HSK 1", lessons: hsk1Grammar, expectedCount: 70, expectedIds: Array.from({ length: 70 }, (_, i) => "G" + String(i + 1).padStart(2, "0")) },
-    { label: "HSK 2", lessons: hsk2Grammar, expectedCount: 15, expectedIds: Array.from({ length: 15 }, (_, i) => "H2-" + String(i + 1).padStart(2, "0")) },
+    { label: "HSK 2", lessons: hsk2Grammar, expectedCount: 76, expectedIds: Array.from({ length: 76 }, (_, i) => "H2-" + String(i + 1).padStart(2, "0")) },
   ];
   const allIds = new Set();
   for (const level of levels) {
@@ -70,7 +78,18 @@ try {
   }
   assert.deepEqual([...categoryCounts.values()], [2, 25, 7, 7, 20, 5, 4], "HSK 1 syllabus category totals changed unexpectedly.");
   console.log("HSK 1 syllabus: 70 topic points, 7 categories, and lesson links validated.");
-  console.log("Grammar validation passed: 85 structured lessons across HSK 1–2. HSK 3–6 remain explicitly marked as in progress.");
+
+  assert.equal(hsk2GrammarSyllabus.length, 72, "HSK 2 syllabus must contain 72 topic points.");
+  assert.deepEqual(hsk2GrammarSyllabus.map((point) => point.id), Array.from({ length: 72 }, (_, i) => "H2S" + String(i + 1).padStart(3, "0")), "HSK 2 syllabus topic IDs must be complete and ordered.");
+  const hsk2CategoryCounts = new Map();
+  for (const point of hsk2GrammarSyllabus) {
+    assert.ok(point.title && point.category && point.lessonId, "Every HSK 2 syllabus point must have a title, category, and lesson link.");
+    hsk2CategoryCounts.set(point.category, (hsk2CategoryCounts.get(point.category) ?? 0) + 1);
+    assert.ok(hsk2Grammar.some((lesson) => lesson.id === point.lessonId), point.id + " links to a missing HSK 2 lesson: " + point.lessonId);
+  }
+  assert.deepEqual([...hsk2CategoryCounts.values()], [34, 8, 5, 6, 16, 2, 1], "HSK 2 syllabus category totals changed unexpectedly.");
+  console.log("HSK 2 syllabus: 72 topic points, 7 categories, and lesson links validated.");
+  console.log("Grammar validation passed: 146 structured lessons across HSK 1–2. HSK 3–6 remain explicitly marked as in progress.");
 } catch (error) {
   console.error("Grammar validation failed:");
   console.error(error);
