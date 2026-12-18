@@ -18,7 +18,7 @@
 | Practice: handwriting | Implemented · CI build | canvas คัดตามเงาตัวอย่าง; ประเมินตนเอง; ไม่มีการรู้จำลายมือ/ตรวจลำดับขีด |
 | Practice: sentence building | Implemented · CI build | เรียงชิ้นส่วนจากประโยคตัวอย่างจริง; ตรวจคำตอบแบบตรงข้อความ; สถิติแยกทักษะ |
 | Skill analytics | Implemented · CI build | เปรียบเทียบข้อมูลฟัง/ไวยากรณ์/เขียน/สร้างประโยค พร้อมปุ่มไปฝึกทักษะที่อ่อนกว่า |
-| Grammar | Implemented · content expanding | HSK 1: 30 lessons; HSK 2: 15 lessons with four-choice checks and 2+ examples each; HSK 3–6 in progress |
+| Grammar | Implemented · HSK 1 expanded | HSK 1: 70 structured lessons mapped to 70 syllabus rows across 7 collapsible groups; each lesson has 2 examples, pinyin, Thai gloss, and a 4-choice check. HSK 2: 15 starter lessons, not complete coverage; HSK 3–6 in progress |
 | Spaced repetition | Implemented · logic tests | interval, Again, mastery state, due date |
 | Daily/weekly progress | Implemented · logic tests | เป้าหมาย, backlog, rest days, streak |
 | Main story | Implemented · content limited | 17 scenes across two chapters; 12 original scenes plus 5 continuation scenes |
