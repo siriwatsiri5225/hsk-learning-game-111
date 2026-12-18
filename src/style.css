@@ -229,3 +229,31 @@
 
 /* Lazy page loading placeholder */
 .component-loading{min-height:34vh;display:grid;place-items:center;color:#9a8968;font-size:11px;letter-spacing:.2px}
+
+/* Handwriting practice workspace */
+.writing-practice-wrap{margin-top:16px}
+.writing-practice-card{padding:18px}
+.writing-practice-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:13px}
+.writing-practice-heading h2{margin:4px 0;color:var(--navy);font-size:17px}
+.writing-practice-heading p{margin:4px 0 0;color:#8e897f;font-size:9px;line-height:1.7}
+.writing-practice-word{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fbf8f1}
+.writing-practice-word-hanzi{font:40px "Noto Serif SC",serif;color:#24344c}
+.writing-practice-word-copy{display:grid;gap:3px;min-width:0}
+.writing-practice-word-copy b{font-size:13px;color:var(--navy)}
+.writing-practice-word-copy span{font-size:10px;color:#8c7857}
+.writing-practice-word-copy small{font-size:9px;color:#88847b;line-height:1.6}
+.writing-practice-count{margin-left:auto;color:#9a8055;font:600 10px "DM Sans",sans-serif;white-space:nowrap}
+.writing-practice-canvas{display:block;width:100%;height:clamp(250px,52vw,390px);margin:13px auto 10px;border:1px solid #ded5c3;border-radius:10px;background:#fffdf8;touch-action:none;cursor:crosshair}
+.writing-practice-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.writing-practice-actions button,.writing-practice-rating button{border:1px solid #e4ddcf;border-radius:7px;background:#fff;color:#665e50;padding:9px 12px;font-size:9px}
+.writing-practice-rating{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+.writing-practice-rating button:first-child{background:#f7f2e8;border-color:#d7c7a5;color:#806b47}
+.writing-practice-rating button:last-child{background:#f8efed;border-color:#e4cbc5;color:#985d54}
+.writing-practice-note{margin:11px 0 0;color:#968e80;font-size:8px;line-height:1.7}
+.writing-insight{margin-top:14px}
+.writing-insight p{font-size:10px;line-height:1.9;color:#7d7a72;margin:7px 0 0}
+.writing-insight p b{color:#95764b}
+.writing-insight-stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.writing-insight-stats span{padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fffdfa;color:#898277;font-size:8px}
+.writing-insight-stats b{color:#856e49;font:700 11px "DM Sans",sans-serif;margin-left:5px}
+@media(max-width:520px){.writing-practice-card{padding:13px}.writing-practice-heading{flex-direction:column}.writing-practice-word-hanzi{font-size:34px}.writing-practice-rating{display:grid;grid-template-columns:1fr 1fr}.writing-practice-rating button{padding:10px 6px}}

@@ -86,6 +86,8 @@ try {
     backlogIds: [2, 2, 12],
     todayReviewedIds: [3, 3, 13],
     weekReviewedIds: [4, 4, 14],
+    writingPracticedIds: [5, 5, 15],
+    writingNeedsPracticeIds: [6, 6, 16],
     todayDate: today,
     weekKey: storage.getWeekKey(now),
   };
@@ -96,6 +98,10 @@ try {
     assert.deepEqual(migrated.backlogIds, [1221, 12]);
     assert.deepEqual(migrated.todayReviewedIds, [1200, 13]);
     assert.deepEqual(migrated.weekReviewedIds, [1204, 14]);
+    assert.deepEqual(migrated.writingPracticedIds, [1071, 15]);
+    assert.deepEqual(migrated.writingNeedsPracticeIds, [1188, 16]);
+    assert.equal(migrated.writingAttempts, 0);
+    assert.equal(migrated.writingRecognized, 0);
   } finally {
     if (backupWindow === undefined) delete globalThis.window;
     else globalThis.window = backupWindow;

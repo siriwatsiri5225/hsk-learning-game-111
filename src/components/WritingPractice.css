@@ -1,0 +1,9 @@
+/* Handwriting canvas controls */
+.writing-practice-card{display:grid;gap:10px}
+.writing-practice-actions button{display:inline-flex;align-items:center;gap:6px}
+.writing-practice-actions button:disabled{opacity:.45;cursor:not-allowed}
+.writing-practice-canvas{user-select:none;-webkit-user-select:none}
+.writing-practice-rating{display:flex;align-items:stretch}
+.writing-practice-rating button{flex:1;min-height:42px;font-weight:600}
+.writing-practice-note[role="status"]{color:#63806a}
+@media(prefers-reduced-motion:reduce){.writing-practice-card *{scroll-behavior:auto}}
