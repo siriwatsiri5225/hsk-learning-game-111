@@ -17,6 +17,7 @@ export default function WritingPractice({ words, onRate }: Props) {
   const [activeStroke, setActiveStroke] = useState<Stroke | null>(null);
   const [completed, setCompleted] = useState<number[]>([]);
   const [lastResult, setLastResult] = useState("");
+  const [resizeRevision, setResizeRevision] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const currentWord = words[position % Math.max(words.length, 1)];
 
@@ -27,6 +28,12 @@ export default function WritingPractice({ words, onRate }: Props) {
     setCompleted([]);
     setLastResult("");
   }, [words]);
+
+  useEffect(() => {
+    const onResize = () => setResizeRevision((value) => value + 1);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -85,7 +92,7 @@ export default function WritingPractice({ words, onRate }: Props) {
     };
     strokes.forEach(drawStroke);
     if (activeStroke) drawStroke(activeStroke);
-  }, [currentWord, strokes, activeStroke]);
+  }, [currentWord, strokes, activeStroke, resizeRevision]);
 
   function pointFromEvent(event: PointerEvent<HTMLCanvasElement>): Point {
     const rect = event.currentTarget.getBoundingClientRect();

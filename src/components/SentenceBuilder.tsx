@@ -97,7 +97,7 @@ export default function SentenceBuilder({ words, dictionary, onComplete }: Props
         <div className="sentence-result-score">{score}<span> / {questionTotal}</span></div>
         <h2>จบแบบฝึกสร้างประโยคแล้ว</h2>
         <p>คะแนนนี้ถูกบันทึกแยกจากการจำคำศัพท์และการฟัง</p>
-        <button type="button" onClick={() => { setQuestionIndex(0); setScore(0); setFinished(false); setResultSent(false); }}>
+        <button type="button" onClick={() => { setQuestionIndex(0); setPieces(shuffleSentenceTokens(puzzles[0]?.answer ?? [])); setSelected([]); setChecked(false); setIsCorrect(false); setScore(0); setFinished(false); setResultSent(false); }}>
           <RotateCcw size={15}/> ฝึกชุดเดิมอีกครั้ง
         </button>
       </section>
