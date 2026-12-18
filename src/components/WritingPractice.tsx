@@ -108,6 +108,9 @@ export default function WritingPractice({ words, onRate }: Props) {
 
     loadHanziWriter().then(async (api) => {
       if (!active || !targetRef.current) return;
+      const data = await api.loadCharacterData(currentCharacter);
+      if (!active || !targetRef.current) return;
+      setStrokeCount(data.strokes.length);
       const writer = api.create(targetRef.current, currentCharacter, {
         width: 260,
         height: 260,
@@ -125,13 +128,8 @@ export default function WritingPractice({ words, onRate }: Props) {
       });
       writerRef.current = writer;
       setLibraryStatus("ready");
-      try {
-        const data = await api.loadCharacterData(currentCharacter);
-        if (active) setStrokeCount(data.strokes.length);
-      } catch {
-        if (active) setFeedback("โหลดข้อมูลลำดับขีดของตัวนี้ไม่สำเร็จ ลองตรวจการเชื่อมต่ออินเทอร์เน็ต");
-      }
-      if (active && isQuiz) {
+      if (isQuiz) {
+        setFeedback("เริ่มลากขีดแรกบนพื้นที่ด้านซ้าย");
         writer.quiz({
           onCorrectStroke: () => {
             if (!active) return;
