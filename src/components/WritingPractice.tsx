@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, Check, ChevronLeft, ChevronRight, Eye, EyeOff, Lightbulb, LoaderCircle, RotateCcw, SkipForward, Sparkles, Volume2 } from "lucide-react";
+import { BookOpen, Check, ChevronLeft, ChevronRight, Eye, EyeOff, Lightbulb, LoaderCircle, RotateCcw, SkipForward, Sparkles } from "lucide-react";
 import type { Vocabulary } from "../data/vocabulary";
 import type { ReviewStatus } from "../utils/review";
 import "./WritingPractice.css";
@@ -168,7 +168,6 @@ export default function WritingPractice({ words, onRate }: Props) {
     setCharacterIndex(0);
     setIsQuiz(false);
     setCompletedCharacters([]);
-    setReviewNote("");
   }
   function nextWord() {
     setPosition((value) => value + 1);
