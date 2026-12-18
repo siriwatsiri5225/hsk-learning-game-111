@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, CircleHelp, RotateCcw, Sparkles } from "lucide-react";
 import { hsk1Grammar, hsk2Grammar, type GrammarLesson } from "../data/grammar";
+import { hsk1GrammarSyllabus, type GrammarSyllabusPoint } from "../data/grammarSyllabus";
+import "./GrammarSyllabus.css";
 
 type Mode = "library" | "quiz" | "result";
 type AvailableLevel = 1 | 2;
@@ -19,6 +21,15 @@ const levelCards = [
   { level: 5, title: "กำลังจัดทำ", available: false },
   { level: 6, title: "กำลังจัดทำ", available: false },
 ] as const;
+
+const hsk1SyllabusGroups: { category: string; points: GrammarSyllabusPoint[] }[] = Array.from(
+  hsk1GrammarSyllabus.reduce((groups, point) => {
+    const group = groups.get(point.category) ?? [];
+    group.push(point);
+    groups.set(point.category, group);
+    return groups;
+  }, new Map<string, GrammarSyllabusPoint[]>()).entries(),
+).map(([category, points]) => ({ category, points }));
 
 function shuffle<T>(items: T[]): T[] {
   const output = [...items];
@@ -88,6 +99,13 @@ export default function GrammarStudy({ onComplete }: Props) {
 
   function retakeQuiz() {
     startQuiz();
+  }
+
+  function openSyllabusLesson(lessonId: string) {
+    setLevel(1);
+    setCategory("ทั้งหมด");
+    setExpandedId(lessonId);
+    setMode("library");
   }
 
   if (mode === "result") {
@@ -173,6 +191,31 @@ export default function GrammarStudy({ onComplete }: Props) {
         ))}
       </div>
 
+      {level === 1 && (
+        <section className="grammar-syllabus-panel" aria-label="แผนผังไวยากรณ์ HSK 1">
+          <div className="grammar-syllabus-heading">
+            <div><b>แผนผังหัวข้อ HSK 1</b><small>เลือกหัวข้อเพื่อเปิดบทเรียนได้ทันที</small></div>
+            <span>70 จุด · 7 หมวด</span>
+          </div>
+          <div className="grammar-syllabus-groups">
+            {hsk1SyllabusGroups.map((group, index) => (
+              <details className="grammar-syllabus-group" key={group.category} open={index === 0}>
+                <summary><b>{group.category}</b><span>{group.points.length} หัวข้อ</span></summary>
+                <div className="grammar-syllabus-points">
+                  {group.points.map((point) => (
+                    <button key={point.id} type="button" onClick={() => openSyllabusLesson(point.lessonId)}>
+                      <span className="grammar-syllabus-number">{point.id.slice(1)}</span>
+                      <span className="grammar-syllabus-title">{point.title}</span>
+                      <small>เปิดบทเรียน <ArrowRight size={12}/></small>
+                    </button>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
       <div className="grammar-level-summary">
         <strong>HSK {level} · {activeLessons.length} บทเรียน</strong>
         <span>{level === 1 ? "พื้นฐานการสร้างประโยค คำถาม คำช่วย จำนวน และตำแหน่ง" : "การเปรียบเทียบ ส่วนเสริมกริยา การเชื่อมเหตุผล และลำดับเหตุการณ์"}</span>
@@ -216,7 +259,7 @@ export default function GrammarStudy({ onComplete }: Props) {
         })}
       </div>
 
-      <div className="grammar-scope-note">เนื้อหานี้เป็นบทเรียนสรุปเพื่อการฝึก ไม่ใช่การอ้างว่าเป็นรายการไวยากรณ์ทางการฉบับครบทุกหัวข้อ HSK 1–6 · ระดับ HSK 3–6 ยังอยู่ระหว่างจัดทำ</div>
+      <div className="grammar-scope-note">HSK 1 มีบทเรียนเชื่อมกับรายการหัวข้อ 70 จุด · HSK 2 มีบทเรียนเริ่มต้น 15 บท (ยังไม่ครบหลักสูตร) · HSK 3–6 กำลังจัดทำ คำอธิบายและตัวอย่างภาษาไทยเป็นเนื้อหาช่วยเรียนที่เรียบเรียงขึ้น ไม่ใช่คำแปลทางการ</div>
       <button className="grammar-back-top" onClick={() => { setCategory("ทั้งหมด"); setExpandedId(level === 1 ? "G01" : "H2-01"); }}><ArrowLeft size={13}/> กลับหัวข้อแรก</button>
     </section>
   );
