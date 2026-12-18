@@ -4,6 +4,7 @@ import { chapterOne, storyCharacters, type StoryCharacterId, type StoryChoice } 
 import AnimePortrait from "./AnimePortrait";
 
 type StorySave = {
+  contentVersion: number;
   sceneIndex: number;
   lineIndex: number;
   relationships: Record<string, number>;
@@ -77,6 +78,7 @@ function bondLabel(score: number): string {
   return "ห่างเหิน";
 }
 const defaults = (): StorySave => ({
+  contentVersion: 2,
   sceneIndex: 0,
   lineIndex: 0,
   relationships: { lin: 0, meiling: 0, yuqi: 0, chen: 0, kai: 0 },
@@ -98,9 +100,13 @@ function loadStory(): StorySave {
         relationships[id] = Number.isFinite(value) ? Math.max(0, Math.min(10, Number(value))) : 0;
       }
     }
-    const sceneIndex = Number.isInteger(parsed.sceneIndex)
-      ? Math.max(0, Math.min(chapterOne.length - 1, Number(parsed.sceneIndex)))
-      : 0;
+    const migratedCompletedChapterOne = parsed.completed === true && parsed.contentVersion !== 2;
+    const previousChapterEnd = chapterOne.findIndex((scene) => scene.id === "system-message");
+    const sceneIndex = migratedCompletedChapterOne
+      ? Math.max(0, previousChapterEnd)
+      : Number.isInteger(parsed.sceneIndex)
+        ? Math.max(0, Math.min(chapterOne.length - 1, Number(parsed.sceneIndex)))
+        : 0;
     const lineLimit = chapterOne[sceneIndex].lines.length - 1;
     const characterBonds = { ...base.characterBonds };
     if (parsed.characterBonds && typeof parsed.characterBonds === "object") {
@@ -112,12 +118,13 @@ function loadStory(): StorySave {
       }
     }
     return {
+      contentVersion: 2,
       sceneIndex,
-      lineIndex: Number.isInteger(parsed.lineIndex) ? Math.max(0, Math.min(lineLimit, Number(parsed.lineIndex))) : 0,
+      lineIndex: migratedCompletedChapterOne ? lineLimit : Number.isInteger(parsed.lineIndex) ? Math.max(0, Math.min(lineLimit, Number(parsed.lineIndex))) : 0,
       relationships,
       characterBonds,
       choices: parsed.choices && typeof parsed.choices === "object" ? parsed.choices : {},
-      completed: parsed.completed === true,
+      completed: parsed.completed === true && !migratedCompletedChapterOne,
     };
   } catch {
     return defaults();
@@ -291,9 +298,9 @@ export default function StoryPlayer({ onComplete, onRelationshipChange }: Props)
       <div className="story-complete-layout">
       <section className="story-complete surface-card">
         <div className="story-complete-mark"><Sparkles size={26} /></div>
-        <div className="section-kicker">CHAPTER 01 · COMPLETE</div>
-        <h2>วันแรกที่ไม่เหมือนเดิม</h2>
-        <p>วันแรกยังเต็มไปด้วยคำถาม แต่ตอนนี้คุณไม่ได้อยู่ตัวคนเดียวอีกต่อไป ความสัมพันธ์ที่เริ่มต้นวันนี้อาจเปลี่ยนวันธรรมดาในรั้วมหาวิทยาลัยไปตลอด</p>
+        <div className="section-kicker">CHAPTERS 01–02 · COMPLETE</div>
+        <h2>หน้าถัดไปยังรอให้คุณเปิด</h2>
+        <p>จากวันที่แทบอ่านป้ายไม่ออก สู่วันที่คุณกล้าพูด กล้าทำงานร่วมกับเพื่อน และกล้าเผชิญหน้ากับปริศนาที่รออยู่ ความสัมพันธ์และภาษาจีนของคุณเติบโตไปพร้อมกัน</p>
         <div className="story-reward"><span>CHAPTER CLEAR REWARD</span><strong>+100 EXP</strong></div>
         <div className="relationship-heading"><Heart size={15} /> ความสัมพันธ์ที่เริ่มต้น</div>
         <div className="relationship-grid">

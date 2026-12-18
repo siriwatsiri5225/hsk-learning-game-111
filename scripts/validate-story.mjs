@@ -11,7 +11,7 @@ const player = readFileSync(playerPath, "utf8");
 const errors = [];
 const assert = (condition, message) => { if (!condition) errors.push(message); };
 
-const expectedScenes = ["arrival", "lin", "meiling", "lunch", "chen", "kai", "mystery", "orientation-fair", "language-club", "archive-clue", "rainy-evening", "system-message"];
+const expectedScenes = ["arrival", "lin", "meiling", "lunch", "chen", "kai", "mystery", "orientation-fair", "language-club", "archive-clue", "rainy-evening", "system-message", "study-group", "festival-committee", "hidden-archive", "festival-stage", "next-page"];
 const sceneIds = [...story.matchAll(/^    id: "([^"]+)",$/gm)].map((match) => match[1]);
 assert(JSON.stringify(sceneIds) === JSON.stringify(expectedScenes),
   `Story scenes are missing, duplicated, or out of order: ${sceneIds.join(", ")}.`);

@@ -222,5 +222,90 @@ export const chapterOne: StoryScene[] = [
       { id: "press-kai", label: "ถามไคให้ชัดว่าใครเป็นคนส่งข้อความ", reaction: "ไคยอมรับว่าเขาเคยเห็นชื่อผู้ส่ง แต่ขอเวลาอีกหน่อยก่อนจะเปิดเผย", affinity: { kai: 2 } },
       { id: "trust-team", label: "บอกว่าจะหาคำตอบร่วมกับทุกคน", reaction: "ไคยิ้มจาง ๆ เหมือนรอให้คุณพูดประโยคนี้อยู่แล้ว และนี่อาจเป็นจุดเริ่มต้นของเรื่องที่ใหญ่กว่า", affinity: { kai: 1, lin: 1, chen: 1 } }
     ]
+  },
+  {
+    id: "study-group",
+    title: "กลุ่มเรียนที่ไม่ได้นัดหมาย",
+    location: "ห้องเรียนรวม · 09:10 น. · วันที่หก",
+    background: "classroom",
+    lines: [
+      { speaker: "narrator", text: "เช้าวันถัดมา อาจารย์ประกาศให้จับกลุ่มทำรายงาน เหม่ยหลิงเปิดสมุดจดทันที ส่วนเฉินกำลังมองหาข้อมูลจากแท็บเล็ต" },
+      { speaker: "meiling", text: "我们一起完成这个项目吧。", chinese: "我们一起完成这个项目吧。", pinyin: "Wǒmen yìqǐ wánchéng zhège xiàngmù ba.", translation: "พวกเรามาทำโครงการนี้ให้เสร็จด้วยกันเถอะ" },
+      { speaker: "chen", text: "我负责整理资料。", chinese: "我负责整理资料。", pinyin: "Wǒ fùzé zhěnglǐ zīliào.", translation: "ฉันรับหน้าที่จัดเรียงข้อมูล" },
+      { speaker: "protagonist", text: "ฉันยังไม่คล่องเรื่องอ่านเอกสาร แต่คราวนี้อยากลองรับผิดชอบงานสักส่วนด้วยตัวเอง" },
+      { speaker: "meiling", text: "别担心，我会帮你。", chinese: "别担心，我会帮你。", pinyin: "Bié dānxīn, wǒ huì bāng nǐ.", translation: "ไม่ต้องกังวล ฉันจะช่วยนายเอง" }
+    ],
+    choices: [
+      { id: "share-task", label: "ขอรับหน้าที่สรุปข้อมูล แล้วให้เหม่ยหลิงช่วยตรวจ", reaction: "เหม่ยหลิงเห็นว่าคุณกล้ารับผิดชอบมากขึ้น ส่วนเฉินเริ่มส่งเอกสารให้คุณอ่าน", affinity: { meiling: 2, chen: 1 } },
+      { id: "ask-kai", label: "ชวนไคมาช่วยทำสื่อนำเสนอด้วย", reaction: "ไครับคำชวนอย่างรวดเร็ว แต่เฉินเตือนว่าอย่าลืมตรวจแหล่งข้อมูลให้ดี", affinity: { kai: 1, chen: 1 } }
+    ]
+  },
+  {
+    id: "festival-committee",
+    title: "งานเทศกาลของมหาวิทยาลัย",
+    location: "ลานกิจกรรม · 15:20 น. · วันที่เจ็ด",
+    background: "orientation",
+    lines: [
+      { speaker: "narrator", text: "อวี้ฉีชวนทุกคนมาช่วยจัดบูธแลกเปลี่ยนวัฒนธรรม เธอยื่นกระดาษรายชื่อกิจกรรมให้คุณเลือก" },
+      { speaker: "yuqi", text: "你想参加哪个活动？", chinese: "你想参加哪个活动？", pinyin: "Nǐ xiǎng cānjiā nǎge huódòng?", translation: "เธออยากเข้าร่วมกิจกรรมไหน?" },
+      { speaker: "protagonist", text: "我想先看看。", chinese: "我想先看看。", pinyin: "Wǒ xiǎng xiān kànkan.", translation: "ฉันอยากดูก่อน" },
+      { speaker: "lin", text: "ไม่ต้องรีบเลือกก็ได้นะ เราลองเดินดูแต่ละบูธด้วยกันก่อนก็ได้" },
+      { speaker: "yuqi", text: "我们可以一起准备。", chinese: "我们可以一起准备。", pinyin: "Wǒmen kěyǐ yìqǐ zhǔnbèi.", translation: "พวกเราช่วยกันเตรียมงานได้นะ" }
+    ],
+    choices: [
+      { id: "lead-poster", label: "ช่วยอวี้ฉีออกแบบป้ายและชวนเพื่อนมาร่วมงาน", reaction: "อวี้ฉีดีใจที่คุณเริ่มเข้าหาคนอื่นเอง เธอชวนคุณเป็นคนต้อนรับแขกที่บูธ", affinity: { yuqi: 2, meiling: 1 } },
+      { id: "quiet-support", label: "ช่วยหลินจัดของและเตรียมคำอธิบายภาษาไทย", reaction: "หลินรู้สึกสบายใจที่ได้ทำงานคู่กับคุณ และเริ่มกล้าพูดกับคนอื่นมากขึ้น", affinity: { lin: 2, yuqi: 1 } }
+    ]
+  },
+  {
+    id: "hidden-archive",
+    title: "ภาพถ่ายจากแฟ้มเก่า",
+    location: "ห้องสมุด · 18:30 น. · วันที่เจ็ด",
+    background: "library",
+    lines: [
+      { speaker: "narrator", text: "หลังเก็บอุปกรณ์งานเทศกาล เฉินส่งข้อความให้คุณกลับมาที่ห้องสมุด เขาพบภาพถ่ายเก่าอยู่ในแฟ้มที่ไม่มีหมายเลขหมวด" },
+      { speaker: "chen", text: "这张照片是谁的？", chinese: "这张照片是谁的？", pinyin: "Zhè zhāng zhàopiàn shì shéi de?", translation: "ภาพถ่ายใบนี้เป็นของใคร?" },
+      { speaker: "protagonist", text: "ด้านหลังภาพมีตราสัญลักษณ์เดียวกับที่อยู่บนปกหนังสือปริศนา" },
+      { speaker: "kai", text: "我以前见过这个标记。", chinese: "我以前见过这个标记。", pinyin: "Wǒ yǐqián jiànguo zhège biāojì.", translation: "ฉันเคยเห็นสัญลักษณ์นี้มาก่อน" },
+      { speaker: "chen", text: "先把它记下来。", chinese: "先把它记下来。", pinyin: "Xiān bǎ tā jì xiàlái.", translation: "จดบันทึกมันไว้ก่อน" }
+    ],
+    choices: [
+      { id: "trust-chen", label: "ให้เฉินเก็บภาพไว้ตรวจสอบในห้องสมุด", reaction: "เฉินรับหน้าที่เก็บหลักฐานอย่างระมัดระวัง และยอมเล่าเรื่องที่เขารู้มากขึ้น", affinity: { chen: 2, kai: 1 } },
+      { id: "compare-clues", label: "ชวนไคเปรียบเทียบสัญลักษณ์กับหนังสือปริศนา", reaction: "ไคพบรายละเอียดเล็ก ๆ ที่เชื่อมกับข้อความทุนการศึกษา แต่เฉินขอให้ตรวจสอบซ้ำ", affinity: { kai: 2, chen: 1 } }
+    ]
+  },
+  {
+    id: "festival-stage",
+    title: "ก้าวขึ้นไปบนเวที",
+    location: "ลานกิจกรรม · 19:00 น. · วันที่แปด",
+    background: "cafeteria",
+    lines: [
+      { speaker: "narrator", text: "เมื่อถึงเวลาจริง ผู้คนเริ่มรวมตัวกันหน้าเวที อวี้ฉีส่งไมโครโฟนให้คุณ หลินยืนอยู่แถวหน้า ส่วนเหม่ยหลิงยกนิ้วให้กำลังใจ" },
+      { speaker: "yuqi", text: "大家准备好了吗？", chinese: "大家准备好了吗？", pinyin: "Dàjiā zhǔnbèi hǎo le ma?", translation: "ทุกคนพร้อมหรือยัง?" },
+      { speaker: "protagonist", text: "我有一点紧张，但是我想试试。", chinese: "我有一点紧张，但是我想试试。", pinyin: "Wǒ yǒu yìdiǎn jǐnzhāng, dànshì wǒ xiǎng shìshi.", translation: "ฉันตื่นเต้นนิดหน่อย แต่ก็อยากลองดู" },
+      { speaker: "lin", text: "เธอไม่จำเป็นต้องพูดสมบูรณ์แบบ แค่เป็นตัวเองก็พอแล้ว" },
+      { speaker: "narrator", text: "คุณเริ่มแนะนำตัวเป็นภาษาจีน แม้จะมีคำที่ต้องหยุดคิด แต่ครั้งนี้คุณไม่หลบสายตาผู้ฟัง" }
+    ],
+    choices: [
+      { id: "speak-on-stage", label: "พูดต่อจนจบ แม้จะต้องหยุดคิดเป็นบางช่วง", reaction: "เสียงปรบมือดังขึ้น คุณภูมิใจที่กล้าสื่อสารด้วยภาษาที่กำลังเรียนรู้", affinity: { yuqi: 2, lin: 1 } },
+      { id: "invite-friend", label: "ชวนหลินขึ้นมาช่วยพูดประโยคสุดท้าย", reaction: "หลินเขินเล็กน้อยแต่ยอมขึ้นเวที และทั้งคู่จบบทพูดพร้อมกัน", affinity: { lin: 2, yuqi: 1 } }
+    ]
+  },
+  {
+    id: "next-page",
+    title: "หน้าถัดไปของปริศนา",
+    location: "หอพัก · 23:05 น. · วันที่แปด",
+    background: "mystery",
+    lines: [
+      { speaker: "narrator", text: "หลังจบงานเทศกาล ทุกคนกลับไปพักผ่อน คุณเปิดหนังสือปริศนาอีกครั้ง หน้ากระดาษที่เคยว่างเปล่ากลับมีข้อความเพิ่มขึ้น" },
+      { speaker: "narrator", text: "ข้อความนั้นไม่ได้บอกชื่อผู้ส่ง แต่เขียนเป็นประโยคจีนที่คุณเริ่มอ่านเข้าใจได้ด้วยตัวเอง" },
+      { speaker: "protagonist", text: "你已经能读懂更多中文了。", chinese: "你已经能读懂更多中文了。", pinyin: "Nǐ yǐjīng néng dú dǒng gèng duō Zhōngwén le.", translation: "ตอนนี้คุณอ่านภาษาจีนได้เข้าใจมากขึ้นแล้ว" },
+      { speaker: "kai", text: "真正的答案还在下一页。", chinese: "真正的答案还在下一页。", pinyin: "Zhēnzhèng de dá'àn hái zài xià yí yè.", translation: "คำตอบที่แท้จริงยังอยู่ในหน้าถัดไป" },
+      { speaker: "narrator", text: "คุณยังไม่รู้ว่าใครเป็นคนเขียน แต่ครั้งนี้คุณตัดสินใจว่าจะไม่หนีจากคำถามอีกแล้ว" }
+    ],
+    choices: [
+      { id: "read-message", label: "อ่านข้อความซ้ำและบันทึกคำที่ยังไม่เข้าใจ", reaction: "คุณเลือกใช้สิ่งที่เรียนมาเป็นกุญแจไขปริศนา เฉินและไคเห็นพ้องว่าจะช่วยกันค้นต่อ", affinity: { chen: 1, kai: 2 } },
+      { id: "show-everyone", label: "เรียกทุกคนมาดูข้อความและวางแผนร่วมกัน", reaction: "เพื่อนทุกคนรับรู้ความจริงบางส่วน และสัญญาว่าจะไม่ปล่อยให้คุณค้นหาอยู่คนเดียว", affinity: { lin: 1, meiling: 1, yuqi: 1, chen: 1, kai: 1 } }
+    ]
   }
 ];
