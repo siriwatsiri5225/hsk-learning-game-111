@@ -56,6 +56,6 @@ for (const [level,expectedCount] of expectedEnglishPending) {
   console.log(`HSK ${level} English pending Thai localization: ${actual}/${expected.get(level)}`);
 }
 const englishPendingTotal = [...englishPendingCounts.values()].reduce((sum,count)=>sum+count,0);
-if (englishPendingTotal !== 2915) throw new Error(`Expected 2,915 English-pending entries across HSK 5–6, found ${englishPendingTotal}`);
+if (englishPendingTotal !== 2870) throw new Error(`Expected 2,870 English-pending entries across HSK 5–6, found ${englishPendingTotal}`);
 console.log(`HSK 5–6 English pending Thai localization: ${englishPendingTotal} entries`);
 console.log("HSK 1–6 expansion data checks passed.");
