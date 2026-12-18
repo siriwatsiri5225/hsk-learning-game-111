@@ -224,9 +224,9 @@ export const hsk5Grammar: GrammarLesson[] = [
         "meaning": "คิดไปคิดมา วิธีนี้ก็ยังดีที่สุด"
       },
       {
-        "chinese": "别说什么说什么的，先听我解释。",
-        "pinyin": "Bié shuō shénme shuō shénme de, xiān tīng wǒ jiěshì.",
-        "meaning": "อย่าเพิ่งพูดแทรกไปมา ฟังฉันอธิบายก่อน"
+        "chinese": "你急什么急？事情还没到最后呢。",
+        "pinyin": "Nǐ jí shénme jí? Shìqing hái méi dào zuìhòu ne.",
+        "meaning": "จะรีบร้อนอะไรนักหนา เรื่องยังไม่ถึงตอนจบเลย"
       }
     ],
     "tip": "不V白不V ใช้เมื่อมีโอกาสแล้วควรใช้ ไม่ได้แปลว่าให้ทำทุกอย่างโดยไม่คิด",
