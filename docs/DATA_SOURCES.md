@@ -92,10 +92,12 @@
 
 - HSK 5 progress update: entries 3001–3485 now have Thai draft glosses and Thai example-sentence translations (485/1,600). Entries 3486–4600 remain English pending Thai localization. The new 35 translations are AI-authored study drafts and require qualified editorial review.
 
+- HSK 5 progress update: entries 3001–3520 now have Thai draft glosses and Thai example-sentence translations (520/1,600). Entries 3521–4600 remain English pending Thai localization. These translations are AI-authored study drafts and require qualified editorial review.
+
 ## HSK 6 Thai localization progress — 19 December 2026
 
-- HSK 6 entries 4601–4645 (45/1,800) now have Thai draft glosses and Thai example-sentence translations. Entries 4646 onward remain English pending Thai localization.
-- These 45 entries are AI-authored study drafts; retain their review status and complete qualified editorial review before formal educational use.
+- HSK 6 entries 4601–4690 (90/1,800) now have Thai draft glosses and Thai example-sentence translations. Entries 4691 onward remain English pending Thai localization.
+- These 90 entries are AI-authored study drafts; retain their review status and complete qualified editorial review before formal educational use.
 
 
 
