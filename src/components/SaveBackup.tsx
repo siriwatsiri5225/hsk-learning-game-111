@@ -1,106 +1,10 @@
 import { useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import { Download, FileJson, ShieldCheck, Upload } from "lucide-react";
+import { SAVE_KEYS, getBackupStats, parseBackup } from "../utils/saveBackup.mjs";
+import type { BackupEnvelope, BackupStats } from "../utils/saveBackup.mjs";
 
-const SAVE_KEYS = [
-  "hsk-learning-game-progress",
-  "hsk-learning-game-reviews",
-  "love-language-academy-story-v1",
-  "love-language-daily-character-talks-v1",
-  "love-language-character-routes-v1",
-  "love-language-campus-day-v1",
-  "love-language-vocabulary-sets-v1",
-] as const;
-
-type SaveKey = (typeof SAVE_KEYS)[number];
-type BackupEnvelope = {
-  format: "love-language-academy-save";
-  version: 1;
-  exportedAt: string;
-  saves: Partial<Record<SaveKey, string | null>>;
-};
-type BackupStats = { learned: number; reviews: number; studySets: number; sections: number };
 type PendingBackup = { fileName: string; backup: BackupEnvelope; stats: BackupStats };
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function isValidSaveValue(key: SaveKey, value: unknown): boolean {
-  switch (key) {
-    case "hsk-learning-game-progress":
-      return isRecord(value) && Array.isArray(value.learnedIds);
-    case "hsk-learning-game-reviews":
-    case "love-language-academy-story-v1":
-    case "love-language-daily-character-talks-v1":
-    case "love-language-character-routes-v1":
-    case "love-language-campus-day-v1":
-      return isRecord(value);
-    case "love-language-vocabulary-sets-v1":
-      return Array.isArray(value);
-    default:
-      return false;
-  }
-}
-
-function parseBackup(value: unknown): BackupEnvelope {
-  if (!isRecord(value) || value.format !== "love-language-academy-save" || value.version !== 1 || !isRecord(value.saves)) {
-    throw new Error("ไฟล์นี้ไม่ใช่ไฟล์สำรองของ Love & Language Academy รุ่นที่รองรับ");
-  }
-
-  const saves: Partial<Record<SaveKey, string | null>> = {};
-  for (const key of SAVE_KEYS) {
-    if (!Object.prototype.hasOwnProperty.call(value.saves, key)) continue;
-    const raw = value.saves[key];
-    if (raw !== null && typeof raw !== "string") {
-      throw new Error("ข้อมูลในไฟล์สำรองไม่ถูกต้อง กรุณาเลือกไฟล์ JSON สำรองที่สร้างจากเกมนี้");
-    }
-    if (typeof raw === "string") {
-      try {
-        const parsed: unknown = JSON.parse(raw);
-        if (!isValidSaveValue(key, parsed)) {
-          throw new Error("รูปแบบข้อมูลเซฟในหมวดนี้ไม่ถูกต้อง");
-        }
-      } catch (error) {
-        throw new Error(error instanceof Error && error.message === "รูปแบบข้อมูลเซฟในหมวดนี้ไม่ถูกต้อง"
-          ? error.message
-          : "พบข้อมูลเซฟที่อ่านไม่ได้ ไฟล์อาจเสียหายหรือถูกแก้ไข");
-      }
-    }
-    saves[key] = raw;
-  }
-
-  if (Object.keys(saves).length === 0) {
-    throw new Error("ไม่พบข้อมูลเซฟที่รู้จักในไฟล์นี้");
-  }
-
-  return {
-    format: "love-language-academy-save",
-    version: 1,
-    exportedAt: typeof value.exportedAt === "string" ? value.exportedAt : "",
-    saves,
-  };
-}
-
-function getBackupStats(saves: Partial<Record<SaveKey, string | null>>): BackupStats {
-  const read = (key: SaveKey): Record<string, unknown> => {
-    const raw = saves[key];
-    if (typeof raw !== "string") return {};
-    try {
-      const parsed: unknown = JSON.parse(raw);
-      return isRecord(parsed) ? parsed : {};
-    } catch { return {}; }
-  };
-  const progress = read("hsk-learning-game-progress");
-  const reviews = read("hsk-learning-game-reviews");
-  const sets = read("love-language-vocabulary-sets-v1");
-  return {
-    learned: Array.isArray(progress.learnedIds) ? progress.learnedIds.length : 0,
-    reviews: Object.keys(reviews).length,
-    studySets: Array.isArray(sets) ? sets.length : 0,
-    sections: Object.keys(saves).length,
-  };
-}
 
 function formatDate(value: string): string {
   const timestamp = Date.parse(value);
@@ -212,7 +116,7 @@ export default function SaveBackup() {
       </div>
 
       <div className="save-backup-includes">
-        <span><b>7</b> หมวดข้อมูล</span>
+        <span><b>{SAVE_KEYS.length}</b> หมวดข้อมูล</span>
         <span>คำศัพท์และประวัติทบทวน</span>
         <span>เนื้อเรื่องและความสัมพันธ์</span>
         <span>เส้นทางตัวละครและชุดคำศัพท์</span>
@@ -237,7 +141,7 @@ export default function SaveBackup() {
             <span><b>{pending.stats.learned.toLocaleString("th-TH")}</b><small>คำที่เรียนแล้ว</small></span>
             <span><b>{pending.stats.reviews.toLocaleString("th-TH")}</b><small>ประวัติทบทวน</small></span>
             <span><b>{pending.stats.studySets.toLocaleString("th-TH")}</b><small>ชุดคำศัพท์</small></span>
-            <span><b>{pending.stats.sections}/7</b><small>หมวดข้อมูล</small></span>
+            <span><b>{pending.stats.sections}/{SAVE_KEYS.length}</b><small>หมวดข้อมูล</small></span>
           </div>
           <p>การกู้คืนจะแทนที่เซฟปัจจุบันในหมวดที่มีอยู่ในไฟล์นี้ และจะโหลดเกมใหม่หลังเสร็จ</p>
           <button className="button button-primary" onClick={restoreBackup}>กู้คืนเซฟจากไฟล์นี้</button>

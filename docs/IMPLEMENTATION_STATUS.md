@@ -1,6 +1,6 @@
 # Implementation Status & Release Checklist
 
-อัปเดต: 17 ธันวาคม 2026  
+อัปเดต: 18 ธันวาคม 2026  
 สาขาที่ตรวจ: `feature/love-language-academy`
 
 เอกสารนี้แยกสถานะ **มีโค้ดแล้ว**, **ผ่าน CI**, **ผ่านการทดสอบการใช้งานจริง**, และ **พร้อมเผยแพร่** ออกจากกัน เพื่อไม่ให้การ Build ผ่านถูกเข้าใจว่าเป็นการทดสอบครบทุกด้าน
@@ -24,13 +24,13 @@
 | Character routes | Implemented · not E2E verified | มี route records และ persistent progress |
 | Character relationships | Implemented · logic validated | player affinity and 10 companion pairs; choice mapping checked |
 | Campus simulation | Implemented · not E2E verified | daily visit slots, event log and rewards |
-| Save backup/restore | Implemented · CI build | 7 local data stores; file format and restore data shape validated |
+| Save backup/restore | Implemented · validation added | 8 local data stores including campus daily/weekly event history; strict shape checks, legacy 7-store backup compatibility, and best-effort rollback on restore failure |
 | Lazy-loaded sections | Implemented · CI build | major pages loaded on demand |
 | Cloud account/sync | Not implemented | needs provider choice, credentials, privacy/security review |
 | Stroke-order validation and handwriting recognition | Not implemented | Current handwriting practice is self-assessed; automatic recognition needs validated data/model |
 | Full audio/music layer | Not implemented | speech synthesis only; no full licensed/original soundtrack |
 | Browser E2E and device QA | Pending | CI build does not replace real-browser/mobile testing |
-| Production deployment of latest commit | Blocked/needs verification | Vercel build-rate limit was reported; latest branch may be ahead of deployed preview |
+| Deployment status | Preview only · verify per commit | A previous Preview was READY; verify the deployment for the latest commit separately. Production deployment/custom domain are not confirmed |
 
 ## CI validation
 
@@ -40,8 +40,9 @@
 3. `validate-learning-logic.mjs`
 4. `validate-grammar.mjs`
 5. `validate-hsk-levels.mjs`
-6. TypeScript `tsc --noEmit`
-7. Vite production build
+6. `validate-save-backup.mjs`
+7. TypeScript `tsc --noEmit`
+8. Vite production build
 
 CI ผ่านหมายถึงขั้นตอนเหล่านี้ผ่านสำหรับ Commit ที่ระบุเท่านั้น ไม่ได้ยืนยันการทำงานทุกปุ่มในเบราว์เซอร์
 
