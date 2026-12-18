@@ -76,11 +76,10 @@ export default function SentenceBuilder({ words, dictionary, onComplete }: Props
     if (!checked) return;
     if (questionIndex + 1 >= questionTotal) {
       const finalScore = score;
-      const countedScore = finalScore + (isCorrect ? 0 : 0);
       setFinished(true);
       if (!resultSent) {
         setResultSent(true);
-        onComplete(countedScore, questionTotal);
+        onComplete(finalScore, questionTotal);
       }
       return;
     }

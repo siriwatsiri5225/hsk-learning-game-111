@@ -15,7 +15,8 @@
 | Practice: vocabulary | Implemented · CI build | สุ่มจากคลังระดับที่เลือก; คำแปลอังกฤษ/ฉบับร่างมีป้ายกำกับ |
 | Practice: listening | Implemented · CI build | ใช้ browser speech synthesis ไม่ใช่เสียงเจ้าของภาษา/ไฟล์เสียงบันทึก |
 | Practice: handwriting | Implemented · CI build | canvas คัดตามเงาตัวอย่าง; ประเมินตนเอง; ไม่มีการรู้จำลายมือ/ตรวจลำดับขีด |
-| Skill analytics | Implemented · CI build | เปรียบเทียบข้อมูลฟัง/ไวยากรณ์/เขียน และแสดงทักษะที่ควรเน้น |
+| Practice: sentence building | Implemented · CI build | เรียงชิ้นส่วนจากประโยคตัวอย่างจริง; ตรวจคำตอบแบบตรงข้อความ; สถิติแยกทักษะ |
+| Skill analytics | Implemented · CI build | เปรียบเทียบข้อมูลฟัง/ไวยากรณ์/เขียน/สร้างประโยค พร้อมปุ่มไปฝึกทักษะที่อ่อนกว่า |
 | Grammar | Implemented · content limited | 18 บทเริ่มต้น HSK 1 |
 | Spaced repetition | Implemented · logic tests | interval, Again, mastery state, due date |
 | Daily/weekly progress | Implemented · logic tests | เป้าหมาย, backlog, rest days, streak |
