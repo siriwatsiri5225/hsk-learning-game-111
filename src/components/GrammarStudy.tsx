@@ -225,7 +225,7 @@ export default function GrammarStudy({ onComplete }: Props) {
               <div className="grammar-syllabus-points">
                 {group.points.map((point) => (
                   <button key={point.id} type="button" onClick={() => openSyllabusLesson(point.lessonId)}>
-                    <span className="grammar-syllabus-number">{point.id.replace(/\\D/g, "")}</span>
+                    <span className="grammar-syllabus-number">{point.id.replace(/\D/g, "")}</span>
                     <span className="grammar-syllabus-title">{point.title}</span>
                     <small>เปิดบทเรียน <ArrowRight size={12}/></small>
                   </button>
