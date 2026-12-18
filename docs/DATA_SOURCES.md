@@ -90,6 +90,8 @@
 
 - HSK 5 progress update: entries 3001–3400 now have Thai draft glosses and Thai example-sentence translations (400/1,600). Entries 3401 onward and HSK 6 remain English pending Thai localization.
 
+- HSK 5 progress update: entries 3001–3485 now have Thai draft glosses and Thai example-sentence translations (485/1,600). Entries 3486–4600 and all 1,800 HSK 6 entries remain English pending Thai localization. The new 35 translations are AI-authored study drafts and require qualified editorial review.
+
 
 
 
