@@ -11,6 +11,8 @@ const syllabusPath = join(process.cwd(), "src/data/grammarSyllabus.ts");
 const hsk2SyllabusPath = join(process.cwd(), "src/data/grammarSyllabusHsk2.ts");
 const hsk3SyllabusPath = join(process.cwd(), "src/data/grammarSyllabusHsk3.ts");
 const hsk3GrammarPath = join(process.cwd(), "src/data/grammarHsk3.ts");
+const hsk4GrammarPath = join(process.cwd(), "src/data/grammarHsk4.ts");
+const hsk4SyllabusPath = join(process.cwd(), "src/data/grammarSyllabusHsk4.ts");
 try {
   const source = readFileSync(sourcePath, "utf8");
   const compiled = ts.transpileModule(source, {
@@ -28,6 +30,11 @@ try {
   const hsk3GrammarCompiledPath = join(temp, "grammarHsk3.mjs");
   writeFileSync(hsk3GrammarCompiledPath, hsk3GrammarCompiled, "utf8");
   const { hsk3Grammar } = await import(pathToFileURL(hsk3GrammarCompiledPath).href);
+  const hsk4GrammarSource = readFileSync(hsk4GrammarPath, "utf8");
+  const hsk4GrammarCompiled = ts.transpileModule(hsk4GrammarSource, { compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022, strict: true } }).outputText;
+  const hsk4GrammarCompiledPath = join(temp, "grammarHsk4.mjs");
+  writeFileSync(hsk4GrammarCompiledPath, hsk4GrammarCompiled, "utf8");
+  const { hsk4Grammar } = await import(pathToFileURL(hsk4GrammarCompiledPath).href);
   const syllabusSource = readFileSync(syllabusPath, "utf8");
   const syllabusCompiled = ts.transpileModule(syllabusSource, {
     compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022, strict: true },
@@ -47,6 +54,7 @@ try {
     { label: "HSK 1", lessons: hsk1Grammar, expectedCount: 70, expectedIds: Array.from({ length: 70 }, (_, i) => "G" + String(i + 1).padStart(2, "0")) },
     { label: "HSK 2", lessons: hsk2Grammar, expectedCount: 76, expectedIds: Array.from({ length: 76 }, (_, i) => "H2-" + String(i + 1).padStart(2, "0")) },
     { label: "HSK 3", lessons: hsk3Grammar, expectedCount: 73, expectedIds: Array.from({ length: 73 }, (_, i) => "H3-" + String(i + 1).padStart(2, "0")) },
+    { label: "HSK 4", lessons: hsk4Grammar, expectedCount: 16, expectedIds: Array.from({ length: 16 }, (_, i) => "H4-" + String(i + 1).padStart(2, "0")) },
   ];
   const allIds = new Set();
   for (const level of levels) {
@@ -118,7 +126,27 @@ try {
   assert.deepEqual([...hsk3CategoryCounts.values()], [2, 29, 12, 10, 11, 30, 2], "HSK 3 syllabus category totals changed unexpectedly.");
   assert.equal(hsk3LinkedLessons.size, 73, "Every HSK 3 lesson should be represented in the topic map.");
   console.log("HSK 3 syllabus: 96 topic points, 7 categories, and 73 focused lessons validated.");
-  console.log("Grammar validation passed: 219 structured lessons across HSK 1–3; HSK 4–6 remain in progress.");
+  const hsk4GrammarSyllabusSource = readFileSync(hsk4SyllabusPath, "utf8");
+  const hsk4GrammarSyllabusCompiled = ts.transpileModule(hsk4GrammarSyllabusSource, {
+    compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022, strict: true },
+  }).outputText;
+  const hsk4GrammarSyllabusCompiledPath = join(temp, "grammarSyllabusHsk4.mjs");
+  writeFileSync(hsk4GrammarSyllabusCompiledPath, hsk4GrammarSyllabusCompiled, "utf8");
+  const { hsk4GrammarSyllabus } = await import(pathToFileURL(hsk4GrammarSyllabusCompiledPath).href);
+  assert.equal(hsk4GrammarSyllabus.length, 95, "HSK 4 syllabus must contain 95 topic points.");
+  assert.deepEqual(hsk4GrammarSyllabus.map((point) => point.id), Array.from({ length: 95 }, (_, i) => "H4S" + String(i + 1).padStart(3, "0")), "HSK 4 syllabus IDs must be complete and ordered.");
+  const hsk4CategoryCounts = new Map();
+  const hsk4LinkedLessons = new Set();
+  for (const point of hsk4GrammarSyllabus) {
+    assert.ok(point.title && point.category && point.lessonId, "Every HSK 4 point must have a title, category, and lesson link.");
+    hsk4CategoryCounts.set(point.category, (hsk4CategoryCounts.get(point.category) ?? 0) + 1);
+    assert.ok(hsk4Grammar.some((lesson) => lesson.id === point.lessonId), point.id + " links to a missing HSK 4 lesson: " + point.lessonId);
+    hsk4LinkedLessons.add(point.lessonId);
+  }
+  assert.deepEqual([...hsk4CategoryCounts.values()], [23, 20, 11, 12, 26, 3], "HSK 4 syllabus category totals changed unexpectedly.");
+  assert.equal(hsk4LinkedLessons.size, 16, "Every HSK 4 focused lesson should be represented in the topic map.");
+  console.log("HSK 4 syllabus: 95 topic points, 6 groups, and 16 focused lessons validated.");
+  console.log("Grammar validation passed: 235 structured lessons across HSK 1–4; HSK 5–6 remain in progress.");
 } catch (error) {
   console.error("Grammar validation failed:");
   console.error(error);
