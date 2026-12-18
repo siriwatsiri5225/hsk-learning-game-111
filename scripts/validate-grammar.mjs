@@ -7,6 +7,7 @@ import ts from "typescript";
 
 const temp = mkdtempSync(join(tmpdir(), "academy-grammar-"));
 const sourcePath = join(process.cwd(), "src/data/grammar.ts");
+const syllabusPath = join(process.cwd(), "src/data/grammarSyllabus.ts");
 try {
   const source = readFileSync(sourcePath, "utf8");
   const compiled = ts.transpileModule(source, {
@@ -19,9 +20,16 @@ try {
   const compiledPath = join(temp, "grammar.mjs");
   writeFileSync(compiledPath, compiled, "utf8");
   const { hsk1Grammar, hsk2Grammar } = await import(pathToFileURL(compiledPath).href);
+  const syllabusSource = readFileSync(syllabusPath, "utf8");
+  const syllabusCompiled = ts.transpileModule(syllabusSource, {
+    compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022, strict: true },
+  }).outputText;
+  const syllabusCompiledPath = join(temp, "grammarSyllabus.mjs");
+  writeFileSync(syllabusCompiledPath, syllabusCompiled, "utf8");
+  const { hsk1GrammarSyllabus } = await import(pathToFileURL(syllabusCompiledPath).href);
 
   const levels = [
-    { label: "HSK 1", lessons: hsk1Grammar, expectedCount: 30, expectedIds: Array.from({ length: 30 }, (_, i) => "G" + String(i + 1).padStart(2, "0")) },
+    { label: "HSK 1", lessons: hsk1Grammar, expectedCount: 70, expectedIds: Array.from({ length: 70 }, (_, i) => "G" + String(i + 1).padStart(2, "0")) },
     { label: "HSK 2", lessons: hsk2Grammar, expectedCount: 15, expectedIds: Array.from({ length: 15 }, (_, i) => "H2-" + String(i + 1).padStart(2, "0")) },
   ];
   const allIds = new Set();
@@ -52,7 +60,17 @@ try {
     console.log(level.label + ": " + level.lessons.length + " lessons, examples, feedback, and answer keys validated.");
   }
 
-  console.log("Grammar validation passed: 45 structured lessons across HSK 1–2. HSK 3–6 remain explicitly marked as in progress.");
+  assert.equal(hsk1GrammarSyllabus.length, 70, "HSK 1 syllabus must contain 70 topic points.");
+  assert.deepEqual(hsk1GrammarSyllabus.map((point) => point.id), Array.from({ length: 70 }, (_, i) => "S" + String(i + 1).padStart(3, "0")), "Syllabus topic IDs must be complete and ordered.");
+  const categoryCounts = new Map();
+  for (const point of hsk1GrammarSyllabus) {
+    assert.ok(point.title && point.category && point.lessonId, "Every syllabus point must have a title, category, and lesson link.");
+    categoryCounts.set(point.category, (categoryCounts.get(point.category) ?? 0) + 1);
+    assert.ok(hsk1Grammar.some((lesson) => lesson.id === point.lessonId), point.id + " links to a missing lesson: " + point.lessonId);
+  }
+  assert.deepEqual([...categoryCounts.values()], [2, 25, 7, 7, 20, 5, 4], "HSK 1 syllabus category totals changed unexpectedly.");
+  console.log("HSK 1 syllabus: 70 topic points, 7 categories, and lesson links validated.");
+  console.log("Grammar validation passed: 85 structured lessons across HSK 1–2. HSK 3–6 remain explicitly marked as in progress.");
 } catch (error) {
   console.error("Grammar validation failed:");
   console.error(error);
