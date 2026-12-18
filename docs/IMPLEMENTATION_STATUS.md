@@ -18,7 +18,7 @@
 | Practice: handwriting | Implemented · CI build | canvas คัดตามเงาตัวอย่าง; ประเมินตนเอง; ไม่มีการรู้จำลายมือ/ตรวจลำดับขีด |
 | Practice: sentence building | Implemented · CI build | เรียงชิ้นส่วนจากประโยคตัวอย่างจริง; ตรวจคำตอบแบบตรงข้อความ; สถิติแยกทักษะ |
 | Skill analytics | Implemented · CI build | เปรียบเทียบข้อมูลฟัง/ไวยากรณ์/เขียน/สร้างประโยค พร้อมปุ่มไปฝึกทักษะที่อ่อนกว่า |
-| Grammar | Implemented · HSK 1–2 expanded | HSK 1: 70 lessons mapped to 70 navigable topic points in 7 groups. HSK 2: 76 lessons mapped to 72 topic points in 7 groups. Lessons include 2 examples, pinyin, Thai gloss, and a 4-choice check; explanations and Thai translations are editorial study aids. HSK 3–6 in progress |
+| Grammar | Implemented · HSK 1–3 expanded | HSK 1: 70 lessons/70 topic points; HSK 2: 76 lessons/72 topic points; HSK 3: 73 focused lessons mapped to 96 syllabus points across 7 groups. Lessons include examples, pinyin, Thai glosses and a 4-choice check. Thai explanations and examples are editorial study aids and need linguistic review. HSK 4–6 in progress |
 | Spaced repetition | Implemented · logic tests | interval, Again, mastery state, due date |
 | Daily/weekly progress | Implemented · logic tests | เป้าหมาย, backlog, rest days, streak |
 | Main story | Implemented · content limited | 17 scenes across two chapters; 12 original scenes plus 5 continuation scenes |
