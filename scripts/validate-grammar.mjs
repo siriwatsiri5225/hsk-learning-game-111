@@ -1,52 +1,62 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import ts from "typescript";
 
-const file = resolve(process.cwd(), "src/data/grammar.ts");
-const source = readFileSync(file, "utf8");
-const ids = [...source.matchAll(/id: "(G\d+)"/g)].map((match) => match[1]);
-const lessonCount = ids.length;
-const errors = [];
-const assert = (condition, message) => { if (!condition) errors.push(message); };
+const temp = mkdtempSync(join(tmpdir(), "academy-grammar-"));
+const sourcePath = join(process.cwd(), "src/data/grammar.ts");
+try {
+  const source = readFileSync(sourcePath, "utf8");
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.ES2022,
+      target: ts.ScriptTarget.ES2022,
+      strict: true,
+    },
+  }).outputText;
+  const compiledPath = join(temp, "grammar.mjs");
+  writeFileSync(compiledPath, compiled, "utf8");
+  const { hsk1Grammar, hsk2Grammar } = await import(pathToFileURL(compiledPath).href);
 
-assert(lessonCount === 18, "Expected 18 original starter grammar lessons, found " + lessonCount + ".");
-assert(new Set(ids).size === lessonCount, "Duplicate grammar lesson IDs found.");
+  const levels = [
+    { label: "HSK 1", lessons: hsk1Grammar, expectedCount: 30, expectedIds: Array.from({ length: 30 }, (_, i) => "G" + String(i + 1).padStart(2, "0")) },
+    { label: "HSK 2", lessons: hsk2Grammar, expectedCount: 15, expectedIds: Array.from({ length: 15 }, (_, i) => "H2-" + String(i + 1).padStart(2, "0")) },
+  ];
+  const allIds = new Set();
+  for (const level of levels) {
+    assert.ok(Array.isArray(level.lessons), level.label + " lesson data must be an array.");
+    assert.equal(level.lessons.length, level.expectedCount, level.label + " lesson count changed unexpectedly.");
+    assert.deepEqual(level.lessons.map((lesson) => lesson.id), level.expectedIds, level.label + " IDs must be complete and ordered.");
 
-const requiredLessons = Array.from({ length: 18 }, (_, index) => "G" + String(index + 1).padStart(2, "0"));
-assert(JSON.stringify(ids) === JSON.stringify(requiredLessons), "Grammar lesson IDs are missing or out of sequence.");
-
-const lessonBlocks = source.split(/\n  \{\n    id: "G\d+"/).slice(1);
-for (const [index, block] of lessonBlocks.entries()) {
-  const id = requiredLessons[index];
-  const pattern = block.match(/pattern: "([^"]+)"/)?.[1] ?? "";
-  const explanation = block.match(/explanation: "([^"]+)"/)?.[1] ?? "";
-  const category = block.match(/category: "([^"]+)"/)?.[1] ?? "";
-  const tip = block.match(/tip: "([^"]+)"/)?.[1] ?? "";
-  const question = block.match(/question: "([^"]+)"/)?.[1] ?? "";
-  const feedback = block.match(/feedback: "([^"]+)"/)?.[1] ?? "";
-  const answerIndex = Number(block.match(/answerIndex: (\d+)/)?.[1] ?? -1);
-  const options = [...block.matchAll(/options: \[([^\]]+)\]/g)][0]?.[1] ?? "";
-  const optionCount = [...options.matchAll(/"[^"]+"/g)].length;
-  const examples = [...block.matchAll(/\{ chinese: "([^"]+)", pinyin: "([^"]+)", meaning: "([^"]+)" \}/g)];
-  assert(Boolean(pattern), id + " is missing a grammar pattern.");
-  assert(Boolean(explanation), id + " is missing its Thai explanation.");
-  assert(Boolean(category), id + " is missing a category.");
-  assert(Boolean(tip), id + " is missing its learning tip.");
-  assert(Boolean(question), id + " is missing a quiz question.");
-  assert(Boolean(feedback), id + " is missing answer feedback.");
-  assert(optionCount === 4, id + " must have four answer options.");
-  assert(Number.isInteger(answerIndex) && answerIndex >= 0 && answerIndex < 4, id + " has an invalid answer index.");
-  assert(examples.length >= 2, id + " must include at least two examples.");
-  for (const [exampleIndex, example] of examples.entries()) {
-    assert(Boolean(example[1].trim()), id + " has an empty Chinese example at " + (exampleIndex + 1) + ".");
-    assert(Boolean(example[2].trim()), id + " has an empty pinyin example at " + (exampleIndex + 1) + ".");
-    assert(Boolean(example[3].trim()), id + " has an empty Thai translation at " + (exampleIndex + 1) + ".");
+    for (const lesson of level.lessons) {
+      assert.ok(!allIds.has(lesson.id), "Duplicate lesson ID: " + lesson.id);
+      allIds.add(lesson.id);
+      for (const field of ["title", "category", "pattern", "explanation", "tip", "question", "feedback"]) {
+        assert.ok(typeof lesson[field] === "string" && lesson[field].trim().length > 0, lesson.id + " is missing " + field + ".");
+      }
+      assert.ok(Array.isArray(lesson.examples) && lesson.examples.length >= 2, lesson.id + " needs at least two examples.");
+      for (const [index, example] of lesson.examples.entries()) {
+        for (const field of ["chinese", "pinyin", "meaning"]) {
+          assert.ok(typeof example[field] === "string" && example[field].trim().length > 0,
+            lesson.id + " example " + (index + 1) + " is missing " + field + ".");
+        }
+      }
+      assert.ok(Array.isArray(lesson.options) && lesson.options.length === 4, lesson.id + " must have four answer choices.");
+      assert.ok(lesson.options.every((option) => typeof option === "string" && option.trim().length > 0), lesson.id + " has an empty answer choice.");
+      assert.ok(Number.isInteger(lesson.answerIndex) && lesson.answerIndex >= 0 && lesson.answerIndex < 4,
+        lesson.id + " has an invalid answer index.");
+      assert.equal(new Set(lesson.options).size, 4, lesson.id + " must have four distinct answer choices.");
+    }
+    console.log(level.label + ": " + level.lessons.length + " lessons, examples, feedback, and answer keys validated.");
   }
-}
 
-if (errors.length) {
+  console.log("Grammar validation passed: 45 structured lessons across HSK 1–2. HSK 3–6 remain explicitly marked as in progress.");
+} catch (error) {
   console.error("Grammar validation failed:");
-  for (const error of errors) console.error("- " + error);
+  console.error(error);
   process.exitCode = 1;
-} else {
-  console.log("Grammar validation passed: " + lessonCount + " original starter lessons with examples and answer keys.");
+} finally {
+  rmSync(temp, { recursive: true, force: true });
 }

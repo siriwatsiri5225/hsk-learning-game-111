@@ -1,9 +1,24 @@
 import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, CircleHelp, RotateCcw, Sparkles } from "lucide-react";
-import { hsk1Grammar, type GrammarLesson } from "../data/grammar";
+import { hsk1Grammar, hsk2Grammar, type GrammarLesson } from "../data/grammar";
 
 type Mode = "library" | "quiz" | "result";
+type AvailableLevel = 1 | 2;
 type Props = { onComplete?: (correct: number, total: number) => void };
+
+const grammarByLevel: Record<AvailableLevel, GrammarLesson[]> = {
+  1: hsk1Grammar,
+  2: hsk2Grammar,
+};
+
+const levelCards = [
+  { level: 1, title: "พื้นฐาน", available: true },
+  { level: 2, title: "เริ่มต้นต่อยอด", available: true },
+  { level: 3, title: "กำลังจัดทำ", available: false },
+  { level: 4, title: "กำลังจัดทำ", available: false },
+  { level: 5, title: "กำลังจัดทำ", available: false },
+  { level: 6, title: "กำลังจัดทำ", available: false },
+] as const;
 
 function shuffle<T>(items: T[]): T[] {
   const output = [...items];
@@ -14,10 +29,9 @@ function shuffle<T>(items: T[]): T[] {
   return output;
 }
 
-const categories = ["ทั้งหมด", ...new Set(hsk1Grammar.map((lesson) => lesson.category))];
-
 export default function GrammarStudy({ onComplete }: Props) {
   const [mode, setMode] = useState<Mode>("library");
+  const [level, setLevel] = useState<AvailableLevel>(1);
   const [category, setCategory] = useState("ทั้งหมด");
   const [expandedId, setExpandedId] = useState("G01");
   const [questions, setQuestions] = useState<GrammarLesson[]>([]);
@@ -26,14 +40,27 @@ export default function GrammarStudy({ onComplete }: Props) {
   const [score, setScore] = useState(0);
   const [resultScore, setResultScore] = useState(0);
 
+  const activeLessons = grammarByLevel[level];
+  const categories = useMemo(
+    () => ["ทั้งหมด", ...new Set(activeLessons.map((lesson) => lesson.category))],
+    [activeLessons],
+  );
   const visibleLessons = useMemo(
-    () => category === "ทั้งหมด" ? hsk1Grammar : hsk1Grammar.filter((lesson) => lesson.category === category),
-    [category],
+    () => category === "ทั้งหมด" ? activeLessons : activeLessons.filter((lesson) => lesson.category === category),
+    [activeLessons, category],
   );
   const current = questions[questionIndex];
 
-  function startQuiz() {
-    setQuestions(shuffle(hsk1Grammar).slice(0, Math.min(5, hsk1Grammar.length)));
+  function changeLevel(nextLevel: AvailableLevel) {
+    setLevel(nextLevel);
+    setCategory("ทั้งหมด");
+    setExpandedId(nextLevel === 1 ? "G01" : "H2-01");
+    setMode("library");
+  }
+
+  function startQuiz(pool: GrammarLesson[] = visibleLessons) {
+    const source = pool.length ? pool : activeLessons;
+    setQuestions(shuffle(source).slice(0, Math.min(5, source.length)));
     setQuestionIndex(0);
     setSelected(null);
     setScore(0);
@@ -49,15 +76,14 @@ export default function GrammarStudy({ onComplete }: Props) {
 
   function nextQuestion() {
     if (!current || selected === null) return;
-    const nextScore = score;
     if (questionIndex < questions.length - 1) {
       setQuestionIndex((value) => value + 1);
       setSelected(null);
       return;
     }
-    setResultScore(nextScore);
+    setResultScore(score);
     setMode("result");
-    onComplete?.(nextScore, questions.length);
+    onComplete?.(score, questions.length);
   }
 
   function retakeQuiz() {
@@ -69,10 +95,10 @@ export default function GrammarStudy({ onComplete }: Props) {
     return (
       <section className="grammar-result surface-card">
         <div className="grammar-result-mark"><Sparkles size={23} /></div>
-        <div className="section-kicker">GRAMMAR CHECK · COMPLETE</div>
+        <div className="section-kicker">GRAMMAR CHECK · HSK {level}</div>
         <h2>ทบทวนไวยากรณ์เสร็จแล้ว</h2>
         <strong className="grammar-result-score">{resultScore} / {questions.length}</strong>
-        <p>ความแม่นยำ {percent}% · {percent >= 80 ? "ทำได้ดีมาก ลองทบทวนอีกระดับได้เลย" : "กลับไปอ่านตัวอย่าง แล้วลองทำใหม่อีกครั้ง"}</p>
+        <p>ความแม่นยำ {percent}% · {percent >= 80 ? "ทำได้ดีมาก ลองอ่านบทต่อไปได้เลย" : "กลับไปอ่านตัวอย่าง แล้วลองทำใหม่อีกครั้ง"}</p>
         <div className="grammar-result-actions">
           <button className="button button-outline" onClick={() => setMode("library")}><BookOpen size={14}/> กลับไปอ่านบทเรียน</button>
           <button className="button button-primary" onClick={retakeQuiz}><RotateCcw size={14}/> ทำแบบฝึกอีกชุด</button>
@@ -86,7 +112,7 @@ export default function GrammarStudy({ onComplete }: Props) {
     return (
       <section className="grammar-quiz-card surface-card">
         <div className="grammar-quiz-top">
-          <div><div className="section-kicker">HSK 3.0 · LEVEL 1</div><b>GRAMMAR CHECK</b></div>
+          <div><div className="section-kicker">HSK 3.0 · LEVEL {level}</div><b>GRAMMAR CHECK</b></div>
           <span>{questionIndex + 1} / {questions.length}</span>
         </div>
         <div className="grammar-quiz-track"><i style={{ width: `${((questionIndex + 1) / questions.length) * 100}%` }}/></div>
@@ -125,17 +151,39 @@ export default function GrammarStudy({ onComplete }: Props) {
     <section className="grammar-library">
       <div className="grammar-library-header">
         <div>
-          <div className="section-kicker">FOUNDATION GRAMMAR</div>
-          <h2>ไวยากรณ์จีนระดับเริ่มต้น</h2>
-          <p>บทเรียนต้นฉบับ 18 หัวข้อ พร้อมตัวอย่าง พินอิน และคำอธิบายภาษาไทย</p>
+          <div className="section-kicker">HSK 3.0 · GRAMMAR PATH</div>
+          <h2>คลังไวยากรณ์จีน HSK 1–6</h2>
+          <p>เรียบเรียงเป็นบทเรียนย่อย มีโครงสร้าง ตัวอย่าง พินอิน คำแปล และแบบทดสอบท้ายบท</p>
         </div>
-        <button className="button button-primary" onClick={startQuiz}><CircleHelp size={15}/> ทดสอบไวยากรณ์</button>
+        <button className="button button-primary" onClick={() => startQuiz()}><CircleHelp size={15}/> ทดสอบ HSK {level}</button>
       </div>
+
+      <div className="grammar-level-grid" aria-label="เลือกระดับไวยากรณ์">
+        {levelCards.map((item) => (
+          <button
+            key={item.level}
+            className={`grammar-level-card ${level === item.level ? "active" : ""} ${!item.available ? "locked" : ""}`}
+            disabled={!item.available}
+            aria-pressed={item.available ? level === item.level : undefined}
+            onClick={() => changeLevel(item.level as AvailableLevel)}
+          >
+            <b>HSK {item.level}</b>
+            <small>{item.available ? `${grammarByLevel[item.level as AvailableLevel].length} บทเรียน` : item.title}</small>
+          </button>
+        ))}
+      </div>
+
+      <div className="grammar-level-summary">
+        <strong>HSK {level} · {activeLessons.length} บทเรียน</strong>
+        <span>{level === 1 ? "พื้นฐานการสร้างประโยค คำถาม คำช่วย จำนวน และตำแหน่ง" : "การเปรียบเทียบ ส่วนเสริมกริยา การเชื่อมเหตุผล และลำดับเหตุการณ์"}</span>
+      </div>
+
       <div className="grammar-category-list">
         {categories.map((item) => (
           <button key={item} className={category === item ? "grammar-category active" : "grammar-category"} onClick={() => setCategory(item)}>{item}</button>
         ))}
       </div>
+
       <div className="grammar-lesson-list">
         {visibleLessons.map((lesson) => {
           const expanded = expandedId === lesson.id;
@@ -160,15 +208,16 @@ export default function GrammarStudy({ onComplete }: Props) {
                     ))}
                   </div>
                   <div className="grammar-tip"><Sparkles size={14}/><span>{lesson.tip}</span></div>
-                  <button className="grammar-practice-link" onClick={startQuiz}>ลองทำแบบฝึก <ArrowRight size={13}/></button>
+                  <button className="grammar-practice-link" onClick={() => startQuiz([lesson])}>ทำแบบฝึกบทนี้ <ArrowRight size={13}/></button>
                 </div>
               )}
             </article>
           );
         })}
       </div>
-      <div className="grammar-scope-note">ชุดนี้เป็นบทเรียนเริ่มต้นที่เรียบเรียงจากขอบเขตไวยากรณ์ HSK 1 ไม่ใช่รายการไวยากรณ์ทางการฉบับครบทุกหัวข้อ</div>
-      <button className="grammar-back-top" onClick={() => { setCategory("ทั้งหมด"); setExpandedId("G01"); }}><ArrowLeft size={13}/> กลับหัวข้อแรก</button>
+
+      <div className="grammar-scope-note">เนื้อหานี้เป็นบทเรียนสรุปเพื่อการฝึก ไม่ใช่การอ้างว่าเป็นรายการไวยากรณ์ทางการฉบับครบทุกหัวข้อ HSK 1–6 · ระดับ HSK 3–6 ยังอยู่ระหว่างจัดทำ</div>
+      <button className="grammar-back-top" onClick={() => { setCategory("ทั้งหมด"); setExpandedId(level === 1 ? "G01" : "H2-01"); }}><ArrowLeft size={13}/> กลับหัวข้อแรก</button>
     </section>
   );
 }
