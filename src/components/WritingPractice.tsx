@@ -77,7 +77,7 @@ export default function WritingPractice({ words, onRate }: Props) {
   const [feedback, setFeedback] = useState("");
   const [completedCharacters, setCompletedCharacters] = useState<number[]>([]);
   const [completedWords, setCompletedWords] = useState<number[]>([]);
-  const [reviewNote, setReviewNote] = useState("");
+  const [loadRetry, setLoadRetry] = useState(0);
   const [showMemoryTips, setShowMemoryTips] = useState(true);
   const targetRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriterInstance | null>(null);
@@ -90,7 +90,7 @@ export default function WritingPractice({ words, onRate }: Props) {
     setCharacterIndex(0);
     setCompletedCharacters([]);
     setCompletedWords([]);
-    setReviewNote("");
+
   }, [words]);
 
   useEffect(() => {
@@ -162,7 +162,7 @@ export default function WritingPractice({ words, onRate }: Props) {
       active = false;
       writerRef.current?.cancelQuiz?.();
     };
-  }, [currentCharacter, isQuiz]);
+  }, [currentCharacter, isQuiz, loadRetry]);
 
   function resetWord() {
     setCharacterIndex(0);
@@ -178,7 +178,6 @@ export default function WritingPractice({ words, onRate }: Props) {
     if (!currentWord) return;
     onRate(currentWord.id, status);
     if (status !== "again") setCompletedWords((items) => items.includes(currentWord.id) ? items : [...items, currentWord.id]);
-    setReviewNote(status === "again" ? "บันทึกแล้ว · เพิ่มคำนี้ไว้ฝึกซ้ำ" : "บันทึกแล้ว · ผ่านการฝึกเขียนคำนี้");
     nextWord();
   }
   function selectCharacter(index: number) {
@@ -250,6 +249,7 @@ export default function WritingPractice({ words, onRate }: Props) {
             <button type="button" onClick={() => writerRef.current?.animateCharacter()} disabled={libraryStatus !== "ready" || isQuiz}><RotateCcw size={15}/> ดูทุกขีดเรียงลำดับ</button>
             <button type="button" onClick={() => writerRef.current?.animateStroke(selectedStroke)} disabled={libraryStatus !== "ready" || isQuiz || !strokeCount}>เล่นขีดที่ {selectedStroke + 1}</button>
           </div>
+          {libraryStatus === "error" && <button type="button" className="writing-retry-button" onClick={() => setLoadRetry((value) => value + 1)}><RotateCcw size={14}/> ลองโหลดข้อมูลอีกครั้ง</button>}
           {strokeCount > 0 && (
             <div className="writing-stroke-list" aria-label="เลือกลำดับขีด">
               {Array.from({ length: strokeCount }, (_, index) => (
@@ -326,7 +326,6 @@ export default function WritingPractice({ words, onRate }: Props) {
         {!allCharactersDone && <p>ผ่านการทดสอบครบทุกตัวในคำนี้ก่อน จึงจะบันทึกว่าเขียนได้แล้ว</p>}
         <button type="button" className="writing-skip-button" onClick={nextWord}><SkipForward size={14}/> ข้ามคำนี้</button>
       </div>
-      {reviewNote && <p role="status" className="writing-practice-note">{reviewNote}</p>}
       <p className="writing-attribution">ข้อมูลลำดับขีดแสดงผ่าน Hanzi Writer และคลังข้อมูล hanzi-writer-data จากโครงการ Make Me a Hanzi · ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อโหลดข้อมูลตัวอักษร</p>
     </section>
   );
