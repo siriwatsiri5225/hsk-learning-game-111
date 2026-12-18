@@ -1,23 +1,26 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, CircleHelp, RotateCcw, Sparkles } from "lucide-react";
 import { hsk1Grammar, hsk2Grammar, type GrammarLesson } from "../data/grammar";
+import { hsk3Grammar } from "../data/grammarHsk3";
 import { hsk1GrammarSyllabus, type GrammarSyllabusPoint } from "../data/grammarSyllabus";
 import { hsk2GrammarSyllabus } from "../data/grammarSyllabusHsk2";
+import { hsk3GrammarSyllabus } from "../data/grammarSyllabusHsk3";
 import "./GrammarSyllabus.css";
 
 type Mode = "library" | "quiz" | "result";
-type AvailableLevel = 1 | 2;
+type AvailableLevel = 1 | 2 | 3;
 type Props = { onComplete?: (correct: number, total: number) => void };
 
 const grammarByLevel: Record<AvailableLevel, GrammarLesson[]> = {
   1: hsk1Grammar,
   2: hsk2Grammar,
+  3: hsk3Grammar,
 };
 
 const levelCards = [
   { level: 1, title: "พื้นฐาน", available: true },
   { level: 2, title: "เริ่มต้นต่อยอด", available: true },
-  { level: 3, title: "กำลังจัดทำ", available: false },
+  { level: 3, title: "ต่อยอด", available: true },
   { level: 4, title: "กำลังจัดทำ", available: false },
   { level: 5, title: "กำลังจัดทำ", available: false },
   { level: 6, title: "กำลังจัดทำ", available: false },
@@ -34,6 +37,15 @@ const hsk1SyllabusGroups: { category: string; points: GrammarSyllabusPoint[] }[]
 
 const hsk2SyllabusGroups: { category: string; points: GrammarSyllabusPoint[] }[] = Array.from(
   hsk2GrammarSyllabus.reduce((groups, point) => {
+    const group = groups.get(point.category) ?? [];
+    group.push(point);
+    groups.set(point.category, group);
+    return groups;
+  }, new Map<string, GrammarSyllabusPoint[]>()).entries(),
+).map(([category, points]) => ({ category, points }));
+
+const hsk3SyllabusGroups: { category: string; points: GrammarSyllabusPoint[] }[] = Array.from(
+  hsk3GrammarSyllabus.reduce((groups, point) => {
     const group = groups.get(point.category) ?? [];
     group.push(point);
     groups.set(point.category, group);
@@ -63,8 +75,8 @@ export default function GrammarStudy({ onComplete }: Props) {
   const [resultScore, setResultScore] = useState(0);
 
   const activeLessons = grammarByLevel[level];
-  const activeSyllabusGroups = level === 1 ? hsk1SyllabusGroups : hsk2SyllabusGroups;
-  const activeSyllabusCount = level === 1 ? hsk1GrammarSyllabus.length : hsk2GrammarSyllabus.length;
+  const activeSyllabusGroups = level === 1 ? hsk1SyllabusGroups : level === 2 ? hsk2SyllabusGroups : hsk3SyllabusGroups;
+  const activeSyllabusCount = level === 1 ? hsk1GrammarSyllabus.length : level === 2 ? hsk2GrammarSyllabus.length : hsk3GrammarSyllabus.length;
   const categories = useMemo(
     () => ["ทั้งหมด", ...new Set(activeLessons.map((lesson) => lesson.category))],
     [activeLessons],
@@ -78,7 +90,7 @@ export default function GrammarStudy({ onComplete }: Props) {
   function changeLevel(nextLevel: AvailableLevel) {
     setLevel(nextLevel);
     setCategory("ทั้งหมด");
-    setExpandedId(nextLevel === 1 ? "G01" : "H2-01");
+    setExpandedId(nextLevel === 1 ? "G01" : nextLevel === 2 ? "H2-01" : "H3-01");
     setMode("library");
   }
 
@@ -115,7 +127,7 @@ export default function GrammarStudy({ onComplete }: Props) {
   }
 
   function openSyllabusLesson(lessonId: string) {
-    setLevel(lessonId.startsWith("G") ? 1 : 2);
+    setLevel(lessonId.startsWith("G") ? 1 : lessonId.startsWith("H2-") ? 2 : 3);
     setCategory("ทั้งหมด");
     setExpandedId(lessonId);
     setMode("library");
@@ -123,7 +135,7 @@ export default function GrammarStudy({ onComplete }: Props) {
   }
 
   useEffect(() => {
-    if (!scrollToLesson || mode !== "library" || level !== 1) return;
+    if (!scrollToLesson || mode !== "library") return;
     const lesson = document.querySelector<HTMLElement>(`[data-grammar-lesson="${expandedId}"]`);
     if (!lesson) return;
     lesson.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -238,7 +250,7 @@ export default function GrammarStudy({ onComplete }: Props) {
 
       <div className="grammar-level-summary">
         <strong>HSK {level} · {activeLessons.length} บทเรียน</strong>
-        <span>{level === 1 ? "พื้นฐานการสร้างประโยค คำถาม คำช่วย จำนวน และตำแหน่ง" : "คำ วลี ส่วนประกอบประโยค รูปประโยคเปรียบเทียบ และประโยคเชื่อมเหตุผล"}</span>
+        <span>{level === 1 ? "พื้นฐานการสร้างประโยค คำถาม คำช่วย จำนวน และตำแหน่ง" : level === 2 ? "คำ วลี ส่วนประกอบประโยค รูปประโยคเปรียบเทียบ และประโยคเชื่อมเหตุผล" : "สำนวน ส่วนเสริมกริยา ประโยค 把/被 และรูปประโยคซับซ้อน"}</span>
       </div>
 
       <div className="grammar-category-list">
@@ -279,8 +291,8 @@ export default function GrammarStudy({ onComplete }: Props) {
         })}
       </div>
 
-      <div className="grammar-scope-note">HSK 1 เชื่อมกับแผนผัง 70 จุด · HSK 2 มีแผนผัง 72 จุดและ 76 บทเรียนย่อย · HSK 3–6 กำลังจัดทำ คำอธิบายและตัวอย่างภาษาไทยเป็นเนื้อหาช่วยเรียนที่เรียบเรียงขึ้น ไม่ใช่คำแปลทางการ</div>
-      <button className="grammar-back-top" onClick={() => { setCategory("ทั้งหมด"); setExpandedId(level === 1 ? "G01" : "H2-01"); setScrollToLesson(true); }}><ArrowLeft size={13}/> กลับหัวข้อแรก</button>
+      <div className="grammar-scope-note">HSK 1: 70 จุด · HSK 2: 72 จุด · HSK 3: 96 จุด เชื่อมกับบทเรียนย่อยที่เกี่ยวข้อง · HSK 4–6 กำลังจัดทำ คำอธิบายและตัวอย่างภาษาไทยเป็นเนื้อหาช่วยเรียนที่เรียบเรียงขึ้น ไม่ใช่คำแปลทางการ</div>
+      <button className="grammar-back-top" onClick={() => { setCategory("ทั้งหมด"); setExpandedId(level === 1 ? "G01" : level === 2 ? "H2-01" : "H3-01"); setScrollToLesson(true); }}><ArrowLeft size={13}/> กลับหัวข้อแรก</button>
     </section>
   );
 }
