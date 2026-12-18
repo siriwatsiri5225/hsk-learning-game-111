@@ -22,10 +22,20 @@ const compile = (relativePath) => {
 
 try {
   const reviewPath = compile("src/utils/review.ts");
+  const sentencePath = compile("src/utils/sentence.ts");
   const storagePath = compile("src/utils/storage.ts");
   const review = await import(pathToFileURL(reviewPath).href);
+  const sentence = await import(pathToFileURL(sentencePath).href);
   const storage = await import(pathToFileURL(storagePath).href);
 
+  const sentenceOne = "我们一起学习中文。";
+  const sentenceOneTokens = sentence.tokenizeChineseSentence(sentenceOne, ["我们", "一起", "学习", "中文"]);
+  assert.deepEqual(sentenceOneTokens, ["我们", "一起", "学习", "中文", "。"]);
+  assert.equal(sentenceOneTokens.join(""), sentenceOne, "Tokenization must preserve the original sentence exactly.");
+  const sentenceTwo = "我爱中国！";
+  const sentenceTwoTokens = sentence.tokenizeChineseSentence(sentenceTwo, ["我", "爱", "中国"]);
+  assert.deepEqual(sentenceTwoTokens, ["我", "爱", "中国", "！"]);
+  assert.equal(sentenceTwoTokens.join(""), sentenceTwo);
   const fresh = review.createReview(1001);
   assert.equal(fresh.state, "learning");
   assert.equal(fresh.correctCount, 0);
@@ -106,7 +116,7 @@ try {
     if (backupWindow === undefined) delete globalThis.window;
     else globalThis.window = backupWindow;
   }
-  console.log("Learning logic validation passed: review intervals, mastery states, Again handling, rest-day streaks, legacy ID migration, and missed-day resets.");
+  console.log("Learning logic validation passed: review intervals, mastery states, sentence tokenization, Again handling, rest-day streaks, legacy ID migration, and missed-day resets.");
 } catch (error) {
   console.error("Learning logic validation failed:");
   console.error(error);

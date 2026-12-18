@@ -1,6 +1,6 @@
 export type GameProgress = {
   learnedIds:number[]; backlogIds:number[]; exp:number; goal:number; correct:number; attempts:number;
-  listeningCorrect:number; listeningAttempts:number; grammarCorrect:number; grammarAttempts:number; writingAttempts:number; writingRecognized:number; writingPracticedIds:number[]; writingNeedsPracticeIds:number[]; restDays:number[]; streak:number; lastStudyDate:string;
+  listeningCorrect:number; listeningAttempts:number; grammarCorrect:number; grammarAttempts:number; writingAttempts:number; writingRecognized:number; writingPracticedIds:number[]; writingNeedsPracticeIds:number[]; sentenceCorrect:number; sentenceAttempts:number; todaySentenceCorrect:number; weekSentenceCorrect:number; restDays:number[]; streak:number; lastStudyDate:string;
   todayCount:number; todayDate:string; todayReviewCount:number; todayReviewedIds:number[]; todayListeningCorrect:number; todayGrammarCorrect:number;
   coins:number; hintTokens:number; claimedQuestIds:string[]; ownedCosmeticIds:string[]; equippedOutfitId:string|null; equippedAccessoryId:string|null; giftInventory:Record<string,number>;
   weekKey:string; weekNewWords:number; weekReviewedIds:number[]; weekListeningCorrect:number; weekGrammarCorrect:number; weeklyClaimedQuestIds:string[];
@@ -19,7 +19,7 @@ export function getWeekKey(date=new Date()):string {
  const week=1+Math.round((thursday.getTime()-firstThursday.getTime())/604800000);
  return `${weekYear}-W${String(week).padStart(2,"0")}`;
 }
-const defaults=():GameProgress=>({learnedIds:[],backlogIds:[],exp:0,goal:7,correct:0,attempts:0,listeningCorrect:0,listeningAttempts:0,grammarCorrect:0,grammarAttempts:0,writingAttempts:0,writingRecognized:0,writingPracticedIds:[],writingNeedsPracticeIds:[],restDays:[0,6],streak:0,lastStudyDate:"",todayCount:0,todayDate:todayKey(),todayReviewCount:0,todayReviewedIds:[],todayListeningCorrect:0,todayGrammarCorrect:0,coins:0,hintTokens:0,claimedQuestIds:[],ownedCosmeticIds:[],equippedOutfitId:null,equippedAccessoryId:null,giftInventory:{},weekKey:getWeekKey(),weekNewWords:0,weekReviewedIds:[],weekListeningCorrect:0,weekGrammarCorrect:0,weeklyClaimedQuestIds:[]});
+const defaults=():GameProgress=>({learnedIds:[],backlogIds:[],exp:0,goal:7,correct:0,attempts:0,listeningCorrect:0,listeningAttempts:0,grammarCorrect:0,grammarAttempts:0,writingAttempts:0,writingRecognized:0,writingPracticedIds:[],writingNeedsPracticeIds:[],sentenceCorrect:0,sentenceAttempts:0,todaySentenceCorrect:0,weekSentenceCorrect:0,restDays:[0,6],streak:0,lastStudyDate:"",todayCount:0,todayDate:todayKey(),todayReviewCount:0,todayReviewedIds:[],todayListeningCorrect:0,todayGrammarCorrect:0,coins:0,hintTokens:0,claimedQuestIds:[],ownedCosmeticIds:[],equippedOutfitId:null,equippedAccessoryId:null,giftInventory:{},weekKey:getWeekKey(),weekNewWords:0,weekReviewedIds:[],weekListeningCorrect:0,weekGrammarCorrect:0,weeklyClaimedQuestIds:[]});
 function storage():Storage|null { try{return typeof window==="undefined"?null:window.localStorage;}catch{return null;} }
 export function loadProgress():GameProgress {
  try {
@@ -41,6 +41,10 @@ export function loadProgress():GameProgress {
    writingRecognized:Number.isFinite(parsed.writingRecognized)?Math.max(0,Number(parsed.writingRecognized)):0,
    writingPracticedIds:Array.isArray(parsed.writingPracticedIds)?[...new Set(parsed.writingPracticedIds.filter((id):id is number=>Number.isInteger(id)&&id>0).map(id=>LEGACY_ID_MAP[id]??id))]:[],
    writingNeedsPracticeIds:Array.isArray(parsed.writingNeedsPracticeIds)?[...new Set(parsed.writingNeedsPracticeIds.filter((id):id is number=>Number.isInteger(id)&&id>0).map(id=>LEGACY_ID_MAP[id]??id))]:[],
+   sentenceCorrect:Number.isFinite(parsed.sentenceCorrect)?Math.max(0,Number(parsed.sentenceCorrect)):0,
+   sentenceAttempts:Number.isFinite(parsed.sentenceAttempts)?Math.max(0,Number(parsed.sentenceAttempts)):0,
+   todaySentenceCorrect:Number.isFinite(parsed.todaySentenceCorrect)?Math.max(0,Number(parsed.todaySentenceCorrect)):0,
+   weekSentenceCorrect:Number.isFinite(parsed.weekSentenceCorrect)?Math.max(0,Number(parsed.weekSentenceCorrect)):0,
    restDays:Array.isArray(parsed.restDays)&&new Set(parsed.restDays.filter((v):v is number=>Number.isInteger(v)&&v>=0&&v<=6)).size===2?[...new Set(parsed.restDays.filter((v):v is number=>Number.isInteger(v)&&v>=0&&v<=6))].slice(0,2):[0,6],
    streak:Number.isFinite(parsed.streak)?Math.max(0,Number(parsed.streak)):0,
    lastStudyDate:typeof parsed.lastStudyDate==="string"?parsed.lastStudyDate:"",

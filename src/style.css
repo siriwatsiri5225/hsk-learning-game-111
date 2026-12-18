@@ -257,3 +257,44 @@
 .writing-insight-stats span{padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fffdfa;color:#898277;font-size:8px}
 .writing-insight-stats b{color:#856e49;font:700 11px "DM Sans",sans-serif;margin-left:5px}
 @media(max-width:520px){.writing-practice-card{padding:13px}.writing-practice-heading{flex-direction:column}.writing-practice-word-hanzi{font-size:34px}.writing-practice-rating{display:grid;grid-template-columns:1fr 1fr}.writing-practice-rating button{padding:10px 6px}}
+
+/* Sentence construction practice */
+.sentence-builder-card{display:grid;gap:13px;padding:19px}
+.sentence-builder-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sentence-builder-header h2{margin:4px 0;color:var(--navy);font-size:17px}
+.sentence-builder-header p{margin:4px 0 0;color:#8b867c;font-size:9px;line-height:1.7}
+.sentence-builder-count{white-space:nowrap;border:1px solid #e6ddcc;border-radius:18px;padding:6px 10px;color:#967b50;font:600 10px "DM Sans",sans-serif}
+.sentence-target-word{display:flex;align-items:center;gap:13px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#faf7f0}
+.sentence-target-word>strong{font:36px "Noto Serif SC",serif;color:var(--navy)}
+.sentence-target-word>div{display:grid;gap:3px}
+.sentence-target-word b{font-size:12px;color:#92784e}
+.sentence-target-word span{font-size:10px;color:#555f6e}
+.sentence-target-word small{font-size:8px;color:#928c80}
+.sentence-answer-area,.sentence-piece-area{display:grid;gap:8px}
+.sentence-answer-area>small{font-size:9px;color:#8e887c}
+.sentence-answer-line{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:70px;padding:10px;border:1px dashed #cdbb99;border-radius:9px;background:#fffdf8}
+.sentence-answer-line>button,.sentence-pieces>button{border:1px solid #e5ddce;border-radius:7px;background:#fff;padding:9px 10px;color:#3e4a5c;font:16px "Noto Serif SC",serif}
+.sentence-answer-line>span{font-size:9px;color:#b0a99c}
+.sentence-piece-heading{display:flex;justify-content:space-between;font-size:9px;color:#8a8479}
+.sentence-pieces{display:flex;flex-wrap:wrap;gap:7px;padding:10px;border-radius:9px;background:#f5f1e8}
+.sentence-pieces>button:disabled{opacity:.32}
+.sentence-feedback{display:grid;gap:6px;padding:12px;border:1px solid #e7dfd1;border-radius:8px;background:#fffdfa}
+.sentence-feedback.correct{border-color:#c7d6c6;background:#f5faf3}
+.sentence-feedback.incorrect{border-color:#e5cac6;background:#fcf5f2}
+.sentence-feedback b{font-size:10px;color:#526b54}
+.sentence-feedback.incorrect b{color:#9b5e54}
+.sentence-feedback strong{font:21px "Noto Serif SC",serif;color:var(--navy)}
+.sentence-feedback span{font-size:10px;color:#92784e}
+.sentence-feedback small{font-size:9px;color:#827c72;line-height:1.7}
+.sentence-builder-actions{display:flex;flex-wrap:wrap;gap:8px}
+.sentence-builder-actions button,.sentence-result button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:9px 11px;color:#726a5c;font-size:9px}
+.sentence-builder-actions button.primary{margin-left:auto;background:#283851;border-color:#283851;color:#fff}
+.sentence-builder-actions button:disabled{opacity:.42;cursor:not-allowed}
+.sentence-builder-note{margin:0;color:#9a9386;font-size:8px;line-height:1.7}
+.sentence-result{align-items:center;text-align:center;padding:30px}
+.sentence-builder-kicker{font:600 9px "DM Sans",sans-serif;letter-spacing:1.3px;color:#a18a60}
+.sentence-result-score{font:700 48px "DM Sans",sans-serif;color:#293951;margin:8px 0}
+.sentence-result-score span{font-size:18px;color:#a18a60}
+.sentence-result h2{margin:0;color:var(--navy);font-size:18px}
+.sentence-result p{font-size:9px;color:#8e887d}
+@media(max-width:520px){.sentence-builder-card{padding:13px}.sentence-builder-header{flex-direction:column}.sentence-target-word>strong{font-size:31px}.sentence-builder-actions{display:grid;grid-template-columns:1fr 1fr}.sentence-builder-actions button.primary{margin-left:0;grid-column:1/-1;justify-content:center}}
