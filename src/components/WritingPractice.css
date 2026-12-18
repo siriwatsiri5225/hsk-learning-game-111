@@ -87,3 +87,5 @@
 @media(max-width:760px){.writing-workspace{grid-template-columns:1fr}.writing-character-panel{min-height:310px}.writing-hanzi-target{height:250px}.writing-memory-grid,.writing-rules-grid,.writing-stroke-types{grid-template-columns:1fr}}
 @media(max-width:420px){.writing-practice-heading{display:grid}.writing-practice-count{justify-self:start}.writing-practice-word-hanzi{font-size:34px}.writing-practice-rating{flex-direction:column}.writing-stroke-actions button{flex:1}.writing-character-panel{min-height:290px}}
 @media(prefers-reduced-motion:reduce){.writing-spin{animation:none}}
+
+.writing-retry-button{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:7px 10px;border:1px solid #e2d5c0;border-radius:7px;background:#fff9ed;color:#8b7046;font-size:9px}
