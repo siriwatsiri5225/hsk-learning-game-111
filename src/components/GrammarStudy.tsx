@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, CircleHelp, RotateCcw, Sparkles } from "lucide-react";
 import { hsk1Grammar, hsk2Grammar, type GrammarLesson } from "../data/grammar";
 import { hsk1GrammarSyllabus, type GrammarSyllabusPoint } from "../data/grammarSyllabus";
@@ -45,6 +45,7 @@ export default function GrammarStudy({ onComplete }: Props) {
   const [level, setLevel] = useState<AvailableLevel>(1);
   const [category, setCategory] = useState("ทั้งหมด");
   const [expandedId, setExpandedId] = useState("G01");
+  const [scrollToLesson, setScrollToLesson] = useState(false);
   const [questions, setQuestions] = useState<GrammarLesson[]>([]);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -106,7 +107,16 @@ export default function GrammarStudy({ onComplete }: Props) {
     setCategory("ทั้งหมด");
     setExpandedId(lessonId);
     setMode("library");
+    setScrollToLesson(true);
   }
+
+  useEffect(() => {
+    if (!scrollToLesson || mode !== "library" || level !== 1) return;
+    const lesson = document.querySelector<HTMLElement>(`[data-grammar-lesson="${expandedId}"]`);
+    if (!lesson) return;
+    lesson.scrollIntoView({ behavior: "smooth", block: "start" });
+    setScrollToLesson(false);
+  }, [scrollToLesson, mode, level, expandedId]);
 
   if (mode === "result") {
     const percent = Math.round((resultScore / Math.max(1, questions.length)) * 100);
@@ -231,7 +241,7 @@ export default function GrammarStudy({ onComplete }: Props) {
         {visibleLessons.map((lesson) => {
           const expanded = expandedId === lesson.id;
           return (
-            <article className={expanded ? "grammar-lesson expanded" : "grammar-lesson"} key={lesson.id}>
+            <article data-grammar-lesson={lesson.id} className={expanded ? "grammar-lesson expanded" : "grammar-lesson"} key={lesson.id}>
               <button className="grammar-lesson-trigger" aria-expanded={expanded} onClick={() => setExpandedId(expanded ? "" : lesson.id)}>
                 <span className="grammar-lesson-number">{lesson.id}</span>
                 <span className="grammar-lesson-title"><b>{lesson.title}</b><small>{lesson.category}</small></span>
