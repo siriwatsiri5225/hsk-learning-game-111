@@ -113,3 +113,14 @@
 - **Lesson organisation:** 73 focused lessons are linked to the 96 syllabus points. Closely related subpoints share a compact lesson rather than creating repetitive screens. The player can open any syllabus point directly from the topic map.
 - **Editorial boundary:** Thai titles and explanations, patterns, pinyin, learner-facing example translations, quizzes, feedback, and lesson links are original study aids written for this app. They are not official translations, official example-answer keys, or official exam questions.
 - **Verification:** CI checks 73 lesson records, required lesson fields, at least two example sentences with pinyin and Thai glosses, four distinct quiz choices, 96 ordered topic IDs, category totals, and valid links from every topic to an existing lesson. This automated validation does not replace professional Chinese-language review of grammar nuance and naturalness.
+
+
+- HSK 6 progress update: entries 4601–4740 now have Thai draft glosses and Thai example-sentence translations (140/1,800). Entries 4741–6400 remain English pending Thai localization. These translations are AI-authored study drafts and require qualified editorial review.
+
+## Chinese stroke-order and handwriting practice
+
+- **Animation and quiz library:** [Hanzi Writer](https://hanziwriter.org/) is an open-source JavaScript library for character stroke-order animation and interactive handwriting quizzes. Its library code is MIT licensed; project source: https://github.com/chanind/hanzi-writer
+- **Stroke-path data:** character paths are loaded at runtime from the [hanzi-writer-data package](https://www.jsdelivr.com/package/npm/hanzi-writer-data). The package documents that this data is derived from the [Make Me a Hanzi project](https://github.com/skishore/makemeahanzi) and carries a separate data license (Arphic Public License; see the package's license file). Do not treat the data license as identical to the Hanzi Writer library's MIT license.
+- **Runtime behavior:** the writing lesson loads character stroke paths from jsDelivr when a learner opens a character. Internet access is required; stroke-path files are not bundled for offline use in this release.
+- **Learning support:** the lesson shows stroke sequence, individual stroke animations, and a draw-along quiz; it also provides general stroke-order principles, basic stroke-form explanations, memory techniques, and spaced recall suggestions. The app's Thai explanations are original study guidance, not official HSK teaching material.
+- **Accuracy note:** stroke order follows the referenced Hanzi Writer data. Stroke-order conventions can contain character-specific exceptions, so the animation for the selected character takes precedence over general mnemonic rules.
