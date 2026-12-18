@@ -79,6 +79,9 @@ if (mappingBlock) {
     assert(validChoiceKeys.has(key), `Character relationship effect references an unknown story choice: ${key}.`);
   }
 }
+assert(player.includes('contentVersion: 2'), "Story save version is missing.");
+assert(player.includes('parsed.completed === true && parsed.contentVersion !== 2'), "Completed Chapter 1 saves are not migrated into Chapter 2.");
+assert(player.includes('migratedCompletedChapterOne ? lineLimit'), "Completed Chapter 1 saves do not resume from the old final scene.");
 assert(player.includes("onRelationshipChange?.(relationships)"), "Story relationship changes are not synchronized to the app.");
 assert(app.includes("onRelationshipChange={setRelationshipScores}"), "App does not receive relationship updates from the story.");
 if (errors.length) {

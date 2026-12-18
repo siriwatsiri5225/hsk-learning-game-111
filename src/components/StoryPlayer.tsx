@@ -68,6 +68,16 @@ const choiceBondChanges: Record<string, Partial<Record<CharacterBondId, number>>
   "rainy-evening:share-umbrella": { "lin-yuqi": 1 },
   "system-message:press-kai": { "chen-kai": -1 },
   "system-message:trust-team": { "yuqi-kai": 1, "chen-kai": 2, "lin-meiling": 1 },
+  "study-group:share-task": { "meiling-chen": 1, "lin-meiling": 1 },
+  "study-group:ask-kai": { "chen-kai": 1, "meiling-kai": 1 },
+  "festival-committee:lead-poster": { "meiling-yuqi": 1, "yuqi-kai": 1 },
+  "festival-committee:quiet-support": { "lin-yuqi": 1, "lin-meiling": 1 },
+  "hidden-archive:trust-chen": { "meiling-chen": 1, "chen-kai": 1 },
+  "hidden-archive:compare-clues": { "chen-kai": 1, "lin-chen": 1 },
+  "festival-stage:speak-on-stage": { "lin-yuqi": 1 },
+  "festival-stage:invite-friend": { "lin-yuqi": 1 },
+  "next-page:read-message": { "chen-kai": 1 },
+  "next-page:show-everyone": { "lin-meiling": 1, "meiling-yuqi": 1, "yuqi-kai": 1 },
 };
 
 function bondLabel(score: number): string {

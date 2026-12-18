@@ -233,7 +233,8 @@ export const chapterOne: StoryScene[] = [
       { speaker: "meiling", text: "我们一起完成这个项目吧。", chinese: "我们一起完成这个项目吧。", pinyin: "Wǒmen yìqǐ wánchéng zhège xiàngmù ba.", translation: "พวกเรามาทำโครงการนี้ให้เสร็จด้วยกันเถอะ" },
       { speaker: "chen", text: "我负责整理资料。", chinese: "我负责整理资料。", pinyin: "Wǒ fùzé zhěnglǐ zīliào.", translation: "ฉันรับหน้าที่จัดเรียงข้อมูล" },
       { speaker: "protagonist", text: "ฉันยังไม่คล่องเรื่องอ่านเอกสาร แต่คราวนี้อยากลองรับผิดชอบงานสักส่วนด้วยตัวเอง" },
-      { speaker: "meiling", text: "别担心，我会帮你。", chinese: "别担心，我会帮你。", pinyin: "Bié dānxīn, wǒ huì bāng nǐ.", translation: "ไม่ต้องกังวล ฉันจะช่วยนายเอง" }
+      { speaker: "meiling", text: "别担心，我会帮你。", chinese: "别担心，我会帮你。", pinyin: "Bié dānxīn, wǒ huì bāng nǐ.", translation: "ไม่ต้องกังวล ฉันจะช่วยนายเอง" },
+      { speaker: "meiling", text: "我们先分工吧。", chinese: "我们先分工吧。", pinyin: "Wǒmen xiān fēngōng ba.", translation: "เรามาแบ่งหน้าที่กันก่อนเถอะ" }
     ],
     choices: [
       { id: "share-task", label: "ขอรับหน้าที่สรุปข้อมูล แล้วให้เหม่ยหลิงช่วยตรวจ", reaction: "เหม่ยหลิงเห็นว่าคุณกล้ารับผิดชอบมากขึ้น ส่วนเฉินเริ่มส่งเอกสารให้คุณอ่าน", affinity: { meiling: 2, chen: 1 } },
