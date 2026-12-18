@@ -503,7 +503,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
                 {filteredWords.length > pageSize && <button className="vs-load-more" onClick={() => setPageSize((value) => value + 60)}>แสดงเพิ่มอีก 60 คำ · เหลือ {filteredWords.length - pageSize} คำ</button>}
               </>
             )}
-            <div className="vs-library-foot">HSK 1 มีคำแปลความหมายไทยและประโยคตัวอย่างไทยฉบับร่าง 300 รายการ · HSK 2 มีคำแปลไทยฉบับร่าง 200 คำ · HSK 3 มีคำแปลไทยฉบับร่าง 500 คำ · HSK 4 แปลไทยฉบับร่างครบ 1,000/1,000 คำ · ทุกคำแปลยังต้องตรวจทาน · HSK 5 แปลไทยฉบับร่างแล้ว 400/1,600 คำ · HSK 6 ยังแสดงคำอธิบายภาษาอังกฤษจากแหล่งข้อมูล</div>
+            <div className="vs-library-foot">HSK 1 มีคำแปลความหมายไทยและประโยคตัวอย่างไทยฉบับร่าง 300 รายการ · HSK 2 มีคำแปลไทยฉบับร่าง 200 คำ · HSK 3 มีคำแปลไทยฉบับร่าง 500 คำ · HSK 4 แปลไทยฉบับร่างครบ 1,000/1,000 คำ · ทุกคำแปลยังต้องตรวจทาน · HSK 5 แปลไทยฉบับร่างแล้ว 450/1,600 คำ · HSK 6 ยังแสดงคำอธิบายภาษาอังกฤษจากแหล่งข้อมูล</div>
           </div>
         </>
       )}

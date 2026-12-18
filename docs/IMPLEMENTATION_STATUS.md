@@ -12,6 +12,7 @@
 | HSK 1–6 data structure | Implemented · CI validated | 5,400 records; ตรวจจำนวน, ID, ระดับ และ field หลัก |
 | Thai localisation | Incomplete | 2,450 Thai AI drafts need review; 2,950 records remain English |
 | Vocabulary Studio | Implemented · CI build | เลือกระดับ/หลายระดับ, ค้นหา, ตัวกรอง, เลือกคำ, study sets |
+| Situation-based learning | Implemented · data validated | 8 curated scenarios filter the selected HSK 1–6 vocabulary by tags; tested against all 5,400 records |
 | Practice: vocabulary | Implemented · CI build | สุ่มจากคลังระดับที่เลือก; คำแปลอังกฤษ/ฉบับร่างมีป้ายกำกับ |
 | Practice: listening | Implemented · CI build | ใช้ browser speech synthesis ไม่ใช่เสียงเจ้าของภาษา/ไฟล์เสียงบันทึก |
 | Practice: handwriting | Implemented · CI build | canvas คัดตามเงาตัวอย่าง; ประเมินตนเอง; ไม่มีการรู้จำลายมือ/ตรวจลำดับขีด |
@@ -41,8 +42,9 @@
 4. `validate-grammar.mjs`
 5. `validate-hsk-levels.mjs`
 6. `validate-save-backup.mjs`
-7. TypeScript `tsc --noEmit`
-8. Vite production build
+7. `validate-learning-paths.mjs`
+8. TypeScript `tsc --noEmit`
+9. Vite production build
 
 CI ผ่านหมายถึงขั้นตอนเหล่านี้ผ่านสำหรับ Commit ที่ระบุเท่านั้น ไม่ได้ยืนยันการทำงานทุกปุ่มในเบราว์เซอร์
 
