@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, CircleHelp, RotateCcw, Sparkles } from "lucide-react";
 import { hsk1Grammar, hsk2Grammar, type GrammarLesson } from "../data/grammar";
 import { hsk1GrammarSyllabus, type GrammarSyllabusPoint } from "../data/grammarSyllabus";
+import { hsk2GrammarSyllabus } from "../data/grammarSyllabusHsk2";
 import "./GrammarSyllabus.css";
 
 type Mode = "library" | "quiz" | "result";
@@ -31,6 +32,15 @@ const hsk1SyllabusGroups: { category: string; points: GrammarSyllabusPoint[] }[]
   }, new Map<string, GrammarSyllabusPoint[]>()).entries(),
 ).map(([category, points]) => ({ category, points }));
 
+const hsk2SyllabusGroups: { category: string; points: GrammarSyllabusPoint[] }[] = Array.from(
+  hsk2GrammarSyllabus.reduce((groups, point) => {
+    const group = groups.get(point.category) ?? [];
+    group.push(point);
+    groups.set(point.category, group);
+    return groups;
+  }, new Map<string, GrammarSyllabusPoint[]>()).entries(),
+).map(([category, points]) => ({ category, points }));
+
 function shuffle<T>(items: T[]): T[] {
   const output = [...items];
   for (let i = output.length - 1; i > 0; i -= 1) {
@@ -53,6 +63,8 @@ export default function GrammarStudy({ onComplete }: Props) {
   const [resultScore, setResultScore] = useState(0);
 
   const activeLessons = grammarByLevel[level];
+  const activeSyllabusGroups = level === 1 ? hsk1SyllabusGroups : hsk2SyllabusGroups;
+  const activeSyllabusCount = level === 1 ? hsk1GrammarSyllabus.length : hsk2GrammarSyllabus.length;
   const categories = useMemo(
     () => ["ทั้งหมด", ...new Set(activeLessons.map((lesson) => lesson.category))],
     [activeLessons],
@@ -103,7 +115,7 @@ export default function GrammarStudy({ onComplete }: Props) {
   }
 
   function openSyllabusLesson(lessonId: string) {
-    setLevel(1);
+    setLevel(lessonId.startsWith("G") ? 1 : 2);
     setCategory("ทั้งหมด");
     setExpandedId(lessonId);
     setMode("library");
@@ -201,34 +213,32 @@ export default function GrammarStudy({ onComplete }: Props) {
         ))}
       </div>
 
-      {level === 1 && (
-        <section className="grammar-syllabus-panel" aria-label="แผนผังไวยากรณ์ HSK 1">
-          <div className="grammar-syllabus-heading">
-            <div><b>แผนผังหัวข้อ HSK 1</b><small>เลือกหัวข้อเพื่อเปิดบทเรียนได้ทันที</small></div>
-            <span>70 จุด · 7 หมวด</span>
-          </div>
-          <div className="grammar-syllabus-groups">
-            {hsk1SyllabusGroups.map((group, index) => (
-              <details className="grammar-syllabus-group" key={group.category} open={index === 0}>
-                <summary><b>{group.category}</b><span>{group.points.length} หัวข้อ</span></summary>
-                <div className="grammar-syllabus-points">
-                  {group.points.map((point) => (
-                    <button key={point.id} type="button" onClick={() => openSyllabusLesson(point.lessonId)}>
-                      <span className="grammar-syllabus-number">{point.id.slice(1)}</span>
-                      <span className="grammar-syllabus-title">{point.title}</span>
-                      <small>เปิดบทเรียน <ArrowRight size={12}/></small>
-                    </button>
-                  ))}
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>
-      )}
+      <section className="grammar-syllabus-panel" aria-label={`แผนผังไวยากรณ์ HSK ${level}`}>
+        <div className="grammar-syllabus-heading">
+          <div><b>แผนผังหัวข้อ HSK {level}</b><small>แตะหัวข้อเพื่อเปิดบทเรียนที่เกี่ยวข้องได้ทันที</small></div>
+          <span>{activeSyllabusCount} จุด · {activeSyllabusGroups.length} หมวด</span>
+        </div>
+        <div className="grammar-syllabus-groups">
+          {activeSyllabusGroups.map((group, index) => (
+            <details className="grammar-syllabus-group" key={group.category} open={index === 0}>
+              <summary><b>{group.category}</b><span>{group.points.length} หัวข้อ</span></summary>
+              <div className="grammar-syllabus-points">
+                {group.points.map((point) => (
+                  <button key={point.id} type="button" onClick={() => openSyllabusLesson(point.lessonId)}>
+                    <span className="grammar-syllabus-number">{point.id.replace(/\\D/g, "")}</span>
+                    <span className="grammar-syllabus-title">{point.title}</span>
+                    <small>เปิดบทเรียน <ArrowRight size={12}/></small>
+                  </button>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
 
       <div className="grammar-level-summary">
         <strong>HSK {level} · {activeLessons.length} บทเรียน</strong>
-        <span>{level === 1 ? "พื้นฐานการสร้างประโยค คำถาม คำช่วย จำนวน และตำแหน่ง" : "การเปรียบเทียบ ส่วนเสริมกริยา การเชื่อมเหตุผล และลำดับเหตุการณ์"}</span>
+        <span>{level === 1 ? "พื้นฐานการสร้างประโยค คำถาม คำช่วย จำนวน และตำแหน่ง" : "คำ วลี ส่วนประกอบประโยค รูปประโยคเปรียบเทียบ และประโยคเชื่อมเหตุผล"}</span>
       </div>
 
       <div className="grammar-category-list">
@@ -269,8 +279,8 @@ export default function GrammarStudy({ onComplete }: Props) {
         })}
       </div>
 
-      <div className="grammar-scope-note">HSK 1 มีบทเรียนเชื่อมกับรายการหัวข้อ 70 จุด · HSK 2 มีบทเรียนเริ่มต้น 15 บท (ยังไม่ครบหลักสูตร) · HSK 3–6 กำลังจัดทำ คำอธิบายและตัวอย่างภาษาไทยเป็นเนื้อหาช่วยเรียนที่เรียบเรียงขึ้น ไม่ใช่คำแปลทางการ</div>
-      <button className="grammar-back-top" onClick={() => { setCategory("ทั้งหมด"); setExpandedId(level === 1 ? "G01" : "H2-01"); }}><ArrowLeft size={13}/> กลับหัวข้อแรก</button>
+      <div className="grammar-scope-note">HSK 1 เชื่อมกับแผนผัง 70 จุด · HSK 2 มีแผนผัง 72 จุดและ 76 บทเรียนย่อย · HSK 3–6 กำลังจัดทำ คำอธิบายและตัวอย่างภาษาไทยเป็นเนื้อหาช่วยเรียนที่เรียบเรียงขึ้น ไม่ใช่คำแปลทางการ</div>
+      <button className="grammar-back-top" onClick={() => { setCategory("ทั้งหมด"); setExpandedId(level === 1 ? "G01" : "H2-01"); setScrollToLesson(true); }}><ArrowLeft size={13}/> กลับหัวข้อแรก</button>
     </section>
   );
 }
