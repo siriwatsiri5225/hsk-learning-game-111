@@ -92,3 +92,13 @@
 
 
 
+
+
+## HSK 3 grammar learning content
+
+- **Primary curriculum reference:** 《HSK 考试大纲》 / *Syllabus for the Chinese Proficiency Test*, published by the Center for Language Education and Cooperation in November 2025 and effective from July 2026. The HSK Level 3 grammar table is printed on pages 389–391 of the official PDF: https://download.chinesetest.cn/newhsk-site/Syllabus/H_DG_1110.pdf
+- **Outline transcription used for cross-checking:** [krmanik/HSK-3.0 — New HSK (2025), HSK Grammar, HSK 3](https://github.com/krmanik/HSK-3.0/blob/main/New%20HSK%20%282025%29/HSK%20Grammar/HSK%203.txt). This is a third-party transcription of the official table, not the publisher.
+- **Local organisation:** the app maps 96 Level 3 topic points into 7 expandable groups (2 morpheme points, 29 word-class points, 12 phrase points, 10 fixed-pattern points, 11 sentence-component points, 30 sentence-type points, and 2 number-expression points). H3S001–H3S096 are project-local navigation keys, not official numbering.
+- **Lesson organisation:** 73 focused lessons are linked to the 96 syllabus points. Closely related subpoints share a compact lesson rather than creating repetitive screens. The player can open any syllabus point directly from the topic map.
+- **Editorial boundary:** Thai titles and explanations, patterns, pinyin, learner-facing example translations, quizzes, feedback, and lesson links are original study aids written for this app. They are not official translations, official example-answer keys, or official exam questions.
+- **Verification:** CI checks 73 lesson records, required lesson fields, at least two example sentences with pinyin and Thai glosses, four distinct quiz choices, 96 ordered topic IDs, category totals, and valid links from every topic to an existing lesson. This automated validation does not replace professional Chinese-language review of grammar nuance and naturalness.
