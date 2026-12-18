@@ -18,7 +18,7 @@
 .writing-character-panel{position:relative;min-height:330px;border:1px solid #e7dfd1;border-radius:12px;background:#fffdf8;padding:12px;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;overflow:hidden}
 .writing-character-label{display:flex;width:100%;justify-content:space-between;align-items:center;font-size:9px;color:#8c806b;letter-spacing:.4px}
 .writing-character-label b{font:24px "Noto Serif SC",serif;color:#b99a62}
-.writing-hanzi-target{width:min(100%,270px);height:270px;display:grid;place-items:center;touch-action:pan-y}
+.writing-hanzi-target{width:min(100%,270px);height:270px;display:grid;place-items:center;touch-action:none}
 .writing-hanzi-target svg{max-width:100%;max-height:100%;overflow:visible}
 .writing-overlay-message{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;gap:8px;align-items:center;padding:10px 13px;background:#fffdf0ed;border:1px solid #e8ddc8;border-radius:8px;color:#86714c;font-size:10px;white-space:nowrap}
 .writing-overlay-message.writing-error{color:#a65b52;white-space:normal;max-width:85%;text-align:center}
