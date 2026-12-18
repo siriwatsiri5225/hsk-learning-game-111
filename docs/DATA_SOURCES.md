@@ -88,3 +88,11 @@
 - The first 300 HSK 5 translations are AI-authored drafts and require qualified editorial review before formal educational use.
 
 - HSK 5 progress update: entries 3001–3400 now have Thai draft glosses and Thai example-sentence translations (400/1,600). Entries 3401 onward and HSK 6 remain English pending Thai localization.
+
+
+## HSK 1 grammar outline
+
+- **Primary curriculum reference:** 《HSK 考试大纲》 / *Syllabus for the Chinese Proficiency Test*, published by the Center for Language Education and Cooperation in November 2025; the document's HSK 一级 grammar table is listed under the HSK 语法大纲 section (printed pages 383–385 in the edition used for this index). Official portal: https://www.chinesetest.cn/syllabus
+- **Local organisation:** The app represents the Level 1 table as 70 navigable topic rows grouped into 7 expandable categories. S001–S070 are project-local navigation keys, not official numbering.
+- **Editorial boundary:** Thai labels, explanations, examples, pinyin annotations, quiz questions, answer options, feedback, and links to the app's lessons are study aids written for this project. They are not official translations or official sample questions. HSK 2 currently contains 15 starter lessons and is not represented as full syllabus coverage; HSK 3–6 are still in progress.
+- **Verification note:** The app's automated check validates lesson records, example fields, four answer choices, category totals, and working lesson IDs. It does not replace review by a qualified Chinese-language instructor or a complete linguistic audit of each explanation.
