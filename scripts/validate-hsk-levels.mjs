@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const expected = new Map([[2,200],[3,500],[4,1000],[5,1600],[6,1800]]);
-const expectedThaiDrafts = new Map([[2,200],[3,500],[4,1000],[5,485],[6,45]]);
-const expectedEnglishPending = new Map([[5,1115],[6,1755]]);
+const expectedThaiDrafts = new Map([[2,200],[3,500],[4,1000],[5,485],[6,90]]);
+const expectedEnglishPending = new Map([[5,1115],[6,1710]]);
 const seen = new Set();
 const thaiDraftCounts = new Map();
 const englishPendingCounts = new Map();
