@@ -47,7 +47,7 @@
 .vs-save-form input{flex:1;min-width:0;border:1px solid #e2d8c6;border-radius:6px;background:#fff;padding:9px 10px;font:10px "Noto Sans Thai",sans-serif;color:#35445b}
 .vs-save-form button{border:0;border-radius:6px;background:#283954;color:#fff;padding:0 13px;font-size:9px}
 .vs-save-form button:last-child{background:transparent;color:#8a857b;padding:0 7px}
-.vs-filters{display:grid;grid-template-columns:minmax(210px,1.7fr) repeat(4,minmax(115px,1fr));gap:8px;margin-bottom:13px}
+.vs-filters{display:grid;grid-template-columns:minmax(210px,1.7fr) repeat(5,minmax(105px,1fr));gap:8px;margin-bottom:13px}
 .vs-search,.vs-filters>label:not(.vs-search){display:flex;align-items:center;gap:8px;border:1px solid #e8e1d6;background:#fff;border-radius:8px;padding:0 10px;min-width:0;color:#a18d68}
 .vs-search input{border:0;outline:0!important;flex:1;min-width:0;background:transparent;padding:10px 0;color:#3c4a5d;font:10px "Noto Sans Thai",sans-serif}
 .vs-search input::placeholder{color:#b3aea3}

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "validate:data": "node scripts/validate-vocabulary.mjs && node scripts/validate-story.mjs && node scripts/validate-learning-logic.mjs && node scripts/validate-grammar.mjs && node scripts/validate-hsk-levels.mjs && node scripts/validate-save-backup.mjs",
+    "validate:data": "node scripts/validate-vocabulary.mjs && node scripts/validate-story.mjs && node scripts/validate-learning-logic.mjs && node scripts/validate-grammar.mjs && node scripts/validate-hsk-levels.mjs && node scripts/validate-save-backup.mjs && node scripts/validate-learning-paths.mjs",
     "build": "npm run validate:data && tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0"
   },

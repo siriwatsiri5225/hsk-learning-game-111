@@ -4,6 +4,7 @@ import {
   Search, Shuffle, Volume2, X
 } from "lucide-react";
 import { vocabulary, type Vocabulary } from "../data/vocabulary";
+import { matchesSituation, situationTopics } from "../data/learningPaths.mjs";
 import type { ReviewStatus, WordReview } from "../utils/review";
 import "./VocabularyStudio.css";
 
@@ -95,6 +96,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
   const [loadError, setLoadError] = useState("");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
+  const [situation, setSituation] = useState("all");
   const [partOfSpeech, setPartOfSpeech] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [translationFilter, setTranslationFilter] = useState<"all" | "thai-draft" | "english">("all");
@@ -185,13 +187,14 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
       const hasEnglishSource = word.meaningLanguage === "en" || word.exampleMeaningLanguage === "en";
       return (!needle || searchable.includes(needle)) &&
         (category === "all" || word.category === category) &&
+        (situation === "all" || matchesSituation(word, situation)) &&
         (partOfSpeech === "all" || word.partOfSpeech === partOfSpeech) &&
         (statusFilter === "all" || status === statusFilter) &&
         (translationFilter === "all" || (translationFilter === "thai-draft" && hasThaiDraft) || (translationFilter === "english" && hasEnglishSource));
     });
-  }, [allWords, search, category, partOfSpeech, statusFilter, translationFilter, reviews]);
+  }, [allWords, search, category, situation, partOfSpeech, statusFilter, translationFilter, reviews]);
 
-  useEffect(() => { setPageSize(60); }, [search, category, partOfSpeech, statusFilter, translationFilter, levelKey]);
+  useEffect(() => { setPageSize(60); }, [search, category, situation, partOfSpeech, statusFilter, translationFilter, levelKey]);
 
   const selectedCountInPool = allWords.filter((word) => selectedIds.has(word.id)).length;
   const isLoading = loadingLevels.some((level) => effectiveLevels.includes(level));
@@ -205,6 +208,7 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
     setScope("selected");
     setSelectedIds(new Set(launchWordIds));
     setCategory("all");
+    setSituation("all");
     setPartOfSpeech("all");
     setStatusFilter("all");
     setSearch("");
@@ -467,8 +471,9 @@ export default function VocabularyStudio({ reviews, launchWordIds, onLaunchConsu
             </div>
             <div className="vs-filters">
               <label className="vs-search"><Search size={17}/><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="ค้นหาตัวจีน พินอิน หรือความหมาย"/>{search && <button onClick={() => setSearch("")}><X size={14}/></button>}</label>
-              <label><Filter size={14}/><select value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">ทุกหมวดหมู่</option>{categories.map((item) => <option key={item} value={item}>{topicName(item)}</option>)}</select></label>
-              <label><select value={partOfSpeech} onChange={(event) => setPartOfSpeech(event.target.value)}><option value="all">ชนิดคำทั้งหมด</option>{partOfSpeechOptions.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+              <label><Filter size={14}/><select value={category} onChange={(event) => setCategory(event.target.value)} aria-label="กรองตามหมวดหมู่"><option value="all">ทุกหมวดหมู่</option>{categories.map((item) => <option key={item} value={item}>{topicName(item)}</option>)}</select></label>
+              <label><select value={situation} onChange={(event) => setSituation(event.target.value)} aria-label="กรองตามสถานการณ์"><option value="all">ทุกสถานการณ์</option>{situationTopics.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+              <label><select value={partOfSpeech} onChange={(event) => setPartOfSpeech(event.target.value)} aria-label="กรองตามชนิดคำ"><option value="all">ชนิดคำทั้งหมด</option>{partOfSpeechOptions.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
               <label><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}><option value="all">ทุกสถานะการเรียน</option><option value="new">ยังไม่เรียน</option><option value="learning">กำลังเรียน</option><option value="reviewing">กำลังทบทวน</option><option value="known">รู้แล้ว</option><option value="mastered">เชี่ยวชาญ</option></select></label>
               <label><select value={translationFilter} onChange={(event) => setTranslationFilter(event.target.value as "all" | "thai-draft" | "english")}><option value="all">ทุกสถานะคำแปล</option><option value="thai-draft">คำแปลไทยฉบับร่าง</option><option value="english">ยังเป็นภาษาอังกฤษ</option></select></label>
             </div>
