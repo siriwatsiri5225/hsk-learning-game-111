@@ -1,0 +1,19 @@
+.grammar-syllabus-panel{margin:14px 0 18px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.72);overflow:hidden}
+.grammar-syllabus-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.grammar-syllabus-heading>div{display:grid;gap:3px;min-width:0}
+.grammar-syllabus-heading b{font-size:12px;color:var(--navy)}
+.grammar-syllabus-heading small{font-size:10px;color:#8d877c}
+.grammar-syllabus-heading>span{flex:none;border-radius:999px;background:#f2eee5;padding:5px 9px;color:#87775b;font-size:9px}
+.grammar-syllabus-group+ .grammar-syllabus-group{border-top:1px solid #eee9df}
+.grammar-syllabus-group>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;cursor:pointer;list-style:none;color:var(--navy);font-size:11px}
+.grammar-syllabus-group>summary::-webkit-details-marker{display:none}
+.grammar-syllabus-group>summary:after{content:"+";margin-left:4px;color:#a18a60;font-size:16px}
+.grammar-syllabus-group[open]>summary:after{content:"−"}
+.grammar-syllabus-group>summary span{margin-left:auto;color:#9a9386;font-size:9px;font-weight:400}
+.grammar-syllabus-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 10px 10px}
+.grammar-syllabus-points button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:7px;min-width:0;border:1px solid #eee9df;border-radius:8px;background:#fff;padding:8px;text-align:left;color:#55534e;cursor:pointer;transition:border-color .15s,background .15s}
+.grammar-syllabus-points button:hover{border-color:#c8b48d;background:#fcfaf6}
+.grammar-syllabus-number{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#f4f0e8;color:#9a8156;font:600 9px "DM Sans",sans-serif}
+.grammar-syllabus-title{font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.grammar-syllabus-points button small{display:flex;align-items:center;gap:3px;color:#a18a60;font-size:8px;white-space:nowrap}
+@media(max-width:620px){.grammar-syllabus-points{grid-template-columns:1fr}.grammar-syllabus-heading{padding:11px 12px}.grammar-syllabus-points button{grid-template-columns:25px minmax(0,1fr) auto;padding:9px}.grammar-syllabus-title{font-size:10px}}
