@@ -116,7 +116,7 @@ export default function WritingPractice({ words, onRate }: Props) {
         height: 260,
         padding: 18,
         showCharacter: !isQuiz,
-        showOutline: true,
+        showOutline: !isQuiz,
         strokeColor: "#263348",
         radicalColor: "#b99a62",
         outlineColor: "#e7dfd1",
