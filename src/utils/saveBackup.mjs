@@ -104,20 +104,19 @@ export function parseBackup(value) {
 export function getBackupStats(saves) {
   const read = (key) => {
     const raw = saves[key];
-    if (typeof raw !== "string") return {};
+    if (typeof raw !== "string") return null;
     try {
-      const parsed = JSON.parse(raw);
-      return isRecord(parsed) ? parsed : {};
+      return JSON.parse(raw);
     } catch {
-      return {};
+      return null;
     }
   };
   const progress = read("hsk-learning-game-progress");
   const reviews = read("hsk-learning-game-reviews");
   const sets = read("love-language-vocabulary-sets-v1");
   return {
-    learned: Array.isArray(progress.learnedIds) ? progress.learnedIds.length : 0,
-    reviews: Object.keys(reviews).length,
+    learned: isRecord(progress) && Array.isArray(progress.learnedIds) ? progress.learnedIds.length : 0,
+    reviews: isRecord(reviews) ? Object.keys(reviews).length : 0,
     studySets: Array.isArray(sets) ? sets.length : 0,
     sections: Object.keys(saves).length,
   };
