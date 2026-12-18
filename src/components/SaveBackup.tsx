@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import { Download, FileJson, ShieldCheck, Upload } from "lucide-react";
 import { SAVE_KEYS, getBackupStats, parseBackup } from "../utils/saveBackup.mjs";
-import type { BackupEnvelope, BackupStats } from "../utils/saveBackup.mjs";
+import type { BackupEnvelope, BackupStats, SaveKey } from "../utils/saveBackup.mjs";
 
 type PendingBackup = { fileName: string; backup: BackupEnvelope; stats: BackupStats };
 
