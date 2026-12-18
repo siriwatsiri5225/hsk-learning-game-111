@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Eraser, RotateCcw, SkipForward } from "lucide-react";
 import type { Vocabulary } from "../data/vocabulary";
 import type { ReviewStatus } from "../utils/review";
@@ -87,7 +87,7 @@ export default function WritingPractice({ words, onRate }: Props) {
     if (activeStroke) drawStroke(activeStroke);
   }, [currentWord, strokes, activeStroke]);
 
-  function pointFromEvent(event: React.PointerEvent<HTMLCanvasElement>): Point {
+  function pointFromEvent(event: PointerEvent<HTMLCanvasElement>): Point {
     const rect = event.currentTarget.getBoundingClientRect();
     return {
       x: Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)),
