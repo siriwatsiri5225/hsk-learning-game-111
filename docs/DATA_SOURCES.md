@@ -26,13 +26,14 @@
 - The HSK 2 and HSK 3 English source definitions are preserved in `sourceDefinition`; their learner-facing glosses and example translations have draft Thai localization. HSK 4–6 remain English and require Thai localization.
 - Before a formal release, cross-check all imported headwords and pinyin against the official November 2025 syllabus. The upstream dataset is a secondary transcription of that syllabus, not the official publisher.
 
-## HSK 1 grammar learning content
+## HSK grammar learning content
 
-- The project includes an initial set of 18 original Thai-language grammar lessons in `src/data/grammar.ts`.
-- Their scope is informed by the HSK 2025 syllabus grammar outline (HSK Level 1 section, printed page 383 onward) and publicly listed HSK 1 grammar categories.
-- Lesson explanations, Thai translations, examples and quiz questions are newly authored for this app; they are not copied from the third-party TSV dataset.
-- This is an introductory subset, not the complete official HSK 1 grammar inventory. Expand and cross-check the complete 70-point Level 1 outline before claiming full grammar coverage.
-- Each lesson is checked in CI for a unique ID, pattern, explanation, examples with pinyin and Thai translations, and a four-option quiz with an answer key.
+- **Primary curriculum reference:** the 2025 《HSK 考试大纲》 / *Syllabus for the Chinese Proficiency Test*, published by the Center for Language Education and Cooperation. Official syllabus portal: https://www.chinesetest.cn/syllabus
+- **HSK 1 coverage:** 70 project lessons mapped to 70 navigable topic points in 7 expandable groups. The official Level 1 grammar outline is used as the coverage checklist; S001–S070 are local navigation keys, not official item numbering.
+- **HSK 2 coverage:** 76 short lessons mapped to 72 navigable topic points in 7 expandable groups. The official grammar summary database lists Level 2 items in the 49–120 range; the app's H2S001–H2S072 are local navigation keys, not official item numbering. Official summary database: https://admin.chinesetest.cn/newhsk/standardsAction.do?content=&detail=&grammarproject=&leves=&means=getSummaryList&pager.offset=40&type=
+- **Additional reference transcription:** the public HSK 3.0 grammar outline in [krmanik/HSK-3.0](https://github.com/krmanik/HSK-3.0/tree/main/New%20HSK%20%282025%29/HSK%20Grammar) was used to cross-check Level 2 subtopics and example categories. It is a third-party transcription, not the official publisher.
+- **Editorial boundary:** Thai labels, lesson explanations, examples, pinyin annotations, quiz questions, answer options, feedback, and links to in-app lessons are study aids authored for this project. They are not official translations, official example sentences, or official exam questions.
+- **Verification:** CI checks lesson counts and IDs, required fields, two or more examples with pinyin and Thai glosses, four distinct answer choices, category totals, and syllabus links to existing lessons. These checks do not replace linguistic review by a qualified Chinese-language instructor.
 
 
 ## Thai localization progress — 17 December 2026
@@ -90,9 +91,4 @@
 - HSK 5 progress update: entries 3001–3400 now have Thai draft glosses and Thai example-sentence translations (400/1,600). Entries 3401 onward and HSK 6 remain English pending Thai localization.
 
 
-## HSK 1 grammar outline
 
-- **Primary curriculum reference:** 《HSK 考试大纲》 / *Syllabus for the Chinese Proficiency Test*, published by the Center for Language Education and Cooperation in November 2025; the document's HSK 一级 grammar table is listed under the HSK 语法大纲 section (printed pages 383–385 in the edition used for this index). Official portal: https://www.chinesetest.cn/syllabus
-- **Local organisation:** The app represents the Level 1 table as 70 navigable topic rows grouped into 7 expandable categories. S001–S070 are project-local navigation keys, not official numbering.
-- **Editorial boundary:** Thai labels, explanations, examples, pinyin annotations, quiz questions, answer options, feedback, and links to the app's lessons are study aids written for this project. They are not official translations or official sample questions. HSK 2 currently contains 15 starter lessons and is not represented as full syllabus coverage; HSK 3–6 are still in progress.
-- **Verification note:** The app's automated check validates lesson records, example fields, four answer choices, category totals, and working lesson IDs. It does not replace review by a qualified Chinese-language instructor or a complete linguistic audit of each explanation.
