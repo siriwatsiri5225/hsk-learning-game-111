@@ -248,8 +248,7 @@ export const hsk1Grammar: GrammarLesson[] = [
     question: "เติมคำ: 我的手机 ___ 房间里。",
     options: ["吗", "在", "都", "了"], answerIndex: 1,
     feedback: "在 ใช้ระบุตำแหน่งว่ามือถืออยู่ในห้อง"
-  }
-
+  },
   {
     id: "G19", title: "คำชี้เฉพาะ 这 / 那 กับลักษณนาม", category: "คำชี้เฉพาะ",
     pattern: "这 / 那 + ลักษณนาม + คำนาม",
@@ -605,6 +604,4 @@ export const hsk2Grammar: GrammarLesson[] = [
     options: ["可以", "昨天", "最", "过"], answerIndex: 0,
     feedback: "可以 วางหน้ากริยา 坐 เพื่อถามว่านั่งได้หรือไม่"
   }
-];
-
 ];
