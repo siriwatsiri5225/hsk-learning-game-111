@@ -221,7 +221,7 @@ export default function VocabularyLab({
           >
             <span>HSK {item}</span>
             <strong>{levelCounts[item] ?? 0}</strong>
-            <small>เป้าหมาย {levelTargets[item].toLocaleString("en-US")} คำ</small>
+            <small>รวมสะสม {levelTargets[item].toLocaleString("en-US")} คำ</small>
           </button>
         ))}
       </div>
