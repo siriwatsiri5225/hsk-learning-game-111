@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const expected = new Map([[2,200],[3,500],[4,1000],[5,1600],[6,1800]]);
-const expectedThaiDrafts = new Map([[2,200],[3,500],[4,1000],[5,1600],[6,1440]]);
-const expectedEnglishPending = new Map([[6,360]]);
+const expectedThaiDrafts = new Map([[2,200],[3,500],[4,1000],[5,1600],[6,1640]]);
+const expectedEnglishPending = new Map([[6,160]]);
 const seen = new Set();
 const thaiDraftCounts = new Map();
 const englishPendingCounts = new Map();
@@ -56,6 +56,6 @@ for (const [level,expectedCount] of expectedEnglishPending) {
   console.log(`HSK ${level} English pending Thai localization: ${actual}/${expected.get(level)}`);
 }
 const englishPendingTotal = [...englishPendingCounts.values()].reduce((sum,count)=>sum+count,0);
-if (englishPendingTotal !== 360) throw new Error(`Expected 360 English-pending HSK 6 entries, found ${englishPendingTotal}`);
+if (englishPendingTotal !== 160) throw new Error(`Expected 160 English-pending HSK 6 entries, found ${englishPendingTotal}`);
 console.log(`HSK 5–6 English pending Thai localization: ${englishPendingTotal} entries`);
 console.log("HSK 1–6 expansion data checks passed.");
