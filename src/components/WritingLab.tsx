@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { writingCharacters } from "../data/writing";
 
 const COMPLETED_KEY = "love-language-writing-completed-v1";
@@ -35,7 +35,7 @@ export default function WritingLab() {
     if (context) context.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
   }, [selectedHanzi]);
 
-  function pointFromEvent(event: React.PointerEvent<HTMLCanvasElement>) {
+  function pointFromEvent(event: PointerEvent<HTMLCanvasElement>) {
     const canvas = canvasRef.current;
     if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
@@ -45,7 +45,7 @@ export default function WritingLab() {
     };
   }
 
-  function startDrawing(event: React.PointerEvent<HTMLCanvasElement>) {
+  function startDrawing(event: PointerEvent<HTMLCanvasElement>) {
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     const point = pointFromEvent(event);
@@ -63,7 +63,7 @@ export default function WritingLab() {
     context.stroke();
   }
 
-  function draw(event: React.PointerEvent<HTMLCanvasElement>) {
+  function draw(event: PointerEvent<HTMLCanvasElement>) {
     if (!drawingRef.current) return;
     const context = canvasRef.current?.getContext("2d");
     const point = pointFromEvent(event);
