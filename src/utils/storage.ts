@@ -1,4 +1,3 @@
-
 export type GameProgress = {
   learnedIds: number[];
   exp: number;
@@ -16,8 +15,7 @@ function getToday(): string {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
+  return year + "-" + month + "-" + day;
 }
 
 const defaultProgress: GameProgress = {
@@ -30,19 +28,31 @@ const defaultProgress: GameProgress = {
   todayDate: getToday(),
 };
 
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
 export function loadProgress(): GameProgress {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return { ...defaultProgress, learnedIds: [] };
 
-    if (!saved) {
-      return defaultProgress;
+    const parsed: unknown = JSON.parse(saved);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return { ...defaultProgress, learnedIds: [] };
     }
 
-    const data = JSON.parse(saved) as GameProgress;
-
-    const progress = {
-      ...defaultProgress,
-      ...data,
+    const data = parsed as Partial<GameProgress>;
+    const progress: GameProgress = {
+      learnedIds: Array.isArray(data.learnedIds)
+        ? [...new Set(data.learnedIds.filter((id): id is number => isFiniteNumber(id)))]
+        : [],
+      exp: isFiniteNumber(data.exp) && data.exp >= 0 ? data.exp : 0,
+      goal: isFiniteNumber(data.goal) && data.goal > 0 ? data.goal : defaultProgress.goal,
+      correct: isFiniteNumber(data.correct) && data.correct >= 0 ? data.correct : 0,
+      attempts: isFiniteNumber(data.attempts) && data.attempts >= 0 ? data.attempts : 0,
+      todayCount: isFiniteNumber(data.todayCount) && data.todayCount >= 0 ? data.todayCount : 0,
+      todayDate: typeof data.todayDate === "string" ? data.todayDate : getToday(),
     };
 
     if (progress.todayDate !== getToday()) {
@@ -52,10 +62,14 @@ export function loadProgress(): GameProgress {
 
     return progress;
   } catch {
-    return defaultProgress;
+    return { ...defaultProgress, learnedIds: [] };
   }
 }
 
 export function saveProgress(progress: GameProgress): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // Keep the app usable when browser storage is disabled or full.
+  }
 }
