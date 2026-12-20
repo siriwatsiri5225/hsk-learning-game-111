@@ -1,4 +1,3 @@
-
 export type ReviewStatus = "again" | "hard" | "good" | "easy";
 
 export type WordReview = {
@@ -58,27 +57,54 @@ export function updateReview(
 }
 
 export function isDueForReview(review: WordReview): boolean {
-  return new Date(review.nextReview).getTime() <= Date.now();
+  const nextReviewAt = Date.parse(review.nextReview);
+  return Number.isFinite(nextReviewAt) && nextReviewAt <= Date.now();
 }
+
 const REVIEW_STORAGE_KEY = "hsk-learning-game-reviews";
 
 export function loadReviews(): Record<number, WordReview> {
   try {
     const saved = localStorage.getItem(REVIEW_STORAGE_KEY);
-
     if (!saved) return {};
 
-    return JSON.parse(saved) as Record<number, WordReview>;
+    const parsed: unknown = JSON.parse(saved);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+
+    const result: Record<number, WordReview> = {};
+    for (const [key, value] of Object.entries(parsed)) {
+      const item = value as Partial<WordReview> | null;
+      const wordId = Number(key);
+      if (
+        !Number.isFinite(wordId) ||
+        !item ||
+        typeof item !== "object" ||
+        !Number.isFinite(item.correctCount) ||
+        !Number.isFinite(item.wrongCount) ||
+        !Number.isFinite(item.interval) ||
+        typeof item.nextReview !== "string"
+      ) {
+        continue;
+      }
+      result[wordId] = {
+        wordId,
+        correctCount: Math.max(0, item.correctCount as number),
+        wrongCount: Math.max(0, item.wrongCount as number),
+        interval: Math.max(0, item.interval as number),
+        nextReview: item.nextReview,
+        lastReviewed: typeof item.lastReviewed === "string" ? item.lastReviewed : "",
+      };
+    }
+    return result;
   } catch {
     return {};
   }
 }
 
-export function saveReviews(
-  reviews: Record<number, WordReview>
-): void {
-  localStorage.setItem(
-    REVIEW_STORAGE_KEY,
-    JSON.stringify(reviews)
-  );
+export function saveReviews(reviews: Record<number, WordReview>): void {
+  try {
+    localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(reviews));
+  } catch {
+    // Keep the app usable when browser storage is disabled or full.
+  }
 }
