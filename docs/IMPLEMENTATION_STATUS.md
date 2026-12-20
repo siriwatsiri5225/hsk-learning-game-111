@@ -10,7 +10,7 @@
 | ระบบ | สถานะปัจจุบัน | หลักฐาน/ข้อจำกัด |
 |---|---|---|
 | HSK 1–6 data structure | Implemented · CI validated | 5,400 records: HSK 1 300; HSK 2 200; HSK 3 500; HSK 4 1,000; HSK 5 1,600; HSK 6 1,800. ตรวจจำนวน, ID, ระดับ และ field หลัก |
-| Thai localisation | Incomplete · expanded 20 Dec 2026 | Thai draft fields: 4,240/5,400 (HSK 1 300; HSK 2 200; HSK 3 500; HSK 4 1,000; HSK 5 1,600; HSK 6 640). English remains in 1,160 records (HSK 6 1,160). All Thai AI drafts still need human review. |
+| Thai localisation | Incomplete · expanded 20 Dec 2026 | Thai draft fields: 4,440/5,400 (HSK 1 300; HSK 2 200; HSK 3 500; HSK 4 1,000; HSK 5 1,600; HSK 6 840). English remains in 960 records (HSK 6 960). All Thai AI drafts still need human review. |
 | Vocabulary Studio | Implemented · CI build | เลือกระดับ/หลายระดับ, ค้นหา, ตัวกรอง, เลือกคำ, study sets |
 | Situation-based learning | Implemented · data validated | 8 curated scenarios filter the selected HSK 1–6 vocabulary by tags; tested against all 5,400 records |
 | Practice: vocabulary | Implemented · CI build | สุ่มจากคลังระดับที่เลือก; คำแปลอังกฤษ/ฉบับร่างมีป้ายกำกับ |
@@ -51,8 +51,8 @@ CI ผ่านหมายถึงขั้นตอนเหล่านี�
 ## Release checklist
 
 - [ ] ตรวจศัพท์ 5,400 คำเทียบกับประกาศ HSK 3.0 โดยตรง
-- [ ] ตรวจทานคำแปลไทยฉบับร่าง 4,240 รายการโดยผู้ตรวจภาษา
-- [ ] แปลไทยและตรวจทานรายการภาษาอังกฤษที่เหลือ 1,160 รายการ
+- [ ] ตรวจทานคำแปลไทยฉบับร่าง 4,440 รายการโดยผู้ตรวจภาษา
+- [ ] แปลไทยและตรวจทานรายการภาษาอังกฤษที่เหลือ 960 รายการ
 - [ ] ทดสอบเรียน/ทบทวน/กลับมาเรียนต่อหลัง Reload
 - [ ] ทดสอบสำรองและกู้คืนเซฟบน Chrome, Firefox และ Safari
 - [ ] ทดสอบเรื่องหลัก, ตัวเลือก, คะแนนสัมพันธ์, route completion และการกลับมาเล่นต่อ
