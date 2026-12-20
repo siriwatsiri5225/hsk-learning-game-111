@@ -98,6 +98,10 @@ try {
     weekReviewedIds: [4, 4, 14],
     writingPracticedIds: [5, 5, 15],
     writingNeedsPracticeIds: [6, 6, 16],
+    writingCharacterStats: {
+      "我": { attempts: 3, completions: 2, mistakes: 4, strokeMistakes: { "1": 2, "0": 99, "bad": 7 }, lastPracticedAt: "2026-12-20T05:00:00.000Z" },
+      "invalid": { attempts: 9, completions: 9, mistakes: 0, strokeMistakes: {}, lastPracticedAt: "" }
+    },
     todayDate: today,
     weekKey: storage.getWeekKey(now),
   };
@@ -112,11 +116,23 @@ try {
     assert.deepEqual(migrated.writingNeedsPracticeIds, [1188, 16]);
     assert.equal(migrated.writingAttempts, 0);
     assert.equal(migrated.writingRecognized, 0);
+    assert.deepEqual(migrated.writingCharacterStats, {
+      "我": { attempts: 3, completions: 2, mistakes: 4, strokeMistakes: { "1": 2 }, lastPracticedAt: "2026-12-20T05:00:00.000Z" }
+    });
   } finally {
     if (backupWindow === undefined) delete globalThis.window;
     else globalThis.window = backupWindow;
   }
-  console.log("Learning logic validation passed: review intervals, mastery states, sentence tokenization, Again handling, rest-day streaks, legacy ID migration, and missed-day resets.");
+  let writingStatsProgress = storage.loadProgress();
+  writingStatsProgress = storage.recordCharacterWritingEvent(writingStatsProgress, "汉", "attempt");
+  writingStatsProgress = storage.recordCharacterWritingEvent(writingStatsProgress, "汉", "mistake", 2);
+  writingStatsProgress = storage.recordCharacterWritingEvent(writingStatsProgress, "汉", "complete");
+  assert.deepEqual(writingStatsProgress.writingCharacterStats["汉"], {
+    attempts: 1, completions: 1, mistakes: 1, strokeMistakes: { "2": 1 },
+    lastPracticedAt: writingStatsProgress.writingCharacterStats["汉"].lastPracticedAt,
+  });
+  assert.equal(writingStatsProgress.writingCharacterStats["汉"].lastPracticedAt.length > 0, true);
+  console.log("Learning logic validation passed: spaced review, sentence tokenization, streaks, save migration, and per-character stroke analytics.");
 } catch (error) {
   console.error("Learning logic validation failed:");
   console.error(error);
