@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { grammarLessons } from "../data/grammar";
 import { grammarCatalog } from "../data/grammarCatalog";
+import { grammarContrasts } from "../data/grammarContrasts";
+import GrammarContrastLab from "./GrammarContrastLab";
 
 type LevelFilter = number | "all";
 type Rating = "again" | "hard" | "good" | "easy";
-type View = "teach" | "catalog" | "weak";
+type View = "teach" | "catalog" | "contrast" | "weak";
 
 type GrammarReview = {
   dueAt: number;
@@ -125,6 +127,7 @@ export default function GrammarLab() {
   const [catalogSearch, setCatalogSearch] = useState("");
   const [expandedCatalogId, setExpandedCatalogId] = useState<string | null>(null);
   const [weakLevel, setWeakLevel] = useState<LevelFilter>("all");
+  const [contrastFocusId, setContrastFocusId] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -183,16 +186,39 @@ export default function GrammarLab() {
     if (lesson && lesson.id !== selectedId) setSelectedId(lesson.id);
   }, [lesson?.id, selectedId]);
 
-  const dueCount = grammarLessons.filter((item) => dueIds.has(item.id)).length;
-  const learnedCount = Object.values(reviews).filter(
-    (review) => review.repetitions >= 2 && review.lastRating !== "again"
+  const dueCount = Object.values(reviews).filter(
+    (review) => review.lastReviewed > 0 && review.dueAt <= Date.now()
   ).length;
 
   const weakItems = useMemo(() => {
-    return grammarLessons
-      .map((item) => ({ lesson: item, review: reviews[item.id] }))
-      .filter(({ review }) => (review?.wrongCount ?? 0) > 0 || (review?.lapses ?? 0) > 0)
-      .filter(({ lesson: item }) => weakLevel === "all" || item.level === weakLevel)
+    const lessonItems = grammarLessons
+      .map((item) => ({
+        id: item.id,
+        title: item.title,
+        level: item.level,
+        category: item.category,
+        pattern: item.pattern,
+        review: reviews[item.id],
+        kind: "lesson" as const,
+        focusId: item.id,
+      }))
+      .filter(({ review }) => (review?.wrongCount ?? 0) > 0 || (review?.lapses ?? 0) > 0);
+
+    const contrastItems = grammarContrasts
+      .map((item) => ({
+        id: `contrast:${item.id}`,
+        title: item.title,
+        level: item.level,
+        category: "แยกไวยากรณ์",
+        pattern: `${item.left.label} / ${item.right.label}`,
+        review: reviews[`contrast:${item.id}`],
+        kind: "contrast" as const,
+        focusId: item.id,
+      }))
+      .filter(({ review }) => (review?.wrongCount ?? 0) > 0 || (review?.lapses ?? 0) > 0);
+
+    return [...lessonItems, ...contrastItems]
+      .filter((item) => weakLevel === "all" || item.level === weakLevel)
       .sort((a, b) => {
         const wrongDiff = (b.review?.wrongCount ?? 0) - (a.review?.wrongCount ?? 0);
         if (wrongDiff !== 0) return wrongDiff;
@@ -275,6 +301,57 @@ export default function GrammarLab() {
     if (nextLesson) setSelectedId(nextLesson.id);
   }
 
+  function recordContrastAnswer(
+    id: string,
+    _linkedLessonIds: string[],
+    correct: boolean,
+    chosen: string
+  ) {
+    const now = Date.now();
+    const key = `contrast:${id}`;
+    setReviews((old) => {
+      const current = old[key] ?? freshReview(now);
+      return {
+        ...old,
+        [key]: {
+          ...current,
+          wrongCount: (current.wrongCount ?? 0) + (correct ? 0 : 1),
+          correctCount: (current.correctCount ?? 0) + (correct ? 1 : 0),
+          lastWrongAt: correct ? current.lastWrongAt : now,
+          lastWrongAnswer: correct ? current.lastWrongAnswer : chosen,
+        },
+      };
+    });
+  }
+
+  function rateContrast(id: string, rating: Rating) {
+    const now = Date.now();
+    const key = `contrast:${id}`;
+    setReviews((old) => {
+      const current = old[key] ?? freshReview(now);
+      return {
+        ...old,
+        [key]: {
+          ...current,
+          dueAt: now + nextInterval(rating, current.repetitions),
+          repetitions: rating === "again" ? 0 : current.repetitions + 1,
+          lapses: current.lapses + (rating === "again" ? 1 : 0),
+          lastRating: rating,
+          lastReviewed: now,
+        },
+      };
+    });
+  }
+
+  function openWeakItem(item: (typeof weakItems)[number]) {
+    if (item.kind === "contrast") {
+      setContrastFocusId(item.focusId);
+      setView("contrast");
+      return;
+    }
+    openWeakLesson(item.focusId, item.level);
+  }
+
   function openWeakLesson(id: string, lessonLevel: number) {
     setLevel(lessonLevel);
     setSearch("");
@@ -286,6 +363,7 @@ export default function GrammarLab() {
 
   const modes: { id: View; label: string; count?: string }[] = [
     { id: "teach", label: "บทเรียนแบบอธิบาย" },
+    { id: "contrast", label: "แยกเรื่องที่สับสน", count: String(grammarContrasts.length) },
     { id: "catalog", label: "คลังหลักสูตร 459 รายการ", count: "459" },
     { id: "weak", label: "สมุดจุดอ่อน" },
   ];
@@ -485,6 +563,14 @@ export default function GrammarLab() {
         </>
       )}
 
+      {view === "contrast" && (
+        <GrammarContrastLab
+          focusId={contrastFocusId}
+          onAnswer={recordContrastAnswer}
+          onRate={rateContrast}
+        />
+      )}
+
       {view === "catalog" && (
         <section className="grammar-catalog">
           <div className="grammar-catalog-intro">
@@ -598,9 +684,9 @@ export default function GrammarLab() {
 
           {weakItems.length > 0 ? (
             <div className="weakness-list">
-              {weakItems.map(({ lesson: item, review }) => {
-                const wrong = review?.wrongCount ?? 0;
-                const correct = review?.correctCount ?? 0;
+              {weakItems.map((item) => {
+                const wrong = item.review?.wrongCount ?? 0;
+                const correct = item.review?.correctCount ?? 0;
                 const attempts = wrong + correct;
                 const itemAccuracy = attempts > 0 ? Math.round((correct / attempts) * 100) : 0;
                 return (
@@ -613,11 +699,11 @@ export default function GrammarLab() {
                     <div className="weakness-item-stats">
                       <strong>{wrong} ครั้ง</strong>
                       <span>ถูก {correct} · แม่น {itemAccuracy}%</span>
-                      <small>ผิดล่าสุด {relativeTime(review?.lastWrongAt)}</small>
+                      <small>ผิดล่าสุด {relativeTime(item.review?.lastWrongAt)}</small>
                     </div>
                     <button
                       className="weakness-review-button"
-                      onClick={() => openWeakLesson(item.id, item.level)}
+                      onClick={() => openWeakItem(item)}
                     >
                       กลับไปฝึก
                     </button>
