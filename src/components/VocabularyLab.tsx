@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { vocabulary, type Vocabulary } from "../data/vocabulary";
 import type { ReviewStatus, WordReview } from "../utils/review";
 
@@ -7,6 +7,8 @@ type VocabularyLabProps = {
   reviews: Record<number, WordReview>;
   learnedIds: number[];
   dueWordIds: number[];
+  startDueReview?: boolean;
+  onConsumeDueReview?: () => void;
   onMarkLearned: (word: Vocabulary) => void;
   onRate: (word: Vocabulary, status: ReviewStatus) => void;
 };
@@ -35,6 +37,8 @@ export default function VocabularyLab({
   reviews,
   learnedIds,
   dueWordIds,
+  startDueReview = false,
+  onConsumeDueReview,
   onMarkLearned,
   onRate,
 }: VocabularyLabProps) {
@@ -46,6 +50,14 @@ export default function VocabularyLab({
   const [queueIds, setQueueIds] = useState<number[]>([]);
   const [queueIndex, setQueueIndex] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
+
+  useEffect(() => {
+    if (!startDueReview) return;
+    setLevel("all");
+    setSearch("");
+    setDueOnly(true);
+    onConsumeDueReview?.();
+  }, [startDueReview, onConsumeDueReview]);
 
   const dueSet = useMemo(() => new Set(dueWordIds), [dueWordIds]);
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
