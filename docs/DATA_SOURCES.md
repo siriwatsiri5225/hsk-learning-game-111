@@ -126,3 +126,12 @@
 - **Accuracy note:** stroke order follows the referenced Hanzi Writer data. Stroke-order conventions can contain character-specific exceptions, so the animation for the selected character takes precedence over general mnemonic rules.
 
 - HSK 6 progress update: entries 4741–4790 now have Thai draft glosses and Thai example-sentence translations (190/1,800). Entries 4791–6400 remain English pending Thai localization.
+
+
+## Handwriting analytics and review queue
+
+- Per-character writing statistics are stored inside the existing `hsk-learning-game-progress` local save. Each Hanzi tracks quiz attempts, completed attempts, total mistakes, mistake counts by stroke number, and the last practice time.
+- When a learner makes a mistake, the app records the one-based stroke number reported by the Hanzi Writer quiz. The profile summarizes characters with repeated mistakes and the most frequently missed stroke number for each character.
+- Writing practice prioritizes previously flagged vocabulary and words containing characters with unresolved mistakes. Completing a character quiz records a successful attempt; rating the whole word as “ฝึกซ้ำ” or “จำได้แล้ว” updates the existing spaced-review queue.
+- The existing Save & Restore backup exports this data automatically because it is part of the progress record. Older saves remain supported; missing handwriting statistics are initialized as an empty object and malformed records are sanitized.
+- Statistics are local to the browser and do not sync across devices unless the learner transfers a save backup. They measure Hanzi Writer quiz outcomes, not a professional handwriting or calligraphy quality score.
