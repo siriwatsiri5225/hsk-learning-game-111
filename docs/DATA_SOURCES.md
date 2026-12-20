@@ -135,3 +135,5 @@
 - Writing practice prioritizes previously flagged vocabulary and words containing characters with unresolved mistakes. Completing a character quiz records a successful attempt; rating the whole word as “ฝึกซ้ำ” or “จำได้แล้ว” updates the existing spaced-review queue.
 - The existing Save & Restore backup exports this data automatically because it is part of the progress record. Older saves remain supported; missing handwriting statistics are initialized as an empty object and malformed records are sanitized.
 - Statistics are local to the browser and do not sync across devices unless the learner transfers a save backup. They measure Hanzi Writer quiz outcomes, not a professional handwriting or calligraphy quality score.
+
+- HSK 6 progress update: entries 4791–4840 now have Thai draft glosses and Thai example-sentence translations (240/1,800). Entries 4841–6400 remain English pending Thai localization.
