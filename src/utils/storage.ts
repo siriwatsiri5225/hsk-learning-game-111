@@ -32,7 +32,7 @@ function normalizeWritingCharacterStats(input:unknown):Record<string,CharacterWr
   if(rawStrokes&&typeof rawStrokes==="object"&&!Array.isArray(rawStrokes)){
    for(const [stroke,count] of Object.entries(rawStrokes).slice(0,40)){
     const number=Number(count);
-    if(/^[1-9]\\d*$/.test(stroke)&&Number.isFinite(number)&&number>0)strokeMistakes[stroke]=Math.floor(number);
+    if(/^[1-9][0-9]*$/.test(stroke)&&Number.isFinite(number)&&number>0)strokeMistakes[stroke]=Math.floor(number);
    }
   }
   result[character]={
