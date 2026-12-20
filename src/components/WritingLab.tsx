@@ -7,7 +7,9 @@ const CANVAS_SIZE = 600;
 function loadCompleted(): string[] {
   try {
     const raw = localStorage.getItem(COMPLETED_KEY);
-    return raw ? (JSON.parse(raw) as string[]) : [];
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : [];
   } catch {
     return [];
   }
