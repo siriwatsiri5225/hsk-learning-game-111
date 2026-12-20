@@ -1,7 +1,7 @@
 # Implementation Status & Release Checklist
 
-อัปเดต: 18 ธันวาคม 2026  
-สาขาที่ตรวจ: `feature/love-language-academy`
+อัปเดต: 20 ธันวาคม 2026  
+สาขาที่ตรวจและเผยแพร่: `main`
 
 เอกสารนี้แยกสถานะ **มีโค้ดแล้ว**, **ผ่าน CI**, **ผ่านการทดสอบการใช้งานจริง**, และ **พร้อมเผยแพร่** ออกจากกัน เพื่อไม่ให้การ Build ผ่านถูกเข้าใจว่าเป็นการทดสอบครบทุกด้าน
 
@@ -9,8 +9,8 @@
 
 | ระบบ | สถานะปัจจุบัน | หลักฐาน/ข้อจำกัด |
 |---|---|---|
-| HSK 1–6 data structure | Implemented · CI validated | 5,400 records; ตรวจจำนวน, ID, ระดับ และ field หลัก |
-| Thai localisation | Incomplete | 2,450 Thai AI drafts need review; 2,950 records remain English |
+| HSK 1–6 data structure | Implemented · CI validated | 5,400 records: HSK 1 300; HSK 2 200; HSK 3 500; HSK 4 1,000; HSK 5 1,600; HSK 6 1,800. ตรวจจำนวน, ID, ระดับ และ field หลัก |
+| Thai localisation | Incomplete · expanded 20 Dec 2026 | Thai draft fields: 2,845/5,400 (HSK 1 300; HSK 2 200; HSK 3 500; HSK 4 1,000; HSK 5 605; HSK 6 240). English remains in 2,555 records (HSK 5 995; HSK 6 1,560). All Thai AI drafts still need human review. |
 | Vocabulary Studio | Implemented · CI build | เลือกระดับ/หลายระดับ, ค้นหา, ตัวกรอง, เลือกคำ, study sets |
 | Situation-based learning | Implemented · data validated | 8 curated scenarios filter the selected HSK 1–6 vocabulary by tags; tested against all 5,400 records |
 | Practice: vocabulary | Implemented · CI build | สุ่มจากคลังระดับที่เลือก; คำแปลอังกฤษ/ฉบับร่างมีป้ายกำกับ |
@@ -18,7 +18,7 @@
 | Practice: handwriting | Implemented · CI build | canvas คัดตามเงาตัวอย่าง; ประเมินตนเอง; ไม่มีการรู้จำลายมือ/ตรวจลำดับขีด |
 | Practice: sentence building | Implemented · CI build | เรียงชิ้นส่วนจากประโยคตัวอย่างจริง; ตรวจคำตอบแบบตรงข้อความ; สถิติแยกทักษะ |
 | Skill analytics | Implemented · CI build | เปรียบเทียบข้อมูลฟัง/ไวยากรณ์/เขียน/สร้างประโยค พร้อมปุ่มไปฝึกทักษะที่อ่อนกว่า |
-| Grammar | Implemented · HSK 1–3 expanded | HSK 1: 70 lessons/70 topic points; HSK 2: 76 lessons/72 topic points; HSK 3: 73 focused lessons mapped to 96 syllabus points across 7 groups. Lessons include examples, pinyin, Thai glosses and a 4-choice check. Thai explanations and examples are editorial study aids and need linguistic review. HSK 4–6 in progress |
+| Grammar | Implemented · HSK 1–6 starter coverage | HSK 1: 70 lessons; HSK 2: 76; HSK 3: 73 focused lessons mapped to 96 syllabus points; HSK 4: 16; HSK 5: 12; HSK 6: 10. Lessons include examples, pinyin, Thai glosses and checks. HSK 4–6 still need substantial expansion; Thai explanations and examples need linguistic review. |
 | Spaced repetition | Implemented · logic tests | interval, Again, mastery state, due date |
 | Daily/weekly progress | Implemented · logic tests | เป้าหมาย, backlog, rest days, streak |
 | Main story | Implemented · content limited | 17 scenes across two chapters; 12 original scenes plus 5 continuation scenes |
@@ -31,7 +31,7 @@
 | Stroke-order validation and handwriting recognition | Not implemented | Current handwriting practice is self-assessed; automatic recognition needs validated data/model |
 | Full audio/music layer | Not implemented | speech synthesis only; no full licensed/original soundtrack |
 | Browser E2E and device QA | Pending | CI build does not replace real-browser/mobile testing |
-| Deployment status | Preview only · verify per commit | A previous Preview was READY; verify the deployment for the latest commit separately. Production deployment/custom domain are not confirmed |
+| Deployment status | Production restored · verify every new release | `main` is connected to the Vercel production project and the full-game release has been deployed. Check the exact deployment commit, READY state, HTTP response and runtime errors after every push. |
 
 ## CI validation
 
@@ -51,8 +51,8 @@ CI ผ่านหมายถึงขั้นตอนเหล่านี�
 ## Release checklist
 
 - [ ] ตรวจศัพท์ 5,400 คำเทียบกับประกาศ HSK 3.0 โดยตรง
-- [ ] ตรวจทานคำแปลไทยฉบับร่าง 2,450 รายการโดยผู้ตรวจภาษา
-- [ ] แปลไทยและตรวจทานรายการภาษาอังกฤษที่เหลือ 2,950 รายการ
+- [ ] ตรวจทานคำแปลไทยฉบับร่าง 2,845 รายการโดยผู้ตรวจภาษา
+- [ ] แปลไทยและตรวจทานรายการภาษาอังกฤษที่เหลือ 2,555 รายการ
 - [ ] ทดสอบเรียน/ทบทวน/กลับมาเรียนต่อหลัง Reload
 - [ ] ทดสอบสำรองและกู้คืนเซฟบน Chrome, Firefox และ Safari
 - [ ] ทดสอบเรื่องหลัก, ตัวเลือก, คะแนนสัมพันธ์, route completion และการกลับมาเล่นต่อ
