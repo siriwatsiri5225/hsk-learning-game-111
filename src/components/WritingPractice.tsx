@@ -33,8 +33,11 @@ function loadHanziWriter(): Promise<HanziWriterApi> {
     script.src = "https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js";
     script.async = true;
     script.dataset.hanziWriter = "true";
-    script.onload = () => window.HanziWriter ? resolve(window.HanziWriter) : reject(new Error("Hanzi Writer did not initialize"));
-    script.onerror = () => reject(new Error("Could not load Hanzi Writer"));
+    script.onload = () => {
+      if (window.HanziWriter) resolve(window.HanziWriter);
+      else { writerLoadPromise = null; reject(new Error("Hanzi Writer did not initialize")); }
+    };
+    script.onerror = () => { writerLoadPromise = null; reject(new Error("Could not load Hanzi Writer")); };
     document.head.appendChild(script);
   });
   return writerLoadPromise;
