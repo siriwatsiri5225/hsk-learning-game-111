@@ -10,6 +10,15 @@ type LevelFilter = number | "all";
 type Rating = "again" | "hard" | "good" | "easy";
 type View = "teach" | "catalog" | "contrast" | "builder" | "weak";
 
+function shuffle<T>(items: T[]): T[] {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
+  }
+  return result;
+}
+
 type GrammarReview = {
   dueAt: number;
   repetitions: number;
@@ -177,7 +186,7 @@ export default function GrammarLab() {
       text,
       originalIndex,
     }));
-    return [...options].sort(() => Math.random() - 0.5);
+    return shuffle(options);
   }, [lesson?.id]);
 
   const answeredCorrectly =
