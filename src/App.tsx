@@ -218,6 +218,28 @@ function App() {
               เริ่มทดสอบ
             </button>
           </div>
+
+          <div className="action-card">
+            <div className="action-icon">文</div>
+            <div className="action-info">
+              <h3>ห้องเรียนไวยากรณ์ HSK 1–6</h3>
+              <p>ฝึกโครงสร้างประโยค ตัวอย่าง และทบทวนจุดที่ยังจำไม่ได้</p>
+            </div>
+            <button className="primary-button" onClick={() => setTab("grammar")}>
+              เข้าเรียน
+            </button>
+          </div>
+
+          <div className="action-card">
+            <div className="action-icon">✍️</div>
+            <div className="action-info">
+              <h3>ห้องฝึกเขียนตัวจีน</h3>
+              <p>ดูส่วนประกอบ ลำดับขีด และลองเขียนด้วยมือ</p>
+            </div>
+            <button className="secondary-button" onClick={() => setTab("write")}>
+              ฝึกเขียน
+            </button>
+          </div>
         </section>
       )}
 
