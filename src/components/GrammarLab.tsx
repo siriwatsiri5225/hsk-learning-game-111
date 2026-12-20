@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { grammarLessons } from "../data/grammar";
 import { grammarCatalog } from "../data/grammarCatalog";
 import { grammarContrasts } from "../data/grammarContrasts";
+import { sentenceExercises } from "../data/sentenceExercises";
 import GrammarContrastLab from "./GrammarContrastLab";
+import SentenceBuilderLab from "./SentenceBuilderLab";
 
 type LevelFilter = number | "all";
 type Rating = "again" | "hard" | "good" | "easy";
-type View = "teach" | "catalog" | "contrast" | "weak";
+type View = "teach" | "catalog" | "contrast" | "builder" | "weak";
 
 type GrammarReview = {
   dueAt: number;
@@ -128,6 +130,7 @@ export default function GrammarLab() {
   const [expandedCatalogId, setExpandedCatalogId] = useState<string | null>(null);
   const [weakLevel, setWeakLevel] = useState<LevelFilter>("all");
   const [contrastFocusId, setContrastFocusId] = useState<string | null>(null);
+  const [sentenceFocusId, setSentenceFocusId] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -217,7 +220,20 @@ export default function GrammarLab() {
       }))
       .filter(({ review }) => (review?.wrongCount ?? 0) > 0 || (review?.lapses ?? 0) > 0);
 
-    return [...lessonItems, ...contrastItems]
+    const sentenceItems = sentenceExercises
+      .map((item) => ({
+        id: `sentence:${item.id}`,
+        title: item.title,
+        level: item.level,
+        category: "เรียงประโยค",
+        pattern: item.grammarFocus,
+        review: reviews[`sentence:${item.id}`],
+        kind: "sentence" as const,
+        focusId: item.id,
+      }))
+      .filter(({ review }) => (review?.wrongCount ?? 0) > 0 || (review?.lapses ?? 0) > 0);
+
+    return [...lessonItems, ...contrastItems, ...sentenceItems]
       .filter((item) => weakLevel === "all" || item.level === weakLevel)
       .sort((a, b) => {
         const wrongDiff = (b.review?.wrongCount ?? 0) - (a.review?.wrongCount ?? 0);
@@ -343,10 +359,52 @@ export default function GrammarLab() {
     });
   }
 
+  function recordSentenceAnswer(id: string, correct: boolean, chosen: string) {
+    const now = Date.now();
+    const key = `sentence:${id}`;
+    setReviews((old) => {
+      const current = old[key] ?? freshReview(now);
+      return {
+        ...old,
+        [key]: {
+          ...current,
+          wrongCount: (current.wrongCount ?? 0) + (correct ? 0 : 1),
+          correctCount: (current.correctCount ?? 0) + (correct ? 1 : 0),
+          lastWrongAt: correct ? current.lastWrongAt : now,
+          lastWrongAnswer: correct ? current.lastWrongAnswer : chosen,
+        },
+      };
+    });
+  }
+
+  function rateSentence(id: string, rating: Rating) {
+    const now = Date.now();
+    const key = `sentence:${id}`;
+    setReviews((old) => {
+      const current = old[key] ?? freshReview(now);
+      return {
+        ...old,
+        [key]: {
+          ...current,
+          dueAt: now + nextInterval(rating, current.repetitions),
+          repetitions: rating === "again" ? 0 : current.repetitions + 1,
+          lapses: current.lapses + (rating === "again" ? 1 : 0),
+          lastRating: rating,
+          lastReviewed: now,
+        },
+      };
+    });
+  }
+
   function openWeakItem(item: (typeof weakItems)[number]) {
     if (item.kind === "contrast") {
       setContrastFocusId(item.focusId);
       setView("contrast");
+      return;
+    }
+    if (item.kind === "sentence") {
+      setSentenceFocusId(item.focusId);
+      setView("builder");
       return;
     }
     openWeakLesson(item.focusId, item.level);
@@ -364,6 +422,7 @@ export default function GrammarLab() {
   const modes: { id: View; label: string; count?: string }[] = [
     { id: "teach", label: "บทเรียนแบบอธิบาย" },
     { id: "contrast", label: "แยกเรื่องที่สับสน", count: String(grammarContrasts.length) },
+    { id: "builder", label: "เรียงคำเป็นประโยค", count: String(sentenceExercises.length) },
     { id: "catalog", label: "คลังหลักสูตร 459 รายการ", count: "459" },
     { id: "weak", label: "สมุดจุดอ่อน" },
   ];
@@ -568,6 +627,14 @@ export default function GrammarLab() {
           focusId={contrastFocusId}
           onAnswer={recordContrastAnswer}
           onRate={rateContrast}
+        />
+      )}
+
+      {view === "builder" && (
+        <SentenceBuilderLab
+          focusId={sentenceFocusId}
+          onAnswer={recordSentenceAnswer}
+          onRate={rateSentence}
         />
       )}
 
