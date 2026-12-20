@@ -26,7 +26,11 @@ export default function WritingLab() {
   );
 
   useEffect(() => {
-    localStorage.setItem(COMPLETED_KEY, JSON.stringify(completed));
+    try {
+      localStorage.setItem(COMPLETED_KEY, JSON.stringify(completed));
+    } catch {
+      // Drawing practice remains available when storage is disabled or full.
+    }
   }, [completed]);
 
   useEffect(() => {
@@ -79,6 +83,7 @@ export default function WritingLab() {
   }
 
   function clearCanvas() {
+    drawingRef.current = false;
     const context = canvasRef.current?.getContext("2d");
     context?.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
   }
