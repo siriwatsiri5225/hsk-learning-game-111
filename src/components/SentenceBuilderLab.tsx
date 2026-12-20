@@ -207,6 +207,11 @@ export default function SentenceBuilderLab({
           <div className="sentence-correct-answer">{exercise.answer}</div>
           <small>{exercise.pinyin}</small>
           <p>{exercise.explanation}</p>
+          {feedback === "incorrect" && (
+            <button className="secondary-button" onClick={() => resetExercise(activeIndex)}>
+              ลองเรียงใหม่อีกครั้ง
+            </button>
+          )}
         </div>
       )}
 
