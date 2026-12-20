@@ -298,3 +298,12 @@
 .sentence-result h2{margin:0;color:var(--navy);font-size:18px}
 .sentence-result p{font-size:9px;color:#8e887d}
 @media(max-width:520px){.sentence-builder-card{padding:13px}.sentence-builder-header{flex-direction:column}.sentence-target-word>strong{font-size:31px}.sentence-builder-actions{display:grid;grid-template-columns:1fr 1fr}.sentence-builder-actions button.primary{margin-left:0;grid-column:1/-1;justify-content:center}}
+
+.writing-stroke-profile{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.writing-stroke-profile-metrics{display:flex;gap:8px;flex-wrap:wrap}
+.writing-stroke-profile-metrics span{flex:1;min-width:90px;padding:9px;border-radius:8px;background:#f7f2e8;font-size:9px;color:#888174}
+.writing-stroke-profile-metrics b{display:block;color:#263348;font-size:16px;margin-bottom:3px}
+.writing-stroke-weak-list{display:grid;gap:6px}
+.writing-stroke-weak-list>b{font-size:10px;color:#806a45}
+.writing-stroke-weak-list>span{font-size:9px;color:#817b70;padding:6px 8px;border:1px solid #eee7db;border-radius:7px;background:#fffdfa}
+.writing-stroke-weak-list strong{font:19px "Noto Serif SC",serif;color:#263348;vertical-align:middle;margin-right:5px}
