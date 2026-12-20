@@ -117,7 +117,7 @@ export default function SaveBackup() {
 
       <div className="save-backup-includes">
         <span><b>{SAVE_KEYS.length}</b> หมวดข้อมูล</span>
-        <span>คำศัพท์และประวัติทบทวน</span>
+        <span>คำศัพท์ ประวัติทบทวน และสถิติฝึกเขียนรายตัวอักษร</span>
         <span>เนื้อเรื่องและความสัมพันธ์</span>
         <span>เส้นทางตัวละครและชุดคำศัพท์</span>
       </div>
