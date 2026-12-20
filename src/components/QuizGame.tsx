@@ -1,62 +1,95 @@
-
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { vocabulary } from "../data/vocabulary";
 
 type QuizGameProps = {
   onComplete?: (correct: number, total: number) => void;
 };
 
+type QuizOption = {
+  id: number;
+  meaning: string;
+};
+
+function shuffle<T>(items: T[]): T[] {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
+  }
+  return result;
+}
+
+const QUESTION_COUNT = 5;
+
 export default function QuizGame({ onComplete }: QuizGameProps) {
+  const [questionIds, setQuestionIds] = useState(() =>
+    shuffle(vocabulary.map((item) => item.id)).slice(0, Math.min(QUESTION_COUNT, vocabulary.length))
+  );
   const [questionIndex, setQuestionIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [finished, setFinished] = useState(false);
 
-  const question = vocabulary[questionIndex % vocabulary.length];
+  const questionId = questionIds[questionIndex];
+  const question = vocabulary.find((item) => item.id === questionId);
 
-  const options = [
-    { id: 0, text: question.meaning },
-    {
-      id: 1,
-      text: vocabulary[(questionIndex + 1) % vocabulary.length].meaning,
-    },
-    {
-      id: 2,
-      text: vocabulary[(questionIndex + 2) % vocabulary.length].meaning,
-    },
-    {
-      id: 3,
-      text: vocabulary[(questionIndex + 3) % vocabulary.length].meaning,
-    },
-  ];
+  const options = useMemo<QuizOption[]>(() => {
+    if (!question) return [];
 
-  function chooseAnswer(index: number) {
-    if (selected !== null) return;
+    const distractors = shuffle(
+      vocabulary.filter((item) => item.id !== question.id)
+    )
+      .filter((item, index, items) =>
+        items.findIndex((candidate) => candidate.meaning.trim() === item.meaning.trim()) === index
+      )
+      .slice(0, 3)
+      .map((item) => ({ id: item.id, meaning: item.meaning }));
 
-    setSelected(index);
+    return shuffle([
+      { id: question.id, meaning: question.meaning },
+      ...distractors,
+    ]);
+  }, [question?.id]);
 
-    if (index === 0) {
-      setCorrectCount((old) => old + 1);
+  function chooseAnswer(optionId: number) {
+    if (selectedId !== null || !question) return;
+
+    setSelectedId(optionId);
+    if (optionId === question.id) {
+      setCorrectCount((current) => current + 1);
     }
   }
 
   function nextQuestion() {
-    if (questionIndex === 4) {
-      const result = correctCount + (selected === 0 ? 1 : 0);
+    if (selectedId === null) return;
+
+    if (questionIndex >= questionIds.length - 1) {
       setFinished(true);
-      onComplete?.(result, 5);
+      onComplete?.(correctCount, questionIds.length);
       return;
     }
 
-    setQuestionIndex((old) => old + 1);
-    setSelected(null);
+    setQuestionIndex((current) => current + 1);
+    setSelectedId(null);
   }
 
   function restart() {
+    setQuestionIds(
+      shuffle(vocabulary.map((item) => item.id)).slice(0, Math.min(QUESTION_COUNT, vocabulary.length))
+    );
     setQuestionIndex(0);
-    setSelected(null);
+    setSelectedId(null);
     setCorrectCount(0);
     setFinished(false);
+  }
+
+  if (vocabulary.length === 0 || !question) {
+    return (
+      <section className="word-card">
+        <h2>ยังไม่มีคำศัพท์สำหรับแบบทดสอบ</h2>
+        <p>เพิ่มคำศัพท์ก่อน แล้วกลับมาทดสอบได้เลย</p>
+      </section>
+    );
   }
 
   if (finished) {
@@ -65,9 +98,9 @@ export default function QuizGame({ onComplete }: QuizGameProps) {
         <div className="big-icon">🏆</div>
         <h2>จบแบบทดสอบแล้ว!</h2>
         <div className="meaning">
-          {correctCount}/{5}
+          {correctCount}/{questionIds.length}
         </div>
-        <p>ตอบถูก {correctCount} ข้อ</p>
+        <p>ตอบถูก {correctCount} จาก {questionIds.length} ข้อ</p>
         <button className="primary-button wide" onClick={restart}>
           เล่นอีกครั้ง
         </button>
@@ -79,7 +112,7 @@ export default function QuizGame({ onComplete }: QuizGameProps) {
     <section className="word-card">
       <div className="eyebrow">VOCABULARY QUIZ</div>
       <h2>ทดสอบคำศัพท์</h2>
-      <p className="muted">ข้อ {questionIndex + 1} จาก 5</p>
+      <p className="muted">ข้อ {questionIndex + 1} จาก {questionIds.length}</p>
 
       <div className="hanzi">{question.hanzi}</div>
       <div className="pinyin">{question.pinyin}</div>
@@ -87,13 +120,12 @@ export default function QuizGame({ onComplete }: QuizGameProps) {
       <p>คำนี้มีความหมายว่าอะไร?</p>
 
       <div className="quiz-options">
-        {options.map((option) => {
-          const isCorrect = option.id === 0;
-          const isSelected = selected === option.id;
-
+        {options.map((option, index) => {
+          const isCorrect = option.id === question.id;
+          const isSelected = selectedId === option.id;
           let className = "quiz-option";
 
-          if (selected !== null && isCorrect) {
+          if (selectedId !== null && isCorrect) {
             className += " correct";
           } else if (isSelected) {
             className += " incorrect";
@@ -101,20 +133,20 @@ export default function QuizGame({ onComplete }: QuizGameProps) {
 
           return (
             <button
-              key={`${questionIndex}-${option.id}`}
+              key={option.id}
               className={className}
               onClick={() => chooseAnswer(option.id)}
-              disabled={selected !== null}
+              disabled={selectedId !== null}
             >
-              {option.text}
+              {option.meaning}
             </button>
           );
         })}
       </div>
 
-      {selected !== null && (
+      {selectedId !== null && (
         <button className="primary-button wide" onClick={nextQuestion}>
-          {questionIndex === 4 ? "ดูผลลัพธ์" : "ข้อต่อไป"}
+          {questionIndex === questionIds.length - 1 ? "ดูผลลัพธ์" : "ข้อต่อไป"}
         </button>
       )}
     </section>
