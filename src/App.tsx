@@ -8,6 +8,7 @@ import VocabularyLab from "./components/VocabularyLab";
 import {
   loadProgress,
   saveProgress,
+  getTodayDateKey,
   type GameProgress,
 } from "./utils/storage";
 import {
@@ -45,15 +46,20 @@ function App() {
 
   function markWordLearned(selectedWord: (typeof vocabulary)[number]) {
     setProgress((old) => {
+      const today = getTodayDateKey();
+      const isNewDay = old.todayDate !== today;
+      const todayLearnedIds = isNewDay ? [] : old.todayLearnedIds;
+      const todayCount = isNewDay ? 0 : old.todayCount;
       const isNewWord = !old.learnedIds.includes(selectedWord.id);
-      const alreadyCountedToday = old.todayLearnedIds.includes(selectedWord.id);
+      const alreadyCountedToday = todayLearnedIds.includes(selectedWord.id);
       return {
         ...old,
         learnedIds: isNewWord ? [...old.learnedIds, selectedWord.id] : old.learnedIds,
+        todayDate: today,
         todayLearnedIds: alreadyCountedToday
-          ? old.todayLearnedIds
-          : [...old.todayLearnedIds, selectedWord.id],
-        todayCount: alreadyCountedToday ? old.todayCount : old.todayCount + 1,
+          ? todayLearnedIds
+          : [...todayLearnedIds, selectedWord.id],
+        todayCount: alreadyCountedToday ? todayCount : todayCount + 1,
         exp: isNewWord ? old.exp + 10 : old.exp,
       };
     });
