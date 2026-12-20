@@ -25,6 +25,7 @@ function App() {
   const [tab, setTab] = useState<Tab>("home");
   const [progress, setProgress] = useState<GameProgress>(loadProgress);
   const [reviews, setReviews] = useState<Record<number, WordReview>>(loadReviews);
+  const [startDueReview, setStartDueReview] = useState(false);
 
   useEffect(() => {
     saveProgress(progress);
@@ -175,14 +176,8 @@ function App() {
               className="secondary-button"
               disabled={dueWords.length === 0}
               onClick={() => {
-                if (dueWords.length > 0) {
-                  const index = vocabulary.findIndex(
-                    (item) => item.id === dueWords[0].id
-                  );
-                  setWordIndex(index);
-                  setShowAnswer(false);
-                  setTab("learn");
-                }
+                setStartDueReview(true);
+                setTab("learn");
               }}
             >
               {dueWords.length > 0 ? "เริ่มทบทวน" : "ยังไม่มีคำที่ต้องทบทวน"}
@@ -241,6 +236,8 @@ function App() {
             reviews={reviews}
             learnedIds={progress.learnedIds}
             dueWordIds={dueWords.map((item) => item.id)}
+            startDueReview={startDueReview}
+            onConsumeDueReview={() => setStartDueReview(false)}
             onMarkLearned={markWordLearned}
             onRate={rateSelectedWord}
           />
