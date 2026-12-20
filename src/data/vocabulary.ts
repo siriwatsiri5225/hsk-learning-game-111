@@ -1,5 +1,6 @@
 export type Vocabulary = {
   id: number;
+  level: number;
   hanzi: string;
   pinyin: string;
   meaning: string;
@@ -12,6 +13,7 @@ export type Vocabulary = {
 export const vocabulary: Vocabulary[] = [
   {
     id: 1,
+    level: 1,
     hanzi: "你",
     pinyin: "nǐ",
     meaning: "คุณ, เธอ",
@@ -22,6 +24,7 @@ export const vocabulary: Vocabulary[] = [
   },
   {
     id: 2,
+    level: 1,
     hanzi: "我",
     pinyin: "wǒ",
     meaning: "ฉัน, ผม",
@@ -32,6 +35,7 @@ export const vocabulary: Vocabulary[] = [
   },
   {
     id: 3,
+    level: 1,
     hanzi: "他",
     pinyin: "tā",
     meaning: "เขา (ผู้ชาย)",
@@ -42,6 +46,7 @@ export const vocabulary: Vocabulary[] = [
   },
   {
     id: 4,
+    level: 1,
     hanzi: "她",
     pinyin: "tā",
     meaning: "เธอ (ผู้หญิง)",
@@ -52,6 +57,7 @@ export const vocabulary: Vocabulary[] = [
   },
   {
     id: 5,
+    level: 1,
     hanzi: "好",
     pinyin: "hǎo",
     meaning: "ดี",
@@ -62,6 +68,7 @@ export const vocabulary: Vocabulary[] = [
   },
   {
     id: 6,
+    level: 1,
     hanzi: "是",
     pinyin: "shì",
     meaning: "เป็น, คือ, ใช่",
@@ -72,6 +79,7 @@ export const vocabulary: Vocabulary[] = [
   },
   {
     id: 7,
+    level: 1,
     hanzi: "不",
     pinyin: "bù",
     meaning: "ไม่",
@@ -82,6 +90,7 @@ export const vocabulary: Vocabulary[] = [
   },
   {
     id: 8,
+    level: 1,
     hanzi: "吗",
     pinyin: "ma",
     meaning: "ไหม (คำลงท้ายคำถาม)",
@@ -92,6 +101,7 @@ export const vocabulary: Vocabulary[] = [
   },
   {
     id: 9,
+    level: 1,
     hanzi: "呢",
     pinyin: "ne",
     meaning: "ล่ะ, แล้ว...ล่ะ",
@@ -102,6 +112,7 @@ export const vocabulary: Vocabulary[] = [
   },
   {
     id: 10,
+    level: 1,
     hanzi: "谢谢",
     pinyin: "xièxie",
     meaning: "ขอบคุณ",
