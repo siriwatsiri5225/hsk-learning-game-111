@@ -706,3 +706,111 @@ button:disabled { cursor: not-allowed; opacity: .55; }
   .action-card { align-items:flex-start; flex-wrap:wrap; }
   .action-info { min-width:calc(100% - 60px); }
 }
+
+
+/* Grammar catalogue and weakness notebook */
+.grammar-mode-tabs {
+  display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 16px;
+  border-bottom:1px solid var(--line); padding-bottom:11px;
+}
+.grammar-mode-button {
+  display:flex; align-items:center; gap:8px; color:#c8d4e5; background:#223249;
+  border:1px solid #4b5d76; border-radius:11px; padding:10px 13px; font-size:12px;
+}
+.grammar-mode-button.active { color:#1b293d; background:var(--gold); border-color:var(--gold); font-weight:850; }
+.grammar-mode-count {
+  display:grid; place-items:center; min-width:20px; height:20px; padding:0 5px;
+  border-radius:99px; background:#533e2e; color:#ffe0a2; font-size:10px; font-weight:800;
+}
+.grammar-catalog { display:grid; gap:14px; }
+.grammar-catalog-intro { display:flex; justify-content:space-between; align-items:center; gap:15px; }
+.grammar-catalog-intro h3, .weakness-header h3 { margin:0 0 5px; font-size:18px; }
+.grammar-catalog-intro p, .weakness-header p { margin:0; font-size:12px; }
+.grammar-catalog-total, .weakness-total {
+  display:flex; flex-direction:column; align-items:center; min-width:95px; padding:10px 12px;
+  border:1px solid #625331; background:#2e2d2a; border-radius:13px;
+}
+.grammar-catalog-total strong, .weakness-total strong { font-size:24px; color:var(--gold); }
+.grammar-catalog-total span, .weakness-total span { color:#c5cbd4; font-size:10px; white-space:nowrap; }
+.grammar-catalog-level-stats { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+.catalog-level-card {
+  display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:11px;
+  color:#dbe4f1; text-align:left; background:#1c2b40; border:1px solid #40536b; border-radius:12px;
+}
+.catalog-level-card span { color:#c9d6e8; font-size:10px; }
+.catalog-level-card strong { color:var(--gold); font-size:22px; }
+.catalog-level-card small { color:#91a2b8; font-size:9px; }
+.catalog-level-card.active { background:#3b3931; border-color:var(--gold); }
+.grammar-catalog-list { display:grid; gap:7px; }
+.catalog-item { background:#1c2b40; border:1px solid #3a4b63; border-radius:11px; overflow:hidden; }
+.catalog-item.expanded { border-color:#8b7746; }
+.catalog-item-main {
+  display:grid; grid-template-columns:54px 50px minmax(0,1fr) 20px; align-items:center; gap:9px;
+  width:100%; padding:11px 12px; color:#eff4fb; background:transparent; border:0; text-align:left;
+}
+.catalog-number { color:#8fa0b8; font-size:10px; font-variant-numeric:tabular-nums; }
+.catalog-level { color:var(--gold); font-size:10px; font-weight:850; }
+.catalog-content { font-size:13px; line-height:1.55; overflow-wrap:anywhere; }
+.catalog-expand { color:var(--gold); font-size:19px; text-align:center; }
+.catalog-item-main:hover { background:#273850; }
+.catalog-item-details { margin:0 12px 12px 75px; padding:12px; border-left:2px solid var(--gold); background:#202f43; border-radius:0 9px 9px 0; }
+.catalog-item-details > span { display:block; color:#f0d18d; font-size:11px; margin-bottom:5px; }
+.catalog-item-details strong { display:block; color:#dce6f3; font-size:12px; }
+.catalog-item-details p { margin:6px 0 4px; font-size:11px; }
+.catalog-item-details small { display:block; color:#93a3b7; font-size:10px; line-height:1.55; }
+.weakness-notebook { display:grid; gap:14px; }
+.weakness-header { display:flex; justify-content:space-between; align-items:center; gap:15px; }
+.weakness-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.weakness-summary > div { padding:13px; background:#1c2b40; border:1px solid #40516a; border-radius:13px; }
+.weakness-summary strong { display:block; color:var(--gold); font-size:22px; }
+.weakness-summary span { display:block; color:#aebbd0; font-size:10px; margin-top:3px; }
+.weakness-level-filter > span { color:#cbd7e6; font-size:11px; font-weight:750; }
+.weakness-level-filter .grammar-levels { margin:8px 0 0; }
+.weakness-list { display:grid; gap:8px; }
+.weakness-item {
+  display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:15px;
+  padding:14px; background:#202b3b; border:1px solid #4b4e53; border-radius:13px;
+}
+.weakness-item-main { min-width:0; }
+.weakness-item-main .grammar-list-level { margin-bottom:4px; }
+.weakness-item-main strong { display:block; font-size:13px; overflow-wrap:anywhere; }
+.weakness-item-main small { display:block; margin-top:4px; color:#aebbd0; font-size:11px; overflow-wrap:anywhere; }
+.weakness-item-stats { display:flex; flex-direction:column; align-items:flex-end; white-space:nowrap; gap:2px; }
+.weakness-item-stats strong { color:#ffb2a9; font-size:12px; }
+.weakness-item-stats span, .weakness-item-stats small { color:#aebbd0; font-size:10px; }
+.weakness-review-button {
+  color:#1b293d; background:var(--gold); border:1px solid var(--gold); border-radius:9px;
+  padding:9px 11px; white-space:nowrap; font-size:11px; font-weight:800;
+}
+.weakness-empty {
+  display:flex; flex-direction:column; align-items:center; text-align:center; padding:35px 20px;
+  border:1px dashed #52647b; border-radius:15px; background:#1b293d;
+}
+.weakness-empty-icon { display:grid; place-items:center; width:45px; height:45px; border-radius:50%; color:#1a342c; background:#75cda6; font-size:23px; font-weight:900; }
+.weakness-empty strong { margin-top:12px; color:#e7eff8; font-size:14px; }
+.weakness-empty p { max-width:420px; font-size:12px; }
+.weakness-empty .primary-button { margin-top:7px; }
+@media (max-width: 800px) {
+  .grammar-catalog-level-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .weakness-item { grid-template-columns:minmax(0,1fr) auto; }
+  .weakness-review-button { grid-column:2; }
+}
+@media (max-width: 560px) {
+  .grammar-mode-tabs { display:grid; grid-template-columns:1fr; }
+  .grammar-mode-button { justify-content:center; }
+  .grammar-catalog-intro { align-items:flex-start; }
+  .grammar-catalog-intro h3, .weakness-header h3 { font-size:15px; }
+  .grammar-catalog-intro p { font-size:11px; }
+  .grammar-catalog-level-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .catalog-item-main { grid-template-columns:42px 42px minmax(0,1fr) 16px; gap:6px; padding:10px 8px; }
+  .catalog-content { font-size:12px; }
+  .catalog-item-details { margin-left:58px; }
+  .weakness-header { align-items:flex-start; }
+  .weakness-summary { gap:6px; }
+  .weakness-summary > div { padding:10px 7px; }
+  .weakness-summary strong { font-size:19px; }
+  .weakness-summary span { font-size:9px; line-height:1.35; }
+  .weakness-item { gap:8px; padding:11px; }
+  .weakness-item-stats span, .weakness-item-stats small { font-size:9px; }
+  .weakness-review-button { padding:8px 9px; font-size:10px; }
+}
