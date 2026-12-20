@@ -169,12 +169,6 @@ function App() {
           </div>
 
           <div className="panel">
-            <div className="panel-title">คลังคำศัพท์ HSK 3.0 ระดับ 1</div>
-            <h2>{vocabulary.length}/300 คำ</h2>
-            <p>ตอนนี้มีคำศัพท์พร้อมฝึก {vocabulary.length} คำ จากเป้าหมาย 300 คำ คลังยังไม่ครบระดับ</p>
-          </div>
-
-          <div className="panel">
             <div className="panel-title">🔄 คำศัพท์ที่ถึงเวลาทบทวน</div>
             <h2>{dueWords.length} คำ</h2>
             <p>กลับมาทบทวนคำที่เคยเรียนแล้ว</p>
