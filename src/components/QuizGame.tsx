@@ -37,7 +37,7 @@ export default function QuizGame({ onComplete }: QuizGameProps) {
     if (!question) return [];
 
     const distractors = shuffle(
-      vocabulary.filter((item) => item.id !== question.id)
+      vocabulary.filter((item) => item.id !== question.id && item.meaning.trim() !== question.meaning.trim())
     )
       .filter((item, index, items) =>
         items.findIndex((candidate) => candidate.meaning.trim() === item.meaning.trim()) === index
