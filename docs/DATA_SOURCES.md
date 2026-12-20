@@ -146,3 +146,6 @@
 
 - HSK 6 entries 4601–5440 now have Thai draft glosses and Thai example-sentence translations (840/1,800). The latest batch adds entries 5241–5440, vocabulary positions 641–840.
 - Entries 5441–6400 (960 entries) remain in English and are marked `needs-thai-review`. The latest batch is AI-authored study material and still requires qualified editorial review.
+
+- HSK 6 entries 4601–5640 now have Thai draft glosses and Thai example-sentence translations (1,040/1,800). The latest batch adds entries 5441–5640, vocabulary positions 841–1,040.
+- Entries 5641–6400 (760 entries) remain in English and are marked `needs-thai-review`. The latest Thai translations are AI-authored study drafts and require qualified editorial review. Chinese headwords, pinyin, original examples, IDs, and source metadata remain unchanged.
