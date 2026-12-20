@@ -95,7 +95,7 @@ export default function WritingPractice({ words, characterStats, priorityWordIds
       return wordPriority + characterPriority;
     };
     return [...words].sort((a, b) => score(b) - score(a));
-  }, [words, characterStats, priorityWordIds]);
+  }, [words, priorityWordIds]);
   const repeatQueueCount = useMemo(() => orderedWords.filter(word =>
     priorityWordIds.includes(word.id) || Array.from(word.hanzi).some(character => {
       const stat = characterStats[character];
