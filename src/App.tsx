@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { vocabulary } from "./data/vocabulary";
 import QuizGame from "./components/QuizGame";
+import GrammarLab from "./components/GrammarLab";
+import WritingLab from "./components/WritingLab";
 import {
   loadProgress,
   saveProgress,
@@ -16,7 +18,7 @@ import {
   type ReviewStatus,
 } from "./utils/review";
 
-type Tab = "home" | "learn" | "stats" | "quiz";
+type Tab = "home" | "learn" | "stats" | "quiz" | "grammar" | "write";
 
 function App() {
   const [tab, setTab] = useState<Tab>("home");
@@ -119,6 +121,12 @@ function App() {
         </button>
         <button className={tab === "learn" ? "tab active" : "tab"} onClick={() => setTab("learn")}>
           文 เรียน
+        </button>
+        <button className={tab === "grammar" ? "tab active" : "tab"} onClick={() => setTab("grammar")}>
+          文 ไวยากรณ์
+        </button>
+        <button className={tab === "write" ? "tab active" : "tab"} onClick={() => setTab("write")}>
+          ✍️ ฝึกเขียน
         </button>
         <button className={tab === "quiz" ? "tab active" : "tab"} onClick={() => setTab("quiz")}>
           ✎ ทดสอบ
@@ -277,6 +285,18 @@ function App() {
       {tab === "quiz" && (
         <section className="content">
           <QuizGame onComplete={handleQuizComplete} />
+        </section>
+      )}
+
+      {tab === "grammar" && (
+        <section className="content">
+          <GrammarLab />
+        </section>
+      )}
+
+      {tab === "write" && (
+        <section className="content">
+          <WritingLab />
         </section>
       )}
 
