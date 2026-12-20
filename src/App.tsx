@@ -176,6 +176,12 @@ function App() {
           </div>
 
           <div className="panel">
+            <div className="panel-title">คลังคำศัพท์ HSK 3.0 ระดับ 1</div>
+            <h2>{vocabulary.length}/300 คำ</h2>
+            <p>ตอนนี้มีคำศัพท์พร้อมฝึก {vocabulary.length} คำ จากเป้าหมาย 300 คำ คลังยังไม่ครบระดับ</p>
+          </div>
+
+          <div className="panel">
             <div className="panel-title">🔄 คำศัพท์ที่ถึงเวลาทบทวน</div>
             <h2>{dueWords.length} คำ</h2>
             <p>กลับมาทบทวนคำที่เคยเรียนแล้ว</p>
@@ -247,7 +253,7 @@ function App() {
         <section className="content">
           <div className="eyebrow">VOCABULARY LEARNING</div>
           <h2>เรียนรู้คำศัพท์</h2>
-          <p className="muted">คำที่ {wordIndex + 1} จาก {vocabulary.length} คำ</p>
+          <p className="muted">คำที่ {wordIndex + 1} จาก {vocabulary.length} คำในคลัง · HSK 1 มีเป้าหมาย 300 คำตามหลักสูตรปี 2025</p>
 
           <div className="word-card">
             <span className="category">{word.category}</span>
