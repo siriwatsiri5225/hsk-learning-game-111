@@ -2,6 +2,15 @@ import { useEffect, useMemo, useState } from "react";
 import { grammarContrasts } from "../data/grammarContrasts";
 
 type Rating = "again" | "hard" | "good" | "easy";
+
+function shuffle<T>(items: T[]): T[] {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
+  }
+  return result;
+}
 type GrammarContrastLabProps = {
   focusId?: string | null;
   onAnswer: (id: string, linkedLessonIds: string[], correct: boolean, chosen: string) => void;
@@ -41,9 +50,9 @@ export default function GrammarContrastLab({
 
   const quizOptions = useMemo(() => {
     if (!contrast) return [];
-    return contrast.options
-      .map((text, originalIndex) => ({ text, originalIndex }))
-      .sort(() => Math.random() - 0.5);
+    return shuffle(
+      contrast.options.map((text, originalIndex) => ({ text, originalIndex }))
+    );
   }, [contrast?.id]);
 
   const selected = selectedOption === null ? null : quizOptions[selectedOption];
