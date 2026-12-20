@@ -4,6 +4,7 @@ import { vocabulary } from "./data/vocabulary";
 import QuizGame from "./components/QuizGame";
 import GrammarLab from "./components/GrammarLab";
 import WritingLab from "./components/WritingLab";
+import VocabularyLab from "./components/VocabularyLab";
 import {
   loadProgress,
   saveProgress,
@@ -24,10 +25,6 @@ function App() {
   const [tab, setTab] = useState<Tab>("home");
   const [progress, setProgress] = useState<GameProgress>(loadProgress);
   const [reviews, setReviews] = useState<Record<number, WordReview>>(loadReviews);
-  const [wordIndex, setWordIndex] = useState(0);
-  const [showAnswer, setShowAnswer] = useState(false);
-
-  const word = vocabulary[wordIndex];
 
   useEffect(() => {
     saveProgress(progress);
@@ -45,42 +42,31 @@ function App() {
     return review && new Date(review.nextReview).getTime() <= Date.now();
   });
 
-  function nextWord() {
-    setWordIndex((index) => (index + 1) % vocabulary.length);
-    setShowAnswer(false);
-  }
-
-  function markLearned() {
-    if (!progress.learnedIds.includes(word.id)) {
-      setProgress((old) => ({
-        ...old,
-        learnedIds: [...old.learnedIds, word.id],
-        exp: old.exp + 10,
-        todayCount: old.todayCount + 1,
-      }));
-    }
-
-    setReviews((old) => {
-      const current = old[word.id] ?? createReview(word.id);
+  function markWordLearned(selectedWord: (typeof vocabulary)[number]) {
+    setProgress((old) => {
+      const isNewWord = !old.learnedIds.includes(selectedWord.id);
+      const alreadyCountedToday = old.todayLearnedIds.includes(selectedWord.id);
       return {
         ...old,
-        [word.id]: updateReview(current, "good"),
+        learnedIds: isNewWord ? [...old.learnedIds, selectedWord.id] : old.learnedIds,
+        todayLearnedIds: alreadyCountedToday
+          ? old.todayLearnedIds
+          : [...old.todayLearnedIds, selectedWord.id],
+        todayCount: alreadyCountedToday ? old.todayCount : old.todayCount + 1,
+        exp: isNewWord ? old.exp + 10 : old.exp,
       };
     });
-
-    nextWord();
+    setReviews((old) => {
+      const current = old[selectedWord.id] ?? createReview(selectedWord.id);
+      return { ...old, [selectedWord.id]: updateReview(current, "good") };
+    });
   }
 
-  function rateWord(status: ReviewStatus) {
+  function rateSelectedWord(selectedWord: (typeof vocabulary)[number], status: ReviewStatus) {
     setReviews((old) => {
-      const current = old[word.id] ?? createReview(word.id);
-      return {
-        ...old,
-        [word.id]: updateReview(current, status),
-      };
+      const current = old[selectedWord.id] ?? createReview(selectedWord.id);
+      return { ...old, [selectedWord.id]: updateReview(current, status) };
     });
-
-    nextWord();
   }
 
   function handleQuizComplete(correct: number, total: number) {
@@ -251,62 +237,13 @@ function App() {
 
       {tab === "learn" && (
         <section className="content">
-          <div className="eyebrow">VOCABULARY LEARNING</div>
-          <h2>เรียนรู้คำศัพท์</h2>
-          <p className="muted">คำที่ {wordIndex + 1} จาก {vocabulary.length} คำในคลัง · HSK 1 มีเป้าหมาย 300 คำตามหลักสูตรปี 2025</p>
-
-          <div className="word-card">
-            <span className="category">{word.category}</span>
-            <div className="hanzi">{word.hanzi}</div>
-            <div className="pinyin">{word.pinyin}</div>
-
-            {showAnswer ? (
-              <div className="answer-area">
-                <div className="meaning">{word.meaning}</div>
-                <div className="example">{word.example}</div>
-                <div>{word.examplePinyin}</div>
-                <div className="muted">{word.exampleMeaning}</div>
-              </div>
-            ) : (
-              <p className="muted">ลองนึกความหมายก่อนเปิดคำตอบ</p>
-            )}
-
-            <button
-              className="primary-button wide"
-              onClick={() => setShowAnswer(!showAnswer)}
-            >
-              {showAnswer ? "ซ่อนคำตอบ" : "ดูความหมาย"}
-            </button>
-
-            {showAnswer && (
-              <>
-                <button className="success-button wide" onClick={markLearned}>
-                  ✓ จำได้แล้ว (+10 EXP หากเป็นคำใหม่)
-                </button>
-
-                <div className="panel">
-                  <div className="panel-title">ประเมินความจำ</div>
-                  <p>เลือกตามความรู้สึกจริงของคุณ</p>
-                  <button className="quiz-option wide" onClick={() => rateWord("again")}>
-                    ❌ จำไม่ได้
-                  </button>
-                  <button className="quiz-option wide" onClick={() => rateWord("hard")}>
-                    😓 จำได้ยาก
-                  </button>
-                  <button className="quiz-option wide" onClick={() => rateWord("good")}>
-                    🙂 จำได้
-                  </button>
-                  <button className="quiz-option wide" onClick={() => rateWord("easy")}>
-                    😎 จำได้ง่ายมาก
-                  </button>
-                </div>
-              </>
-            )}
-
-            <button className="text-button" onClick={nextWord}>
-              ข้ามคำนี้ →
-            </button>
-          </div>
+          <VocabularyLab
+            reviews={reviews}
+            learnedIds={progress.learnedIds}
+            dueWordIds={dueWords.map((item) => item.id)}
+            onMarkLearned={markWordLearned}
+            onRate={rateSelectedWord}
+          />
         </section>
       )}
 
