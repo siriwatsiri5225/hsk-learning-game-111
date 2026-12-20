@@ -6,6 +6,7 @@ export type GameProgress = {
   attempts: number;
   todayCount: number;
   todayDate: string;
+  todayLearnedIds: number[];
 };
 
 const STORAGE_KEY = "hsk-learning-game-progress";
@@ -26,6 +27,7 @@ const defaultProgress: GameProgress = {
   attempts: 0,
   todayCount: 0,
   todayDate: getToday(),
+  todayLearnedIds: [],
 };
 
 function isFiniteNumber(value: unknown): value is number {
@@ -53,10 +55,14 @@ export function loadProgress(): GameProgress {
       attempts: isFiniteNumber(data.attempts) && data.attempts >= 0 ? data.attempts : 0,
       todayCount: isFiniteNumber(data.todayCount) && data.todayCount >= 0 ? data.todayCount : 0,
       todayDate: typeof data.todayDate === "string" ? data.todayDate : getToday(),
+      todayLearnedIds: Array.isArray(data.todayLearnedIds)
+        ? [...new Set(data.todayLearnedIds.filter((id): id is number => isFiniteNumber(id)))]
+        : [],
     };
 
     if (progress.todayDate !== getToday()) {
       progress.todayCount = 0;
+      progress.todayLearnedIds = [];
       progress.todayDate = getToday();
     }
 
