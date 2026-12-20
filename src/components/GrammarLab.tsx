@@ -79,6 +79,19 @@ export default function GrammarLab() {
   const lesson =
     visibleLessons.find((item) => item.id === selectedId) ?? visibleLessons[0];
 
+  const quizOptions = useMemo(() => {
+    if (!lesson) return [];
+    const options = lesson.quiz.options.map((text, originalIndex) => ({
+      text,
+      originalIndex,
+    }));
+    return [...options].sort(() => Math.random() - 0.5);
+  }, [lesson?.id]);
+
+  const answeredCorrectly =
+    answer !== null &&
+    quizOptions[answer]?.originalIndex === lesson?.quiz.answer;
+
   useEffect(() => {
     setAnswer(null);
     if (lesson && lesson.id !== selectedId) setSelectedId(lesson.id);
@@ -236,8 +249,8 @@ export default function GrammarLab() {
               <div className="grammar-example-label">ลองดึงความจำ</div>
               <h4>{lesson.quiz.question}</h4>
               <div className="grammar-options">
-                {lesson.quiz.options.map((option, index) => {
-                  const isCorrect = index === lesson.quiz.answer;
+                {quizOptions.map((option, index) => {
+                  const isCorrect = option.originalIndex === lesson.quiz.answer;
                   const isSelected = answer === index;
                   const stateClass = answer === null
                     ? ""
@@ -248,19 +261,19 @@ export default function GrammarLab() {
                         : "";
                   return (
                     <button
-                      key={option}
+                      key={option.originalIndex}
                       className={"grammar-option" + stateClass}
                       onClick={() => setAnswer(index)}
                       disabled={answer !== null}
                     >
-                      <span>{String.fromCharCode(65 + index)}</span>{option}
+                      <span>{String.fromCharCode(65 + index)}</span>{option.text}
                     </button>
                   );
                 })}
               </div>
               {answer !== null && (
-                <div className={answer === lesson.quiz.answer ? "grammar-feedback correct" : "grammar-feedback incorrect"}>
-                  <strong>{answer === lesson.quiz.answer ? "ถูกต้อง เก่งมาก!" : "ยังไม่ถูก ลองจำเหตุผลนี้ไว้"}</strong>
+                <div className={answeredCorrectly ? "grammar-feedback correct" : "grammar-feedback incorrect"}>
+                  <strong>{answeredCorrectly ? "ถูกต้อง เก่งมาก!" : "ยังไม่ถูก ลองจำเหตุผลนี้ไว้"}</strong>
                   <p>{lesson.quiz.why}</p>
                 </div>
               )}
