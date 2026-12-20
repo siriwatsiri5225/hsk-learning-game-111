@@ -1,6 +1,7 @@
+export type CharacterWritingStat = { attempts:number; completions:number; mistakes:number; strokeMistakes:Record<string,number>; lastPracticedAt:string };
 export type GameProgress = {
   learnedIds:number[]; backlogIds:number[]; exp:number; goal:number; correct:number; attempts:number;
-  listeningCorrect:number; listeningAttempts:number; grammarCorrect:number; grammarAttempts:number; writingAttempts:number; writingRecognized:number; writingPracticedIds:number[]; writingNeedsPracticeIds:number[]; sentenceCorrect:number; sentenceAttempts:number; todaySentenceCorrect:number; weekSentenceCorrect:number; restDays:number[]; streak:number; lastStudyDate:string;
+  listeningCorrect:number; listeningAttempts:number; grammarCorrect:number; grammarAttempts:number; writingAttempts:number; writingRecognized:number; writingPracticedIds:number[]; writingNeedsPracticeIds:number[]; writingCharacterStats:Record<string,CharacterWritingStat>; sentenceCorrect:number; sentenceAttempts:number; todaySentenceCorrect:number; weekSentenceCorrect:number; restDays:number[]; streak:number; lastStudyDate:string;
   todayCount:number; todayDate:string; todayReviewCount:number; todayReviewedIds:number[]; todayListeningCorrect:number; todayGrammarCorrect:number;
   coins:number; hintTokens:number; claimedQuestIds:string[]; ownedCosmeticIds:string[]; equippedOutfitId:string|null; equippedAccessoryId:string|null; giftInventory:Record<string,number>;
   weekKey:string; weekNewWords:number; weekReviewedIds:number[]; weekListeningCorrect:number; weekGrammarCorrect:number; weeklyClaimedQuestIds:string[];
@@ -19,7 +20,31 @@ export function getWeekKey(date=new Date()):string {
  const week=1+Math.round((thursday.getTime()-firstThursday.getTime())/604800000);
  return `${weekYear}-W${String(week).padStart(2,"0")}`;
 }
-const defaults=():GameProgress=>({learnedIds:[],backlogIds:[],exp:0,goal:7,correct:0,attempts:0,listeningCorrect:0,listeningAttempts:0,grammarCorrect:0,grammarAttempts:0,writingAttempts:0,writingRecognized:0,writingPracticedIds:[],writingNeedsPracticeIds:[],sentenceCorrect:0,sentenceAttempts:0,todaySentenceCorrect:0,weekSentenceCorrect:0,restDays:[0,6],streak:0,lastStudyDate:"",todayCount:0,todayDate:todayKey(),todayReviewCount:0,todayReviewedIds:[],todayListeningCorrect:0,todayGrammarCorrect:0,coins:0,hintTokens:0,claimedQuestIds:[],ownedCosmeticIds:[],equippedOutfitId:null,equippedAccessoryId:null,giftInventory:{},weekKey:getWeekKey(),weekNewWords:0,weekReviewedIds:[],weekListeningCorrect:0,weekGrammarCorrect:0,weeklyClaimedQuestIds:[]});
+const defaults=():GameProgress=>({learnedIds:[],backlogIds:[],exp:0,goal:7,correct:0,attempts:0,listeningCorrect:0,listeningAttempts:0,grammarCorrect:0,grammarAttempts:0,writingAttempts:0,writingRecognized:0,writingPracticedIds:[],writingNeedsPracticeIds:[],writingCharacterStats:{},sentenceCorrect:0,sentenceAttempts:0,todaySentenceCorrect:0,weekSentenceCorrect:0,restDays:[0,6],streak:0,lastStudyDate:"",todayCount:0,todayDate:todayKey(),todayReviewCount:0,todayReviewedIds:[],todayListeningCorrect:0,todayGrammarCorrect:0,coins:0,hintTokens:0,claimedQuestIds:[],ownedCosmeticIds:[],equippedOutfitId:null,equippedAccessoryId:null,giftInventory:{},weekKey:getWeekKey(),weekNewWords:0,weekReviewedIds:[],weekListeningCorrect:0,weekGrammarCorrect:0,weeklyClaimedQuestIds:[]});
+function normalizeWritingCharacterStats(input:unknown):Record<string,CharacterWritingStat> {
+ if(!input||typeof input!=="object"||Array.isArray(input))return {};
+ const result:Record<string,CharacterWritingStat>={};
+ for(const [character,raw] of Object.entries(input).slice(0,3000)){
+  if(Array.from(character).length!==1||!raw||typeof raw!=="object"||Array.isArray(raw))continue;
+  const item=raw as Partial<CharacterWritingStat>;
+  const rawStrokes=item.strokeMistakes;
+  const strokeMistakes:Record<string,number>={};
+  if(rawStrokes&&typeof rawStrokes==="object"&&!Array.isArray(rawStrokes)){
+   for(const [stroke,count] of Object.entries(rawStrokes).slice(0,40)){
+    const number=Number(count);
+    if(/^[1-9]\\d*$/.test(stroke)&&Number.isFinite(number)&&number>0)strokeMistakes[stroke]=Math.floor(number);
+   }
+  }
+  result[character]={
+   attempts:Number.isFinite(item.attempts)?Math.max(0,Math.floor(Number(item.attempts))):0,
+   completions:Number.isFinite(item.completions)?Math.max(0,Math.floor(Number(item.completions))):0,
+   mistakes:Number.isFinite(item.mistakes)?Math.max(0,Math.floor(Number(item.mistakes))):0,
+   strokeMistakes,
+   lastPracticedAt:typeof item.lastPracticedAt==="string"?item.lastPracticedAt:""
+  };
+ }
+ return result;
+}
 function storage():Storage|null { try{return typeof window==="undefined"?null:window.localStorage;}catch{return null;} }
 export function loadProgress():GameProgress {
  try {
@@ -41,6 +66,7 @@ export function loadProgress():GameProgress {
    writingRecognized:Number.isFinite(parsed.writingRecognized)?Math.max(0,Number(parsed.writingRecognized)):0,
    writingPracticedIds:Array.isArray(parsed.writingPracticedIds)?[...new Set(parsed.writingPracticedIds.filter((id):id is number=>Number.isInteger(id)&&id>0).map(id=>LEGACY_ID_MAP[id]??id))]:[],
    writingNeedsPracticeIds:Array.isArray(parsed.writingNeedsPracticeIds)?[...new Set(parsed.writingNeedsPracticeIds.filter((id):id is number=>Number.isInteger(id)&&id>0).map(id=>LEGACY_ID_MAP[id]??id))]:[],
+   writingCharacterStats:normalizeWritingCharacterStats(parsed.writingCharacterStats),
    sentenceCorrect:Number.isFinite(parsed.sentenceCorrect)?Math.max(0,Number(parsed.sentenceCorrect)):0,
    sentenceAttempts:Number.isFinite(parsed.sentenceAttempts)?Math.max(0,Number(parsed.sentenceAttempts)):0,
    todaySentenceCorrect:Number.isFinite(parsed.todaySentenceCorrect)?Math.max(0,Number(parsed.todaySentenceCorrect)):0,
@@ -109,5 +135,20 @@ export function markStudyActivity(progress:GameProgress,now=new Date()):GameProg
   }
  }
  return {...progress,streak:nextStreak,lastStudyDate:today};
+}
+export function recordCharacterWritingEvent(progress:GameProgress,character:string,event:"attempt"|"mistake"|"complete",strokeNumber?:number,now=new Date()):GameProgress {
+ if(!character||Array.from(character).length!==1)return progress;
+ const current=progress.writingCharacterStats[character]??{attempts:0,completions:0,mistakes:0,strokeMistakes:{},lastPracticedAt:""};
+ const next:CharacterWritingStat={...current,lastPracticedAt:now.toISOString(),strokeMistakes:{...current.strokeMistakes}};
+ if(event==="attempt")next.attempts+=1;
+ if(event==="complete")next.completions+=1;
+ if(event==="mistake"){
+  next.mistakes+=1;
+  if(Number.isInteger(strokeNumber)&&Number(strokeNumber)>0&&Number(strokeNumber)<=40){
+   const key=String(strokeNumber);
+   next.strokeMistakes[key]=(next.strokeMistakes[key]??0)+1;
+  }
+ }
+ return {...progress,writingCharacterStats:{...progress.writingCharacterStats,[character]:next}};
 }
 export function saveProgress(progress:GameProgress):void { try{storage()?.setItem(STORAGE_KEY,JSON.stringify(progress));}catch{/* Browser storage can be unavailable or full. */} }
