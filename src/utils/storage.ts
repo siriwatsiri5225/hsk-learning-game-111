@@ -11,7 +11,7 @@ export type GameProgress = {
 
 const STORAGE_KEY = "hsk-learning-game-progress";
 
-function getToday(): string {
+export function getTodayDateKey(): string {
   const date = new Date();
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -26,7 +26,7 @@ const defaultProgress: GameProgress = {
   correct: 0,
   attempts: 0,
   todayCount: 0,
-  todayDate: getToday(),
+  todayDate: getTodayDateKey(),
   todayLearnedIds: [],
 };
 
@@ -54,16 +54,16 @@ export function loadProgress(): GameProgress {
       correct: isFiniteNumber(data.correct) && data.correct >= 0 ? data.correct : 0,
       attempts: isFiniteNumber(data.attempts) && data.attempts >= 0 ? data.attempts : 0,
       todayCount: isFiniteNumber(data.todayCount) && data.todayCount >= 0 ? data.todayCount : 0,
-      todayDate: typeof data.todayDate === "string" ? data.todayDate : getToday(),
+      todayDate: typeof data.todayDate === "string" ? data.todayDate : getTodayDateKey(),
       todayLearnedIds: Array.isArray(data.todayLearnedIds)
         ? [...new Set(data.todayLearnedIds.filter((id): id is number => isFiniteNumber(id)))]
         : [],
     };
 
-    if (progress.todayDate !== getToday()) {
+    if (progress.todayDate !== getTodayDateKey()) {
       progress.todayCount = 0;
       progress.todayLearnedIds = [];
-      progress.todayDate = getToday();
+      progress.todayDate = getTodayDateKey();
     }
 
     return progress;
