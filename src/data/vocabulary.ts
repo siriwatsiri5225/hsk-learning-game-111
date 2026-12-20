@@ -118,7 +118,7 @@ export const vocabulary: Vocabulary[] = [
     meaning: "ขอบคุณ",
     example: "谢谢你",
     examplePinyin: "xièxie nǐ",
-    exampleMeaning: "ขอบคุณคุณ",
+    exampleMeaning: "ขอบคุณนะ",
     category: "คำทักทาย",
   },
 ];
