@@ -89,3 +89,8 @@
 @media(prefers-reduced-motion:reduce){.writing-spin{animation:none}}
 
 .writing-retry-button{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:7px 10px;border:1px solid #e2d5c0;border-radius:7px;background:#fff9ed;color:#8b7046;font-size:9px}
+
+.writing-queue-note{margin:0;padding:8px 10px;border-radius:7px;background:#f5f0e4;color:#8a744f;font-size:9px;line-height:1.6}
+.writing-character-stats{display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap;padding:9px 10px;border:1px solid #e9e1d4;border-radius:8px;background:#fffdf8;font-size:9px;color:#898174}
+.writing-character-stats>b{width:100%;color:#6c593c}
+.writing-character-stats small{width:100%;color:#a07158}
