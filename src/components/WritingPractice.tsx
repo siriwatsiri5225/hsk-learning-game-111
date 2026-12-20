@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, Check, ChevronLeft, ChevronRight, Eye, EyeOff, Lightbulb, LoaderCircle, RotateCcw, SkipForward, Sparkles } from "lucide-react";
 import type { Vocabulary } from "../data/vocabulary";
 import type { ReviewStatus } from "../utils/review";
+import type { CharacterWritingStat } from "../utils/storage";
 import "./WritingPractice.css";
 
 type WriterQuizOptions = {
@@ -41,6 +42,9 @@ function loadHanziWriter(): Promise<HanziWriterApi> {
 
 type Props = {
   words: Vocabulary[];
+  characterStats: Record<string, CharacterWritingStat>;
+  priorityWordIds: number[];
+  onCharacterEvent: (character: string, event: "attempt" | "mistake" | "complete", strokeNumber?: number) => void;
   onRate: (wordId: number, status: ReviewStatus) => void;
 };
 type StrokeHint = { symbol: string; name: string; thai: string; movement: string };
@@ -64,7 +68,7 @@ const orderRules = [
   { title: "ตรงกลางก่อนด้านข้าง", detail: "ตัวอักษรที่สมมาตรบางตัวเริ่มจากตรงกลางแล้วค่อยเขียนสองข้าง" }
 ];
 
-export default function WritingPractice({ words, onRate }: Props) {
+export default function WritingPractice({ words, characterStats, priorityWordIds, onCharacterEvent, onRate }: Props) {
   const [position, setPosition] = useState(0);
   const [characterIndex, setCharacterIndex] = useState(0);
   const [isQuiz, setIsQuiz] = useState(false);
@@ -81,7 +85,24 @@ export default function WritingPractice({ words, onRate }: Props) {
   const [showMemoryTips, setShowMemoryTips] = useState(true);
   const targetRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriterInstance | null>(null);
-  const currentWord = words.length ? words[position % words.length] : undefined;
+  const orderedWords = useMemo(() => {
+    const score = (word: Vocabulary) => {
+      const wordPriority = priorityWordIds.includes(word.id) ? 10000 : 0;
+      const characterPriority = Array.from(word.hanzi).reduce((sum, character) => {
+        const stat = characterStats[character];
+        return sum + (stat ? stat.mistakes * 3 + Math.max(0, stat.attempts - stat.completions) : 0);
+      }, 0);
+      return wordPriority + characterPriority;
+    };
+    return [...words].sort((a, b) => score(b) - score(a));
+  }, [words, characterStats, priorityWordIds]);
+  const repeatQueueCount = useMemo(() => orderedWords.filter(word =>
+    priorityWordIds.includes(word.id) || Array.from(word.hanzi).some(character => {
+      const stat = characterStats[character];
+      return !!stat && (stat.attempts > stat.completions || stat.mistakes > 0);
+    })
+  ).length, [orderedWords, characterStats, priorityWordIds]);
+  const currentWord = orderedWords.length ? orderedWords[position % orderedWords.length] : undefined;
   const characters = useMemo(() => currentWord ? Array.from(currentWord.hanzi) : [], [currentWord]);
   const currentCharacter = characters[characterIndex] ?? characters[0] ?? "";
 
@@ -140,11 +161,13 @@ export default function WritingPractice({ words, onRate }: Props) {
             if (!active) return;
             setMistakeCount((count) => count + 1);
             const number = typeof data.strokeNum === "number" ? data.strokeNum + 1 : 0;
+            onCharacterEvent(currentCharacter, "mistake", number || undefined);
             setFeedback(number ? `ยังไม่ตรง ลองสังเกตขีดที่ ${number}: จุดเริ่มและทิศทางการลาก` : "ยังไม่ตรง ลองเริ่มจากจุดต้นของเส้นแล้วลากตามทิศทาง");
           },
           onComplete: () => {
             if (!active) return;
             setQuizDone(true);
+            onCharacterEvent(currentCharacter, "complete");
             setCompletedCharacters((items) => items.includes(characterIndex) ? items : [...items, characterIndex]);
             setFeedback("เยี่ยมมาก! เขียนครบตามลำดับขีดแล้ว");
           }
@@ -183,6 +206,7 @@ export default function WritingPractice({ words, onRate }: Props) {
     setIsQuiz(false);
   }
   function startQuiz() {
+    onCharacterEvent(currentCharacter, "attempt");
     setCorrectCount(0);
     setMistakeCount(0);
     setQuizDone(false);
@@ -205,9 +229,10 @@ export default function WritingPractice({ words, onRate }: Props) {
           <h2>ฝึกเขียนจีนอย่างเป็นขั้นตอน</h2>
           <p>ดูจุดเริ่ม ทิศทาง จุดหักมุม แล้วลองเขียนด้วยนิ้วหรือเมาส์</p>
         </div>
-        <span className="writing-practice-count">ผ่านแล้ว {completedWords.length} คำ</span>
+        <span className="writing-practice-count">ผ่านแล้ว {completedWords.length} คำ · คิวทบทวน {repeatQueueCount} คำ</span>
       </div>
 
+      {repeatQueueCount>0&&<p className="writing-queue-note">ระบบจัดคำที่เคยเขียนผิดหรือมีตัวอักษรที่ยังไม่ผ่านไว้ด้านหน้าคิวโดยอัตโนมัติ</p>}
       <div className="writing-practice-word">
         <strong className="writing-practice-word-hanzi">{currentWord.hanzi}</strong>
         <div className="writing-practice-word-copy">
@@ -265,7 +290,7 @@ export default function WritingPractice({ words, onRate }: Props) {
           </div>
           {isQuiz && <div className="writing-live-feedback" role="status">{feedback || "เริ่มลากขีดแรกบนพื้นที่ด้านซ้าย"}</div>}
           {!isQuiz && feedback && <div className="writing-live-feedback" role="status">{feedback}</div>}
-          {isQuiz && <div className="writing-quiz-score"><span>ถูกต้อง <b>{correctCount}</b></span><span>พลาด <b>{mistakeCount}</b></span><span>ตัวนี้ {currentDone ? "ผ่านแล้ว" : "ยังไม่ผ่าน"}</span></div>}
+          {isQuiz && <div className="writing-quiz-score"><span>ถูกต้อง <b>{correctCount}</b></span><span>พลาด <b>{mistakeCount}</b></span><span>ตัวนี้ {currentDone ? "ผ่านแล้ว" : "ยังไม่ผ่าน"}</span></div>{characterStats[currentCharacter]&&<div className="writing-character-stats"><b>สถิติของ {currentCharacter}</b><span>ทดสอบ {characterStats[currentCharacter].attempts} ครั้ง</span><span>ผ่าน {characterStats[currentCharacter].completions} ครั้ง</span><span>ผิด {characterStats[currentCharacter].mistakes} ครั้ง</span>{Object.keys(characterStats[currentCharacter].strokeMistakes).length>0&&<small>ขีดที่ผิดบ่อย: {Object.entries(characterStats[currentCharacter].strokeMistakes).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([stroke,count])=>`#${stroke} (${count})`).join(" · ")}</small>}</div>}}
           {quizDone && <div className="writing-success"><Check size={16}/> ผ่านการทดสอบตัว {currentCharacter} แล้ว</div>}
         </div>
       </div>
